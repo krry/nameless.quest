@@ -7,7 +7,7 @@ Page.query
 			IconMiracle
 	transition(name="slide-fade" appear mode="out-in")
 		OracleCast(v-if="cached.step === 'cast'")
-		OracleResponse(v-else-if="cached.step === 'response'" @clear="clearBoth")
+		OracleResponse(v-else-if="cached.step === 'response'" :justCast="justCast" @clear="clearBoth")
 		OracleQuery(v-else @clear="clearBoth")
 	Spinnable.mrg.mrg4.t
 		IconBase.mrg.mrgs.y(size="72" viewBox="0 0 100 100" iconColor="var(--glow)")
@@ -16,7 +16,7 @@ Page.query
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, watch } from 'vue';
 import { cached, uncache } from '../store/cache';
 import { cfg } from '../store';
 import Page from './Page.vue';
@@ -49,6 +49,13 @@ export default defineComponent({
 	},
 	setup(props) {
 		const help = ref();
+		const justCast = ref(false);
+
+		// tells a new reading from one we're coming back to
+		watch(
+			() => cached.step,
+			(step, previous) => (justCast.value = step === 'response' && previous === 'cast')
+		);
 
 		function clearBoth(event?: MouseEvent, confirmed = false) {
 			const clearAffirmed =
@@ -69,6 +76,7 @@ export default defineComponent({
 			cfg,
 			help,
 			cached,
+			justCast,
 			clearBoth,
 		};
 	},
