@@ -32,6 +32,10 @@ function saveRollsToStorage(rolls: Roll[]): void {
 	localStorage.setItem(key, JSON.stringify(rolls));
 }
 
+export function hasRolls(): boolean {
+	return loadRollsFromStorage().length > 0;
+}
+
 // CREATE
 export async function addRoll(roll: Omit<Roll, 'id' | 'user_id' | 'created_at'>): Promise<void> {
 	console.log('roll to save', roll);

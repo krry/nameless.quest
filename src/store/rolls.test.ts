@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { addRoll, getRolls, updateRoll, deleteRoll, activeRolls } from './rolls';
+import { addRoll, hasRolls, getRolls, updateRoll, deleteRoll, activeRolls } from './rolls';
 import { setUserName, resetUserProfile } from './userProfile';
 import { Roll } from '../schema';
 
@@ -52,6 +52,12 @@ describe('Rolls Store - localStorage persistence', () => {
 
 		expect(activeRolls.value.length).toBe(1);
 		expect(activeRolls.value[0].query).toBe('Test query');
+	});
+
+	it('should know whether there are any rolls yet', async () => {
+		expect(hasRolls()).toBe(false);
+		await addRoll({ query: 'Anyone?', toss: '678987', moment: new Date().toISOString() });
+		expect(hasRolls()).toBe(true);
 	});
 
 	it('should update a roll', async () => {
