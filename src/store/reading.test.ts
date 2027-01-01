@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cache, cached } from './cache';
-import { clearReading, isOpen, mendDraw, openReading, sameReading } from './reading';
+import {
+	canReview,
+	clearReading,
+	isOpen,
+	mendDraw,
+	openReading,
+	resumeReading,
+	reviewReading,
+	sameReading,
+} from './reading';
 
 vi.mock('.', () => ({ set: vi.fn(), cfg: {} }));
 
@@ -82,5 +91,34 @@ describe('the reading in progress', () => {
 		expect(cached.deck).toBe('soimoi');
 		clearReading();
 		expect(cached.deck + cached.turned).toBe('');
+	});
+
+	it('sets an unfinished reading aside to look back at another', () => {
+		openReading(cast);
+		cache('step', 'cast');
+		reviewReading(drawn);
+		expect(isOpen(drawn)).toBe(true);
+		resumeReading(); // not while one is open
+		expect(isOpen(drawn)).toBe(true);
+		reviewReading({ ...drawn, query: 'Another?' }); // nor is it lost to a second look
+		clearReading();
+		resumeReading();
+		expect([cached.query, cached.toss, cached.step, cached.oracle]).toEqual([
+			cast.query,
+			cast.toss,
+			'cast',
+			'',
+		]);
+		clearReading();
+		resumeReading(); // it only comes back once
+		expect(cached.query).toBe('');
+	});
+
+	it('only offers to show what was saved whole', () => {
+		expect(canReview(cast)).toBe(true);
+		expect(canReview(drawn)).toBe(true);
+		expect(canReview({ ...cast, toss: '' })).toBe(false);
+		expect(canReview({ ...drawn, draw: [] })).toBe(false);
+		expect(canReview({ ...drawn, draw: [{ card: 'the-joker', reversed: false }] })).toBe(false);
 	});
 });

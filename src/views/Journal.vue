@@ -31,7 +31,14 @@ transition(name="fade")
 					:datetime="rollMomentToDate(roll)"
 					) {{ rollMomentToDate(roll) }}
 				blockquote.query.mrg0
-					h2 {{ roll.query }}
+					h2
+						router-link.review(
+							v-if="canReview(roll)"
+							:to="{ name: 'oracle' }"
+							:title="roll.oracle === 'tarot' ? 'See the cards again' : 'See the lines again'"
+							@click.capture="reviewReading(roll)"
+							) {{ roll.query?.trim() || 'Unspoken' }}
+						template(v-else) {{ roll.query }}
 					ol.draw.font.lg(v-if="roll.oracle === 'tarot'")
 						li(v-for="(drawn, index) in roll.draw" :key="drawn.card")
 							small.position(v-if="roll.draw.length > 1") {{ getSpread(roll.spread)?.places[index]?.name }}
@@ -84,7 +91,7 @@ import { defineComponent, onUnmounted, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
 import { cfg, set } from '../store';
 import { cached } from '../store/cache';
-import { isOpen, openReading, clearReading } from '../store/reading';
+import { canReview, clearReading, isOpen, openReading, reviewReading } from '../store/reading';
 import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
 import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
@@ -222,6 +229,8 @@ export default defineComponent({
 			linkToCard,
 			titleCard,
 			updateRoll,
+			canReview,
+			reviewReading,
 			deleted,
 			removeRoll,
 			undoRemove,
@@ -270,6 +279,16 @@ h1.head,
 	transition-property: outline, border-color, background-color, color;
 	transition-duration: var(--beat);
 	transition-timing-function: var(--ease-out-circ);
+}
+
+a.review {
+	color: var(--link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+
+	&:hover {
+		color: var(--flair);
+	}
 }
 
 ol.draw {

@@ -25,7 +25,7 @@ Page.query(:class="{wide: isDealt}" :theme="theme")
 import { computed, defineComponent, ref, watch } from 'vue';
 import { deck } from '../composables/cards';
 import { cached } from '../store/cache';
-import { clearReading, mendDraw } from '../store/reading';
+import { clearReading, forgetAside, mendDraw, resumeReading } from '../store/reading';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import Waiter from './Waiter.vue';
@@ -78,7 +78,11 @@ export default defineComponent({
 			(step, previous) => (justCast.value = step === 'response' && previous === 'cast')
 		);
 
-		if (props.fresh) clearReading();
+		if (props.fresh) {
+			clearReading();
+			forgetAside();
+		}
+		resumeReading();
 		mendDraw();
 
 		return {
@@ -88,7 +92,10 @@ export default defineComponent({
 			isDealt,
 			justCast,
 			theme,
-			startOver: clearReading,
+			startOver() {
+				clearReading();
+				resumeReading();
+			},
 		};
 	},
 });
