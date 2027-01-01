@@ -90,7 +90,10 @@ export default defineComponent({
 		LineGlyph,
 		HanziChar,
 	},
-	setup() {
+	props: {
+		justCast: Boolean,
+	},
+	setup(props) {
 		setLots(parseTossToBinary(cached.toss));
 		const router = useRouter();
 		const { getHexagramByBin } = useHexagrams();
@@ -144,7 +147,7 @@ export default defineComponent({
 			if (hasUserProfile()) {
 				cfg.saved = true;
 			}
-			VueScrollTo.scrollTo('#oracle_response', 500);
+			if (props.justCast) VueScrollTo.scrollTo('#oracle_response', 500);
 		});
 
 		return {

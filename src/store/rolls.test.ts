@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { addRoll, getRolls, updateRoll, deleteRoll, adoptRolls, activeRolls } from './rolls';
-import { userProfile, setUserName, resetUserProfile } from './userProfile';
+import { addRoll, hasRolls, getRolls, updateRoll, deleteRoll, activeRolls } from './rolls';
+import { setUserName, resetUserProfile } from './userProfile';
 import { Roll } from '../schema';
 
 // Mock cfg
@@ -52,6 +52,12 @@ describe('Rolls Store - localStorage persistence', () => {
 
 		expect(activeRolls.value.length).toBe(1);
 		expect(activeRolls.value[0].query).toBe('Test query');
+	});
+
+	it('should know whether there are any rolls yet', async () => {
+		expect(hasRolls()).toBe(false);
+		await addRoll({ query: 'Anyone?', toss: '678987', moment: new Date().toISOString() });
+		expect(hasRolls()).toBe(true);
 	});
 
 	it('should update a roll', async () => {
@@ -109,18 +115,13 @@ describe('Rolls Store - localStorage persistence', () => {
 		expect(activeRolls.value.length).toBe(1);
 	});
 
-	it('should adopt the rolls of a previous uid without losing any', async () => {
+	it('should prevent duplicates of a question asked more than once', async () => {
 		const moment = new Date().toISOString();
-		await addRoll({ query: 'As a guest?', toss: '678987', moment });
-		const guestUid = userProfile.uid;
+		await addRoll({ query: 'Again?', toss: '777777', moment });
+		await addRoll({ query: 'Again?', toss: '888888', moment });
+		await addRoll({ query: 'Again?', toss: '888888', moment });
 
-		userProfile.uid = 'user_from_secret';
-		await addRoll({ query: 'As myself?', toss: '777888', moment });
-		await adoptRolls(guestUid);
-
-		expect(activeRolls.value.map(r => r.query).sort()).toEqual(['As a guest?', 'As myself?']);
-		expect(activeRolls.value.every(r => r.user_id === 'user_from_secret')).toBe(true);
-		expect(localStorage.getItem(`nameless_rolls_${guestUid}`)).toBeNull();
+		expect(activeRolls.value.length).toBe(2);
 	});
 
 	it('should store rolls per user', async () => {

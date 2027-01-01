@@ -6,14 +6,14 @@ section.flex.col.string
 	h1.head.x3l Feeling the gratitude?
 	p.font.md
 		| I welcome your feedback and your support.
-	AppLink.btn.lg.outline(to="https://ko-fi.com/kerrbear")
+	AppLink.btn.lg.outline(to="https://ko-fi.com/kerryourself")
 		span 🦁 Give what feels good 🐻
 	hr
 	p.text.md
-		| Friends and fram call me&nbsp;
-		AppLink._blank(to="https://kerrbear.wtf") Kerrbear
+		| My name is&nbsp;
+		AppLink._blank(to="https://kerry.ink") Kerry Alan Snyder
 		| . I love to devsign. Here is my&nbsp;
-		AppLink._blank(to="https://krry.dev") folio
+		AppLink._blank(to="https://kerry.ink") folio
 		| .
 	p.text.md.mrg.b0
 		| I made Nameless Quest to share the profound and humbling insight that&nbsp;
@@ -31,7 +31,7 @@ section.flex.col.string
 		| As a passion project, I couldn't put a price tag on Nameless. And as an oracle, its impact can be negligible or incalculable. So it is free. I sincerely hope my efforts yield insight, prosperity, catharsis, or joy for you in some form.
 	p.text.md
 		| Your support means the world to me.
-	AppLink.btn.lg.outline(to="https://ko-fi.com/kerrbear")
+	AppLink.btn.lg.outline(to="https://ko-fi.com/kerryourself")
 		span 🏺 I have gifts to share 💗
 </template>
 

@@ -135,10 +135,19 @@ h2.tagline {
 }
 
 .brand.horiz {
+	--logo-dim: 4rem;
+	flex-direction: row;
+	align-items: center;
+	min-height: 0;
+
 	.spinnable {
 		padding: 0;
 	}
-	h1:first-child {
+	h1.nameless#llamo {
+		font-size: 1.5rem;
+	}
+	h2.tagline {
+		font-size: 0.75rem;
 		margin-top: 0;
 	}
 }

@@ -7,13 +7,13 @@ export const cachedRoll = ref<Roll | null>();
 export const activeRolls = ref<Roll[]>([]);
 
 // Storage key for rolls
-const getRollsStorageKey = (uid = userProfile.uid): string => {
-	return `nameless_rolls_${uid}`;
+const getRollsStorageKey = (): string => {
+	return `nameless_rolls_${userProfile.uid}`;
 };
 
 // Helper to load rolls from localStorage
-function loadRollsFromStorage(uid = userProfile.uid): Roll[] {
-	const key = getRollsStorageKey(uid);
+function loadRollsFromStorage(): Roll[] {
+	const key = getRollsStorageKey();
 	const stored = localStorage.getItem(key);
 	if (stored) {
 		try {
@@ -32,6 +32,10 @@ function saveRollsToStorage(rolls: Roll[]): void {
 	localStorage.setItem(key, JSON.stringify(rolls));
 }
 
+export function hasRolls(): boolean {
+	return loadRollsFromStorage().length > 0;
+}
+
 // CREATE
 export async function addRoll(roll: Omit<Roll, 'id' | 'user_id' | 'created_at'>): Promise<void> {
 	console.log('roll to save', roll);
@@ -43,9 +47,7 @@ export async function addRoll(roll: Omit<Roll, 'id' | 'user_id' | 'created_at'>)
 
 	// Avoid duplicates
 	const rolls = loadRollsFromStorage();
-	const queryIndex = rolls.map(r => r.query).indexOf(roll.query);
-	const tossIndex = rolls.map(r => r.toss).indexOf(roll.toss);
-	if (queryIndex !== -1 && queryIndex === tossIndex) {
+	if (rolls.some(r => r.query === roll.query && r.toss === roll.toss)) {
 		console.log('Duplicate roll detected, skipping');
 		return;
 	}
@@ -130,21 +132,6 @@ export async function deleteRoll(docId: string): Promise<void> {
 	activeRolls.value = filtered;
 	console.log('deleted roll', docId);
 	cfg.loading = false;
-}
-
-// Bring along the rolls of a previous uid, e.g. those cast before giving a secret phrase
-export async function adoptRolls(fromUid: string): Promise<void> {
-	if (!fromUid || fromUid === userProfile.uid) return;
-
-	const rolls = loadRollsFromStorage();
-	const known = new Set(rolls.map(r => r.id));
-	const adopted = loadRollsFromStorage(fromUid)
-		.filter(r => !known.has(r.id))
-		.map(r => ({ ...r, user_id: userProfile.uid }));
-
-	if (adopted.length > 0) saveRollsToStorage([...rolls, ...adopted]);
-	localStorage.removeItem(getRollsStorageKey(fromUid));
-	await getRolls();
 }
 
 // Helper to generate a unique roll ID

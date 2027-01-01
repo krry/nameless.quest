@@ -1,21 +1,13 @@
-import { set } from '../store';
-
-export function bound(): void {
-	if (document.documentElement.scrollLeft <= 250) {
-		set('drawer', true);
-	} else set('drawer', false);
-}
+import { cfg } from '../store';
 
 export function open(): void {
-	window.scrollTo(0, document.documentElement.scrollTop);
+	cfg.drawer = true;
 }
 
 export function close(): void {
-	const drawerWidth = window.innerWidth < 576 ? window.innerWidth - 48 : 360;
-	window.scrollTo(drawerWidth, document.documentElement.scrollTop);
+	cfg.drawer = false;
 }
 
-export function handle(bit: boolean): void {
-	if (bit) open();
-	else close();
+export function toggle(): void {
+	cfg.drawer = !cfg.drawer;
 }

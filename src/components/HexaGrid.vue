@@ -81,15 +81,16 @@ export default defineComponent({
 	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
 	transition: var(--beat);
 	border: var(--frame) solid var(--glow);
-	overflow-y: clip;
+	width: 100%;
+	/* wider than a phone, so it scrolls sideways on its own */
+	overflow-x: auto;
+	overflow-y: hidden;
+	/* keeps the first tiles clear of the menu tab */
+	padding-top: calc(var(--tab-dim) + 1rem);
 	justify-items: center;
 
 	@media (min-width: 36rem) and (min-height: 36rem) {
 		border: var(--bevel) solid var(--shade);
-	}
-
-	@media (min-width: 48rem) and (min-height: 48rem) {
-		width: 100vw;
 	}
 }
 </style>

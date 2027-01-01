@@ -78,29 +78,19 @@ nav.flex.col
 				)
 				IconBase(size="36" viewBox="0 0 17 21")
 					IconConversation
-				span(v-if="!cfg.fedback")  Send Feedback
-				span(v-if="cfg.fedback")  Feedback?
+				span(v-if="!cfg.fedback") Send Feedback
+				span(v-if="cfg.fedback") Feedback?
 		li
-			AppLink.btn.naked.mrg.mrg3.y(to="https://ko-fi.com/kerrbear")
+			AppLink.btn.naked(to="https://ko-fi.com/kerryourself")
 				IconBase(size="36" viewBox="0 0 512 640")
 					IconCoin
-				span  I love this
-		li(v-if="hasUserProfile")
-			a.btn.md.naked.signout(
-				@click.stop="logout"
-				tabindex="0"
-				)
-				IconBase(viewBox="0 0 100 125" size="28")
-					IconPeaceSign
-				|  Sign out
+				span I love this
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { cfg, set } from '../store';
 import { cached } from '../store/cache';
-import { hasUserProfile } from '../store/userProfile';
-import { logout } from '../utils/logout';
 import AppLink from './AppLink.vue';
 import IconBase from '../icons/IconBase.vue';
 import IconCoin from '../icons/IconCoin.vue';
@@ -110,7 +100,6 @@ import IconMiracle from '../icons/IconMiracle.vue';
 import IconJournal from '../icons/IconJournal.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
 import IconOpenBook from '../icons/IconOpenBook.vue';
-import IconPeaceSign from '../icons/IconPeaceSign.vue';
 import IconSpellBook from '../icons/IconSpellBook.vue';
 import IconCrystalBall from '../icons/IconCrystalBall.vue';
 import IconConversation from '../icons/IconConversation.vue';
@@ -128,7 +117,6 @@ export default defineComponent({
 		IconCandles,
 		IconOpenBook,
 		IconSpellBook,
-		IconPeaceSign,
 		IconCrystalBall,
 		IconConversation,
 	},
@@ -137,8 +125,6 @@ export default defineComponent({
 			cfg,
 			set,
 			cached,
-			logout,
-			hasUserProfile,
 		};
 	},
 	computed: {
@@ -155,78 +141,45 @@ export default defineComponent({
 }
 
 nav {
-	flex: 4 0 auto;
-	margin-top: 1rem;
-	@media (min-height: 36rem) {
-		margin-top: 2rem;
-	}
+	/* divides what's left beside the logo and theme switch among the eight rows */
+	--screen: 100vh;
+	--row: clamp(2.75rem, calc((var(--screen) - 10.5rem) / 8), 3.75rem);
+	flex: none;
+	margin: 0.5rem 0;
 	text-align: left;
+
+	@supports (height: 100dvh) {
+		--screen: 100dvh;
+	}
 }
 
 nav ul,
 nav li {
+	display: block;
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	color: var(--ink);
 }
 
-nav ul,
-nav li,
-nav a {
+nav .btn {
 	display: block;
-}
-
-nav a {
-	text-decoration: none;
-	font-size: 2ch;
+	width: 100%;
+	height: var(--row);
+	line-height: calc(var(--row) - 4px);
+	margin: 0;
+	padding: 0 0.75rem;
+	font-size: 1.125rem;
 	--font-casual: 0.75;
 	--font-mono: 0;
 	--font-weight: 555;
-	padding: 0.5em 1em;
-
-	@media (min-width: 36rem) {
-		font-size: 2.25ch;
-	}
-}
-
-nav .btn {
-	width: 100%;
-	line-height: 2;
-	padding: 0.5em 1em;
-	margin: 0;
-
-	@media (min-height: 48rem) {
-		padding: 0.25em 1em;
-		margin: 0.75rem 0;
-	}
-}
-
-nav .btn.sm {
-	width: auto;
-	display: inline-block;
+	text-decoration: none;
+	white-space: nowrap;
 }
 
 nav .btn svg {
-	margin-bottom: -0.25rem;
-}
-
-hr {
-	border-color: var(--glow);
-}
-
-.muted {
-	opacity: 0.2;
-	pointer-events: none;
-}
-
-.linklist {
-	margin-top: 2rem;
-}
-
-@media (min-height: 36rem) {
-	.linklist {
-		margin-top: 4rem;
-	}
+	width: 2.5rem;
+	height: calc(var(--row) * 0.6);
+	margin-right: 0.5rem;
 }
 </style>

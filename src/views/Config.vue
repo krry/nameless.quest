@@ -124,7 +124,7 @@ Page.config.col
 			h4.font.md.thicc Switch the Theme
 			.flex
 				ThemeSwitch(size="xl")
-	//- AppLink.btn(to="https://ko-fi.com/kerrbear") Gift our baby some diapers 🐻
+	//- AppLink.btn(to="https://ko-fi.com/kerryourself") Gift our baby some diapers 🐻
 </template>
 <script lang="ts">
 import { defineComponent, reactive, toRefs, watchEffect } from 'vue';
@@ -193,6 +193,10 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .setting {
 	margin: 1rem;
+
+	@media (max-width: 27rem) {
+		margin: 1rem 0;
+	}
 }
 
 h3 {
@@ -225,6 +229,6 @@ label + input {
 <style lang="postcss">
 .config .page {
 	/* background-color: var(--pencil); */
-	min-width: 24rem;
+	min-width: min(24rem, 100%);
 }
 </style>

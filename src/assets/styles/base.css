@@ -12,7 +12,6 @@
 html {
 	font-size: 100%;
 	font-size: 1rem;
-	min-width: 100vw;
 	min-height: 100vh;
 	font-family: var(--font);
 	background-color: var(--ground);
@@ -21,15 +20,6 @@ html {
 	-webkit-tap-highlight-color: var(--glow);
 	word-break: normal;
 	scroll-behavior: smooth;
-	scroll-snap-type: x mandatory;
-	scroll-snap-stop: normal;
-	scroll-snap-align: start;
-}
-
-@media (hover: none) and (pointer: coarse) {
-	html {
-		scroll-snap-type: x proximity;
-	}
 }
 
 body {
@@ -40,12 +30,12 @@ body {
 	background-color: var(--paper);
 	display: flex;
 	flex-wrap: nowrap;
-	overflow-x: auto;
-	min-width: calc(100vw + var(--drawer-dim));
+	overflow-x: hidden;
 }
 
 .bollard {
-	--drawer-buffer: calc(100vw - 3rem);
+	flex: 1 0 100%;
+	max-width: 100%;
 }
 
 h1,

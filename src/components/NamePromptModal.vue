@@ -17,15 +17,6 @@
                     ref="inputRef"
                     @keyup.enter.exact="handleSubmit"
                 )
-            .form-group
-                input.input.lg(
-                    v-model="inputSecret"
-                    type="password"
-                    placeholder="Secret phrase (optional)"
-                    aria-describedby="secret-hint"
-                    @keyup.enter.exact="handleSubmit"
-                )
-                p#secret-hint.hint Reopens your journal after signing out, in this browser only.
             .button-group.flex.row.mid
                 button.btn.lg.outline(@click="close") Cancel
                 button.btn.lg(
@@ -36,8 +27,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
-import { adoptRolls } from '../store/rolls';
-import { userProfile, setUserName, loginWithSecret } from '../store/userProfile';
+import { setUserName } from '../store/userProfile';
 
 export default defineComponent({
 	name: 'NamePromptModal',
@@ -53,7 +43,6 @@ export default defineComponent({
 	},
 	setup(props, { emit }) {
 		const inputName = ref('');
-		const inputSecret = ref('');
 		const inputRef = ref<HTMLInputElement | null>(null);
 
 		onMounted(() => {
@@ -63,21 +52,13 @@ export default defineComponent({
 			}
 		});
 
-		const handleSubmit = async () => {
+		const handleSubmit = () => {
 			const name = inputName.value.trim();
-			const secret = inputSecret.value.trim();
 
 			if (name) {
-				if (secret) {
-					const guestUid = userProfile.uid;
-					await loginWithSecret(name, secret);
-					await adoptRolls(guestUid);
-				} else {
-					setUserName(name);
-				}
+				setUserName(name);
 				emit('name-submitted', name);
 				inputName.value = '';
-				inputSecret.value = '';
 			}
 		};
 
@@ -91,7 +72,6 @@ export default defineComponent({
 
 		return {
 			inputName,
-			inputSecret,
 			inputRef,
 			handleSubmit,
 			close,
@@ -145,14 +125,6 @@ export default defineComponent({
 
 .form-group {
 	margin-bottom: 1.5rem;
-}
-
-.form-group .hint {
-	margin: 0.5rem 0 0;
-	font-size: 0.875rem;
-	line-height: 1.4;
-	color: var(--ink);
-	opacity: 0.7;
 }
 
 .input {

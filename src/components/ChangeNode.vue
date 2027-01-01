@@ -137,7 +137,7 @@ export default defineComponent({
 	min-height: 6.67em;
 	max-height: 9em;
 	@media (min-height: 48em) {
-		height: calc((100vh / 8) - (2 * var(--bevel)));
+		height: calc(((100vh - var(--tab-dim) - 1rem) / 8) - (2 * var(--bevel)));
 	}
 	@media (min-width: 48em) {
 		width: calc((100vw / 8) - (2 * var(--bevel)));

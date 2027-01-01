@@ -1,5 +1,6 @@
 import { RouteLocationNormalized } from 'vue-router';
 import { changeGuard } from './guards';
+import { hasRolls } from '../store/rolls';
 import Changes from '../views/Changes.vue';
 import Oracle from '../components/Oracle.vue';
 import About from '../views/About.vue';
@@ -12,7 +13,8 @@ import NotFound from '../views/NotFound.vue';
 const routes = [
 	{
 		path: '/',
-		redirect: '/journal',
+		// newcomers meet the Oracle first, the rest return to their journal
+		redirect: (): { name: string } => ({ name: hasRolls() ? 'journal' : 'oracle' }),
 	},
 	{
 		path: '/oracle',
