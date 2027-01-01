@@ -73,6 +73,7 @@ export default defineComponent({
 .menu {
 	/* always leaves room beside the drawer for its tab */
 	--drawer-width: min(var(--drawer-dim), calc(100vw - 4rem));
+	--tuck: var(--pad-50);
 	--slide: var(--beat-2) var(--ease-out-circ);
 
 	&.compact {
@@ -82,31 +83,35 @@ export default defineComponent({
 
 .menu-tab {
 	position: fixed;
-	top: 0.5rem;
-	left: 0;
-	z-index: 1003;
+	top: var(--pad1);
+	/* its left edge stays tucked behind the drawer, so the two read as one piece */
+	left: calc(var(--tuck) * -1);
+	z-index: 1002;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: var(--tab-dim);
+	width: calc(var(--tab-dim) + var(--tuck));
 	height: var(--tab-dim);
 	margin: 0;
-	padding: 0;
+	padding: 0 0 0 var(--tuck);
 	appearance: none;
 	cursor: pointer;
-	background-color: var(--paper);
-	border: 2px solid var(--glow);
-	border-left: 0;
+	background-color: var(--ground);
+	border: 0;
 	border-radius: 0 var(--bevel) var(--bevel) 0;
-	box-shadow: 0 0 0.25rem var(--glow);
-	transition: transform var(--slide), background-color var(--beat-2), box-shadow var(--beat-2);
+	box-shadow: var(--inglow);
+	transition: transform var(--slide), background-color var(--beat-2);
 
-	&:hover,
+	/* touch screens would leave the hover on after a tap */
+	@media (hover: hover) {
+		&:hover {
+			background-color: var(--silk);
+		}
+	}
+
 	&:focus-visible {
-		outline: none;
-		border-color: var(--flair);
-		background-color: var(--ground);
-		box-shadow: 0 0 0.5rem 0.125rem var(--glow);
+		outline: 2px var(--border-style) var(--flair);
+		outline-offset: 2px;
 	}
 }
 
@@ -140,7 +145,7 @@ export default defineComponent({
 	display: flex;
 	flex-flow: column nowrap;
 	width: var(--drawer-width);
-	padding: 0.5rem 1rem;
+	padding: var(--pad-50) var(--pad1) var(--lead);
 	overflow-x: hidden;
 	overflow-y: auto;
 	overscroll-behavior: contain;

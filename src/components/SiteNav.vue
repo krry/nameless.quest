@@ -143,7 +143,7 @@ export default defineComponent({
 nav {
 	/* divides what's left beside the logo and theme switch among the eight rows */
 	--screen: 100vh;
-	--row: clamp(2.75rem, calc((var(--screen) - 10.5rem) / 8), 3.75rem);
+	--row: clamp(2.75rem, calc((var(--screen) - 11.5rem) / 8), 3.75rem);
 	flex: none;
 	margin: 0.5rem 0;
 	text-align: left;
