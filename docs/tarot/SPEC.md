@@ -31,22 +31,39 @@ Three cards read as _Past, Present, Future_ by default.
 - Ids come from names, never numbers: `strength`, `justice`, `ace-of-cups`. Decks disagree about numbers. Rider-Waite-Smith has Strength at 8 and Justice at 11, and Marseille swaps them.
 - So each card keeps its identity and meaning in one place, and each deck supplies its own numbers, titles and pictures.
 
-```ts
-interface Card {
-	id: string; // 'strength', 'ace-of-cups'
-	arcana: 'major' | 'minor';
-	suit?: 'wands' | 'cups' | 'swords' | 'coins';
-	keywords: string[];
-	light: string[];
-	shadow: string[];
-	fortune: string[];
-}
+The types are in `src/schema.ts`. A deck file and a words file are separate, keyed by the same 78 ids:
 
+```ts
 interface Deck {
 	id: string;
 	name: string;
-	credit: string; // who made it, where the scans came from, and its licence
-	cards: { [cardId: string]: { number: string; title: string; image: string } };
+	words: string; // id of the words that go with it
+	credit: string; // plain text; any https:// address in it becomes a link
+	back: string; // like a card's image
+	sizes: [width: number, height: number][]; // smallest first
+	cards: {
+		[cardId: string]: {
+			number: string; // '' where the card has none
+			title: string;
+			printed?: string; // what the card itself says, if it isn't the title
+			image: string; // '/cards/marseille/fool', to which '-293.webp' is added for each width
+		};
+	};
+}
+
+interface CardWords {
+	id: string;
+	name: string;
+	credit: string;
+	cards: {
+		[cardId: string]: {
+			keywords: string[];
+			light: string[]; // one entry is shown as a paragraph, more as a list
+			shadow: string[]; // empty where a card says much the same upside down
+			fortune: string[];
+			message?: string;
+		};
+	};
 }
 
 interface Spread {
@@ -55,6 +72,14 @@ interface Spread {
 	positions: string[]; // ['Past', 'Present', 'Future']
 }
 ```
+
+### Adding a deck
+
+1. Put its pictures in `public/cards/<deck>/`, named `<card id>-<width>.webp`, with the back among them and a licence notice.
+2. Add its deck and words files under `src/data/tarot/`, and import both into the two lists at the top of `src/composables/cards.ts`.
+3. `deck` in that file is the only place that chooses a deck. Everything else follows it, so a Config setting only has to change that one line.
+
+A deck's cards are shown in the order of its file. The heading for each suit comes from the title of its ace, so "Ace of Pentacles" gives "Pentacles".
 
 ## The draw
 
@@ -85,8 +110,8 @@ Places in today's code that assume a toss and have to change:
 
 ## Pictures
 
-- Two WebP sizes per card, roughly 300px and 800px wide. Target: under 8 MB for the whole deck.
-- Load only the cards on screen. Keep them out of the app's initial offline download, and cache each one once it has been seen.
+- Two WebP sizes per card, named by each deck. Ideally about 300px and 800px wide; the Marseille has 147px and 293px, since his originals stop there. Target: under 8 MB for the whole deck. The Marseille comes to 4.8 MB on disk.
+- Load cards as they near the screen, by the browser's own lazy loading. Chrome looks far ahead: a phone-sized window fetched the whole grid in the small size. Keep them out of the app's initial offline download, and cache each one once it has been seen.
 - Every card image has alt text, and reversed cards say so in words as well as by rotation.
 
 ## Words
@@ -97,7 +122,7 @@ Chosen for the Marseille: **Yoav Ben-Dov's short interpretations**, written for 
 
 Read in full on 2027-01-01 at [cbdtarot.com](https://cbdtarot.com/the-cards/short-interpretations/). Dr. Yoav Ben-Dov (1957-2016) made the CBD ("Conver - Ben-Dov") Tarot de Marseille.
 
-- **Coverage.** All 78 cards, in English, each with upright lines and an "Inverse" entry. The 22 trumps also have a one-line message ("Message: act from the guts."). On 17 number cards the inverse is only "similar". The Three of Swords has both a real inverse and a stray "similar".
+- **Coverage.** All 78 cards, in English, each with upright lines and an "Inverse" entry. The 22 trumps also have a one-line message ("Message: act from the guts."). On 16 minor cards the inverse is only "similar". The Three of Swords has both a real inverse and a stray "similar".
 - **Fit.** Written for this pattern: Justice 8, The Force 11, card 13 "(no name)", The Fool unnumbered. Suits are wands, cups, swords and coins.
 - **Inverse is close to our shadow.** He says that without reversed cards "the "inverse" sections can be taken as negative aspects of the card". So upright as light and inverse as shadow nearly fits what we decided. "Similar" needs a design answer.
 - **Review some lines.** A few trumps mention sexual abuse, depression or a past death.
@@ -169,7 +194,7 @@ To confirm before building:
 Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
-2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`.
+2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits show on both pages.
 3. The draw: choice of oracle, spreads, shuffle and reading.
 4. Config switch for reversals, credits in Gratitude, and a word about tarot in About.
 
@@ -185,9 +210,8 @@ Each step is its own pull request, and leaves the site working.
 - Tarot lives inside Nameless.
 - Marseille first: Ben-Dov's CBD restoration of Conver's 1760 deck, with his own meanings, both under CC BY-NC-SA 3.0. Rider-Waite-Smith may follow.
 - A turned card shows its picture first, and words on a tap.
-- A reversed card leads with its shadow. Light and shadow are both always available.
+- A reversed card leads with its shadow. Light and shadow are both always available, except on the 16 cards where Ben-Dov's inverse is only "similar". Those have no shadow and say so.
 
 ## To decide
 
-- **What does a reversed card show when Ben-Dov's inverse is "similar"?** Suggested: the upright lines, with no shadow.
 - **Reversals** on by default? Suggested: yes.

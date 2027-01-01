@@ -1,0 +1,12 @@
+"CBD Tarot de Marseille" by Dr. Yoav Ben-Dov, www.cbdtarot.com, after Nicolas
+Conver's deck of 1760.
+
+Licensed under CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/),
+on his terms: https://cbdtarot.com/about/share-and-use/
+
+The MIT licence of the rest of this repository does not cover these pictures.
+Credit him, don't sell them, and share anything adapted from them under the
+same licence.
+
+Changes: renamed, converted from JPEG to WebP, and a smaller size added.
+Source: https://cbdtarot.com/dload/cbdtarot_jpgs_293x567.zip

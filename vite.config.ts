@@ -13,6 +13,16 @@ export default defineConfig({
 			includeAssets: Object.values(assets),
 			manifest: manifestConfig,
 			registerType: 'autoUpdate',
+			workbox: {
+				// too heavy to download up front, so each card is kept once it has been seen
+				runtimeCaching: [
+					{
+						urlPattern: /\/cards\/.+\.webp$/,
+						handler: 'CacheFirst',
+						options: { cacheName: 'cards', cacheableResponse: { statuses: [200] } },
+					},
+				],
+			},
 		}),
 		vue(),
 		replace({

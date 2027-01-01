@@ -1,5 +1,5 @@
 import { RouteLocationNormalized } from 'vue-router';
-import { changeGuard } from './guards';
+import { cardGuard, changeGuard } from './guards';
 import { hasRolls } from '../store/rolls';
 import Changes from '../views/Changes.vue';
 import Oracle from '../components/Oracle.vue';
@@ -8,6 +8,8 @@ import Config from '../views/Config.vue';
 import Journal from '../views/Journal.vue';
 import Gratitude from '../views/Gratitude.vue';
 import Change from '../views/Change.vue';
+import Cards from '../views/Cards.vue';
+import Card from '../views/Card.vue';
 import NotFound from '../views/NotFound.vue';
 
 const routes = [
@@ -55,6 +57,18 @@ const routes = [
 		component: Change,
 		props: true,
 		beforeEnter: changeGuard,
+	},
+	{
+		path: '/cards',
+		name: 'cards',
+		component: Cards,
+	},
+	{
+		path: '/cards/:id',
+		name: 'card',
+		component: Card,
+		props: true,
+		beforeEnter: cardGuard,
 	},
 	{
 		path: '/:pathMatch(.*)*',

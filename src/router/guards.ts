@@ -1,3 +1,4 @@
+import { getCard } from '../composables/cards';
 import { RouteLocationRaw, RouteLocationNormalized } from 'vue-router';
 
 export async function beforeEach(/*to: RouteLocationNormalized*/): Promise<
@@ -21,4 +22,8 @@ export function changeGuard(to: RouteLocationNormalized): RouteLocationRaw | boo
 	if (id < 1 || id > 64) {
 		return { name: 'not-found' };
 	} else return true;
+}
+
+export function cardGuard(to: RouteLocationNormalized): RouteLocationRaw | boolean {
+	return getCard(String(to.params.id)) ? true : { name: 'not-found' };
 }
