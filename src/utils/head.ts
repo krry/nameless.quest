@@ -52,7 +52,7 @@ export const appHeadTags = {
 		{ property: 'og:site_name', content: shortName },
 	],
 	link: [
-		{ rel: 'author', href: 'https://kerrbe.ar', undo: false },
+		{ rel: 'author', href: 'https://kerry.ink', undo: false },
 		{ rel: 'icon', href: `/${iconSvgPath}`, type: 'image/svg+xml' },
 		{ rel: 'shortcut icon', href: `/${faviconPath}`, sizes: 'any' },
 		{ rel: 'icon', type: 'image/png', sizes: '16x16', href: `/${icon16Path}` },

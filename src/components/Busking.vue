@@ -11,7 +11,7 @@ section.flex.col.string
 	hr
 	p.text.md
 		| My name is&nbsp;
-		AppLink._blank(to="https://kerrbear.wtf") Kerry Alan Snyder
+		AppLink._blank(to="https://kerry.ink") Kerry Alan Snyder
 		| . I love to devsign. Here is my&nbsp;
 		AppLink._blank(to="https://kerry.ink") folio
 		| .
