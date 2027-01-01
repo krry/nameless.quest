@@ -63,7 +63,7 @@
 					button.btn.outline.over.flipper(
 						:class="{flipping}"
 						@click="fakeCoins"
-						) 🤸 Flip Coins Virtually 🪙
+						) 🤸 Auto-cast Lines 🪙
 </template>
 
 <script lang="ts">

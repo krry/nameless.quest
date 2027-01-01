@@ -80,6 +80,7 @@ main {
 .page {
 	font-size: 125%;
 	flex: 1 0 auto;
+	overflow-x: hidden; /* stray decoration shouldn't make the page wobble sideways */
 	overflow-y: auto;
 	background-color: var(--silk);
 	margin: 1rem;

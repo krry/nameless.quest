@@ -6,6 +6,7 @@ export const cfg: { [key: string]: boolean } = reactive({
 	pinny: lsd('pinny'), // prefer pinyin visible
 	liney: lsd('liney'), // show all changing lines
 	gendy: lsd('gendy'), // prefer ungendered text
+	manpo: lsd('manpo'), // prefer manpo's translation to Wilhelm's
 	turny: lsd('turny'), // prefer vertical lines
 	navvy: lsd('navvy'), // prefer no more hints
 	beeny: lsd('beeny'), // seen the intro pane

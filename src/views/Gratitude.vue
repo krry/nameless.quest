@@ -131,6 +131,15 @@ Page.gratitude
 					| Steve VanDevender who has&nbsp;
 					AppLink._blank(to="http://hexadecimal.uoregon.edu/ching/src.html") sourced the Wilhelm-Baynes translation/interpretation of the I Ching
 					|  and provided it to the WWW.
+			li
+				p.font.alleft
+					| manpo, translator of&nbsp;
+					AppLink._blank(to="https://askyi.app") The Ask Yi I Ching
+					| , who shares it under&nbsp;
+					AppLink._blank(to="https://creativecommons.org/licenses/by/4.0/") CC BY 4.0
+					| . Choose it over Wilhelm in&nbsp;
+					router-link(to="/config") Config
+					| .
 	section.flex.col.string
 		h3.head.xxl Thanks
 		h4.font.lg to the vector artists who made these rad icons…

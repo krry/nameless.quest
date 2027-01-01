@@ -91,6 +91,19 @@ Page.config.col
 				)
 		.setting.half
 			ToggleSwitch(
+				label="Translation"
+				dis="Wilhelm"
+				dat="Manpo"
+				v-model:checked="manpo"
+				tabindex="0"
+				)
+			h5.alleft.font.mrg.t.mrg1.ib
+				span(v-if="manpo")
+					| Supreme. Successful. Favorable. Steadfast. From&nbsp;
+					AppLink._blank(to="https://askyi.app") The Ask Yi I Ching
+				span(v-else) The Creative works sublime success, furthering through perseverance.
+		.setting.half(v-if="!manpo")
+			ToggleSwitch(
 				label="Text Format"
 				dis="Genderless"
 				dat="Genderful"
@@ -168,6 +181,7 @@ export default defineComponent({
 			navvy: cfg.navvy,
 			wenny: cfg.wenny,
 			gendy: cfg.gendy,
+			manpo: cfg.manpo,
 			baguy: cfg.baguy,
 			threedy: cfg.threedy,
 		});
@@ -179,6 +193,7 @@ export default defineComponent({
 			set('navvy', rx.navvy);
 			set('wenny', rx.wenny);
 			set('gendy', rx.gendy);
+			set('manpo', rx.manpo);
 			set('baguy', rx.baguy);
 			set('threedy', rx.threedy);
 		});
