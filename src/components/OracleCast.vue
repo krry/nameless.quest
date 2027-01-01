@@ -4,11 +4,12 @@
 		button.btn.naked.back(@click="goBack") ←
 		span  Divining the Answer…
 	section.cast
-		.dyn.holding(v-if="cached.query")
+		.dyn.holding(v-if="cached.query" :class="{virtual}")
 			blockquote#query
 				h2 {{cached.query.trim()}}
 			transition(name="slide-fade" mode="out-in")
-				h3.center(v-if="cached.toss.length === 0")
+				LineStack(v-if="virtual" :toss="cached.toss")
+				h3.center(v-else-if="cached.toss.length === 0")
 					| Holding this question
 					br
 					| gently in mind
@@ -25,7 +26,7 @@
 						)
 						component( :is="lineIconByNumber(char)" )
 		.tossing
-			.field.toss
+			.field.toss(v-if="!virtual")
 				IconBase.abs.l(
 					size="48"
 					iconColor="var(--ink)"
@@ -66,7 +67,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, computed, onBeforeUnmount } from 'vue';
+import { defineComponent, ref, computed, nextTick, onBeforeUnmount } from 'vue';
+import LineStack from './LineStack.vue';
 import IconSix from '../icons/IconSix.vue';
 import IconSeven from '../icons/IconSeven.vue';
 import IconEight from '../icons/IconEight.vue';
@@ -82,6 +84,7 @@ import { symbolize, lineIconByNumber } from '../utils';
 export default defineComponent({
 	name: 'OracleCast',
 	components: {
+		LineStack,
 		IconSix,
 		IconSeven,
 		IconEight,
@@ -93,6 +96,8 @@ export default defineComponent({
 	setup() {
 		const noCoins = ref(false);
 		const flipping = ref(false);
+		// virtual casts stack their lines instead of using the text input
+		const virtual = ref(false);
 		let typer: number | undefined;
 
 		const validToss = computed(() => {
@@ -110,6 +115,8 @@ export default defineComponent({
 			// one cast at a time, starting from a clean slate
 			if (flipping.value) return;
 			cached.toss = '';
+			virtual.value = true;
+			nextTick(() => VueScrollTo.scrollTo('.cast'));
 			const fakeFlips = generateRandomToss().toString().split('');
 			let i = 0;
 			flipping.value = true;
@@ -157,6 +164,7 @@ export default defineComponent({
 		return {
 			cached,
 			flipping,
+			virtual,
 			noCoins,
 			saveToss,
 			symbolize,
@@ -200,6 +208,14 @@ h2 {
 .toss input[type='tel'] {
 	font-size: 2em;
 	width: 8ch;
+}
+
+/* leave small screens room for the stacked lines and the buttons */
+@media (max-width: 27rem) {
+	.virtual h2 {
+		font-size: 1.25rem;
+		margin: 0;
+	}
 }
 
 .recast {
