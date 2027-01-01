@@ -50,4 +50,14 @@ describe('the shuffle', () => {
 		).filter(drawn => drawn.reversed).length;
 		expect(Math.abs(reversed - 1000)).toBeLessThan(160);
 	});
+
+	it('never reverses a card that looks the same upside down', () => {
+		const turned = new Set<string>();
+		for (let i = 0; i < 200; i++) {
+			drawCards(['a', 'b', 'c'], 3, ['b']).forEach(
+				({ card, reversed }) => reversed && turned.add(card)
+			);
+		}
+		expect([...turned].sort()).toEqual(['a', 'c']);
+	});
 });

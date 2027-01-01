@@ -48,7 +48,8 @@ export default defineComponent({
 			if (!spread.value) return;
 			const draw = drawCards(
 				cards.value.map(({ id }) => id),
-				spread.value.places.length
+				spread.value.places.length,
+				deck.value.symmetric
 			);
 			// the reading keeps its deck, and is saved with the moment it was dealt
 			cache('draw', JSON.stringify(draw));

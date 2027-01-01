@@ -81,6 +81,7 @@ export interface Deck {
 	credit: string;
 	back: string; // like a card's image
 	sizes: [width: number, height: number][]; // smallest first
+	symmetric?: string[]; // ids of cards that look the same upside down, so are never reversed
 	cards: Record<string, DeckCard>;
 }
 
