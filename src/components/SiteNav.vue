@@ -85,22 +85,12 @@ nav.flex.col
 				IconBase(size="36" viewBox="0 0 512 640")
 					IconCoin
 				span  I love this
-		li(v-if="hasUserProfile")
-			a.btn.md.naked.signout(
-				@click.stop="logout"
-				tabindex="0"
-				)
-				IconBase(viewBox="0 0 100 125" size="28")
-					IconPeaceSign
-				|  Sign out
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { cfg, set } from '../store';
 import { cached } from '../store/cache';
-import { hasUserProfile } from '../store/userProfile';
-import { logout } from '../utils/logout';
 import AppLink from './AppLink.vue';
 import IconBase from '../icons/IconBase.vue';
 import IconCoin from '../icons/IconCoin.vue';
@@ -110,7 +100,6 @@ import IconMiracle from '../icons/IconMiracle.vue';
 import IconJournal from '../icons/IconJournal.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
 import IconOpenBook from '../icons/IconOpenBook.vue';
-import IconPeaceSign from '../icons/IconPeaceSign.vue';
 import IconSpellBook from '../icons/IconSpellBook.vue';
 import IconCrystalBall from '../icons/IconCrystalBall.vue';
 import IconConversation from '../icons/IconConversation.vue';
@@ -128,7 +117,6 @@ export default defineComponent({
 		IconCandles,
 		IconOpenBook,
 		IconSpellBook,
-		IconPeaceSign,
 		IconCrystalBall,
 		IconConversation,
 	},
@@ -137,8 +125,6 @@ export default defineComponent({
 			cfg,
 			set,
 			cached,
-			logout,
-			hasUserProfile,
 		};
 	},
 	computed: {
