@@ -5,7 +5,7 @@
 	blockquote.mrg.mrg1.b
 		h2 {{ query.trim() }}
 	p.font.sm.alcenter {{ done ? 'The cards say…' : 'Turn the cards when you are ready' }}
-	ol.spread(:style="{gridTemplateColumns: `repeat(${columns}, 1fr)`, maxWidth: `${columns * 12}rem`}")
+	ol.spread(:class="{tall}" :style="{gridTemplateColumns: `repeat(${columns}, 1fr)`, maxWidth: `${columns * widest}rem`}")
 		li(
 			v-for="(place, index) in places"
 			:key="index"
@@ -30,9 +30,14 @@
 	p.font.sm.alcenter(v-if="done && !read") Tap a card for its words
 	section.words(v-if="read" ref="words" :key="reading")
 		h2.font.xl {{ read.title }}
-		p.font.sm.alcenter(v-if="places.length > 1") {{ read.position }}
+		p.font.md.alcenter(v-if="places.length > 1")
+			| {{ read.position }}
+			small.meaning(v-if="read.meaning") {{ read.meaning }}
 		CardReading(:card="read.card" :reversed="read.reversed")
 		router-link.btn.naked(:to="linkToCard(read.card)") See the card's own page
+		.flex.string(v-if="places.length > 1")
+			button.btn.naked(type="button" @click="putDown") ↑ The spread
+			button.btn.naked(v-if="next" type="button" @click="tap(reading + 1)") {{ next.position }} ⇝
 	.whole.flex.string(v-if="done")
 		button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
 		router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
@@ -66,10 +71,14 @@ export default defineComponent({
 			column: spread?.places[index]?.column ?? index + 1,
 			row: spread?.places[index]?.row ?? 1,
 			crossing: spread?.places[index]?.crossing,
+			meaning: spread?.places[index]?.meaning,
 			position: spread?.places[index]?.name ?? `Card ${index + 1}`,
 		}));
 		const columns = Math.max(...places.map(({ column }) => column));
-		const sizes = `min(12rem, ${Math.ceil(80 / columns)}vw)`;
+		// taller spreads keep to smaller cards, to be seen whole
+		const tall = places.some(({ row }) => row > 1);
+		const widest = tall ? 8 : 12;
+		const sizes = `min(${widest}rem, ${Math.ceil(80 / columns)}vw)`;
 
 		// kept here as well, so that clearing the cache doesn't turn the cards back as they fade out
 		const { query } = cached;
@@ -80,7 +89,13 @@ export default defineComponent({
 		// the place in the spread whose words are showing
 		const reading = ref<number>();
 		const read = computed(() => (reading.value === undefined ? undefined : places[reading.value]));
+		const next = computed(() => done.value && places[(reading.value ?? NaN) + 1]);
 		const words = ref<HTMLElement>();
+
+		function putDown() {
+			reading.value = undefined;
+			nextTick(() => VueScrollTo.scrollTo('#oracle_spread .spread', 500, { offset: -16 }));
+		}
 
 		function tap(index: number) {
 			if (!isTurned(index)) return turn(index);
@@ -117,7 +132,23 @@ export default defineComponent({
 			});
 		});
 
-		return { columns, done, isTurned, linkToCard, places, query, read, reading, sizes, tap, words };
+		return {
+			columns,
+			done,
+			isTurned,
+			linkToCard,
+			next,
+			places,
+			putDown,
+			query,
+			read,
+			reading,
+			sizes,
+			tall,
+			tap,
+			widest,
+			words,
+		};
 	},
 });
 </script>
@@ -232,7 +263,38 @@ li {
 	}
 }
 
+/* labels take the same room whatever their length, so that cards in a row line up */
+.tall {
+	.position {
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		min-height: 3.6em;
+		font-size: 0.8rem;
+		line-height: 1.2;
+	}
+
+	.name {
+		font-size: 0.65rem;
+	}
+
+	@media (min-width: 36rem) {
+		.position {
+			min-height: 2.4em;
+			font-size: 1.125rem;
+		}
+
+		.name {
+			font-size: 0.875rem;
+		}
+	}
+}
+
 .words {
 	text-align: center;
+}
+
+.meaning {
+	display: block;
 }
 </style>

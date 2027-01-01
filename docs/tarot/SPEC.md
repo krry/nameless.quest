@@ -1,6 +1,6 @@
 # Tarot in Nameless
 
-Status: steps 1 to 3 are built. See the order of work below.
+Status: steps 1 to 4 are built. See the order of work below.
 
 Nameless becomes a house with two oracles. Both answer the same question, in the same place, and write to the same journal. Yì stays as it is.
 
@@ -18,8 +18,8 @@ Coming back to the Oracle mid-draw resumes it, as it does mid-cast.
 
 | In                                           | Later                                             |
 | -------------------------------------------- | ------------------------------------------------- |
-| Two decks of 78 cards, chosen in Config      | More decks                                        |
-| One-card and three-card spreads              | Celtic Cross and others, up to ten cards or more  |
+| Three decks of 78 cards, chosen in Config    | More decks                                        |
+| Spreads of one, three, seven and ten cards   | More spreads                                      |
 | Drawing on screen                            | Entering a draw from a deck in the hand           |
 | Reversed cards, always                       | A choice of translator or author for the meanings |
 | A page for each card, and a grid of them all | Links between cards and hexagrams                 |
@@ -84,7 +84,7 @@ interface Place {
 
 1. Put its pictures in `public/cards/<deck>/`, named `<card id>-<width>.webp`, with the back among them and a licence notice.
 2. Add its deck and words files under `src/data/tarot/`, and import both into the two lists at the top of `src/composables/cards.ts`.
-3. `deck` in that file is the only place that chooses a deck. Everything else follows it. It reads the _Tarot Deck_ switch in Config, which holds two; a third deck needs a list there instead.
+3. `deck` in that file is the only place that chooses a deck. Everything else follows it. It reads the choice made in Config, which lists every deck in the file.
 
 A deck's cards are shown in the order of its file. The heading for each suit comes from the title of its ace, so "Ace of Pentacles" gives "Pentacles".
 
@@ -206,13 +206,11 @@ To confirm before building:
 
 ## Third deck: Smith-Waite
 
-Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1909. Rider-Waite, Smith-Waite and Rider-Waite-Smith are all the same deck. Waite's own meanings are in _The Pictorial Key to the Tarot_, part III.
+Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1909. Rider-Waite, Smith-Waite and Rider-Waite-Smith are all the same deck. The words are Waite's, from _The Pictorial Key to the Tarot_, part III.
 
-- **The drawings** are reported to be in the public domain in the US, and in the UK and EU since 2022, 70 years after Smith's death. A modern restoration of them may not be.
-- **Don't use the first set of pictures.** Kerry's `rider-waite.zip` (78 cards and two backs, 1086 × 1810, files dated September 2025) says "Public Domain" in its metadata, but that describes 7 cards at 800px, so it doesn't match. The set appears to come from `mixvlad/TarotCards`. According to a search summary of that repository's 2026-12-19 release, its earlier Rider-Waite pictures were restorations by Steve Phillips (steve-p.org), not in the public domain and labelled so by mistake. The release replaces them with cleaned 1909/1910 scans from Wikimedia Commons, marked PD-old-70. None of these pages could be opened from the cloud session.
-- **Use the replacements** from that release or from Wikimedia Commons, and check each file's own page.
+- **The pictures** are Wikimedia Commons' Geldard set, marked PD-old-70, from `mixvlad/TarotCards` at `1017b5b`. That repository's earlier set, and Kerry's `rider-waite.zip` from September 2025, are not the same: its `SOURCES.md` says they were Steve Phillips' restorations, "**not** in the public domain" and "mistakenly labeled as such". Don't use those.
 - **The name.** U.S. Games Systems has registered "Rider-Waite" as a trademark, and has filed for "Smith-Waite Centennial Tarot". Crediting Smith and Waite by name describes the deck, but get proper advice before using either name to sell anything.
-- **Reversed isn't shadow.** Like Mathers, Waite writes some reversals kinder than the upright: the Empress reversed is "Light, truth, the unravelling of involved matters, public rejoicings". Show upright and reversed as he wrote them.
+- **Reversed isn't shadow.** Like Mathers, Waite writes some reversals kinder than the upright: the Empress reversed is "Light, truth, the unravelling of involved matters, public rejoicings". So his sides are called Upright and Reversed, set by `sides` in his words file.
 
 ## Order of work
 
@@ -221,7 +219,7 @@ Each step is its own pull request, and leaves the site working.
 1. Journal and cache learn about draws. Nothing visible changes.
 2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits show on both pages.
 3. The draw: choice of oracle, spreads, shuffle and reading.
-4. Larger spreads, from the shortlist in `SPREADS.md`.
+4. Smith-Waite, the Horseshoe and the Celtic Cross. Wirth's cross may follow (see `SPREADS.md`).
 5. A word about tarot in About. Kerry wants to think about this one. Gratitude already has its credits.
 
 ## Done when

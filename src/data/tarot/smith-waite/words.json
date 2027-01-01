@@ -1,0 +1,654 @@
+{
+	"id": "waite",
+	"name": "A. E. Waite",
+	"sides": ["Upright", "Reversed"],
+	"credit": "Words by A. E. Waite, from \"The Pictorial Key to the Tarot\" (London, Rider, 1911), in the public domain.",
+	"cards": {
+		"fool": {
+			"keywords": [],
+			"light": ["Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment."],
+			"shadow": ["Negligence, absence, distribution, carelessness, apathy, nullity, vanity."],
+			"fortune": []
+		},
+		"magician": {
+			"keywords": [],
+			"light": [
+				"Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male."
+			],
+			"shadow": ["Physician, Magus, mental disease, disgrace, disquiet."],
+			"fortune": []
+		},
+		"high-priestess": {
+			"keywords": [],
+			"light": [
+				"Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science."
+			],
+			"shadow": ["Passion, moral or physical ardour, conceit, surface knowledge."],
+			"fortune": []
+		},
+		"empress": {
+			"keywords": [],
+			"light": [
+				"Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance."
+			],
+			"shadow": [
+				"Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+			],
+			"fortune": []
+		},
+		"emperor": {
+			"keywords": [],
+			"light": [
+				"Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will."
+			],
+			"shadow": [
+				"Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+			],
+			"fortune": []
+		},
+		"hierophant": {
+			"keywords": [],
+			"light": [
+				"Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse."
+			],
+			"shadow": ["Society, good understanding, concord, overkindness, weakness."],
+			"fortune": []
+		},
+		"lovers": {
+			"keywords": [],
+			"light": ["Attraction, love, beauty, trials overcome."],
+			"shadow": [
+				"Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties of all kinds."
+			],
+			"fortune": []
+		},
+		"chariot": {
+			"keywords": [],
+			"light": ["Succour, providence; also war, triumph, presumption, vengeance, trouble."],
+			"shadow": ["Riot, quarrel, dispute, litigation, defeat."],
+			"fortune": []
+		},
+		"strength": {
+			"keywords": [],
+			"light": ["Power, energy, action, courage, magnanimity; also complete success and honours."],
+			"shadow": ["Despotism, abuse of power, weakness, discord, sometimes even disgrace."],
+			"fortune": []
+		},
+		"hermit": {
+			"keywords": [],
+			"light": [
+				"Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption."
+			],
+			"shadow": ["Concealment, disguise, policy, fear, unreasoned caution."],
+			"fortune": []
+		},
+		"wheel-of-fortune": {
+			"keywords": [],
+			"light": ["Destiny, fortune, success, elevation, luck, felicity."],
+			"shadow": ["Increase, abundance, superfluity."],
+			"fortune": []
+		},
+		"justice": {
+			"keywords": [],
+			"light": ["Equity, rightness, probity, executive; triumph of the deserving side in law."],
+			"shadow": [
+				"Law in all its departments, legal complications, bigotry, bias, excessive severity."
+			],
+			"fortune": []
+		},
+		"hanged-man": {
+			"keywords": [],
+			"light": [
+				"Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy."
+			],
+			"shadow": ["Selfishness, the crowd, body politic."],
+			"fortune": []
+		},
+		"death": {
+			"keywords": [],
+			"light": [
+				"End, mortality, destruction, corruption; also, for a man, the loss of a benefactor; for a woman, many contrarieties; for a maid, failure of marriage projects."
+			],
+			"shadow": ["Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."],
+			"fortune": []
+		},
+		"temperance": {
+			"keywords": [],
+			"light": ["Economy, moderation, frugality, management, accommodation."],
+			"shadow": [
+				"Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+			],
+			"fortune": []
+		},
+		"devil": {
+			"keywords": [],
+			"light": [
+				"Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil."
+			],
+			"shadow": ["Evil fatality, weakness, pettiness, blindness."],
+			"fortune": []
+		},
+		"tower": {
+			"keywords": [],
+			"light": [
+				"Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It is a card in particular of unforeseen catastrophe."
+			],
+			"shadow": [
+				"According to one account, the same in a lesser degree; also oppression, imprisonment, tyranny."
+			],
+			"fortune": []
+		},
+		"star": {
+			"keywords": [],
+			"light": [
+				"Loss, theft, privation, abandonment; another reading says — hope and bright prospects."
+			],
+			"shadow": ["Arrogance, haughtiness, impotence."],
+			"fortune": []
+		},
+		"moon": {
+			"keywords": [],
+			"light": [
+				"Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error."
+			],
+			"shadow": ["Instability, inconstancy, silence, lesser degrees of deception and error."],
+			"fortune": []
+		},
+		"sun": {
+			"keywords": [],
+			"light": ["Material happiness, fortunate marriage, contentment."],
+			"shadow": ["The same in a lesser sense."],
+			"fortune": []
+		},
+		"judgement": {
+			"keywords": [],
+			"light": [
+				"Change of position, renewal, outcome. Another account specifies total loss through lawsuit."
+			],
+			"shadow": ["Weakness, pusillanimity, simplicity; also deliberation, decision, sentence."],
+			"fortune": []
+		},
+		"world": {
+			"keywords": [],
+			"light": ["Assured success, recompense, voyage, route, emigration, flight, change of place."],
+			"shadow": ["Inertia, fixity, stagnation, permanence."],
+			"fortune": []
+		},
+		"ace-of-wands": {
+			"keywords": [],
+			"light": [
+				"Creation, invention, enterprise, the powers which result in these; principle, beginning, source; birth, family, origin, and in a sense the virility which is behind them; the starting point of enterprises; according to another account, money, fortune, inheritance."
+			],
+			"shadow": ["Fall, decadence, ruin, perdition, to perish; also a certain clouded joy."],
+			"fortune": []
+		},
+		"two-of-wands": {
+			"keywords": [],
+			"light": [
+				"Between the alternative readings there is no marriage possible; on the one hand, riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness, mortification. The design gives one suggestion; here is a lord overlooking his dominion and alternately contemplating a globe; it looks like the malady, the mortification, the sadness of Alexander amidst the grandeur of this world's wealth."
+			],
+			"shadow": ["Surprise, wonder, enchantment, emotion, trouble, fear."],
+			"fortune": []
+		},
+		"three-of-wands": {
+			"keywords": [],
+			"light": [
+				"He symbolizes established strength, enterprise, effort, trade, commerce, discovery; those are his ships, bearing his merchandise, which are sailing over the sea. The card also signifies able co-operation in business, as if the successful merchant prince were looking from his side towards yours with a view to help you."
+			],
+			"shadow": [
+				"The end of troubles, suspension or cessation of adversity, toil and disappointment."
+			],
+			"fortune": []
+		},
+		"four-of-wands": {
+			"keywords": [],
+			"light": [
+				"They are for once almost on the surface — country life, haven of refuge, a species of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected work of these."
+			],
+			"shadow": [
+				"The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment."
+			],
+			"fortune": []
+		},
+		"five-of-wands": {
+			"keywords": [],
+			"light": [
+				"Imitation, as, for example, sham fight, but also the strenuous competition and struggle of the search after riches and fortune. In this sense it connects with the battle of life. Hence some attributions say that it is a card of gold, gain, opulence."
+			],
+			"shadow": ["Litigation, disputes, trickery, contradiction."],
+			"fortune": []
+		},
+		"six-of-wands": {
+			"keywords": [],
+			"light": [
+				"The card has been so designed that it can cover several significations; on the surface, it is a victor triumphing, but it is also great news, such as might be carried in state by the King's courier; it is expectation crowned with its own desire, the crown of hope, and so forth."
+			],
+			"shadow": [
+				"Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty, as of gates being opened to the enemy; also indefinite delay."
+			],
+			"fortune": []
+		},
+		"seven-of-wands": {
+			"keywords": [],
+			"light": [
+				"It is a card of valour, for, on the surface, six are attacking one, who has, however, the vantage position. On the intellectual plane, it signifies discussion, wordy strife; in business — negotiations, war of trade, barter, competition. It is further a card of success, for the combatant is on the top and his enemies may be unable to reach him."
+			],
+			"shadow": ["Perplexity, embarrassments, anxiety. It is also a caution against indecision."],
+			"fortune": []
+		},
+		"eight-of-wands": {
+			"keywords": [],
+			"light": [
+				"Activity in undertakings, the path of such activity, swiftness, as that of an express messenger; great haste, great hope, speed towards an end which promises assured felicity; generally, that which is on the move; also the arrows of love."
+			],
+			"shadow": [
+				"Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic disputes for persons who are married."
+			],
+			"fortune": []
+		},
+		"nine-of-wands": {
+			"keywords": [],
+			"light": [
+				"The card signifies strength in opposition. If attacked, the person will meet an onslaught boldly; and his build shews, that he may prove a formidable antagonist. With this main significance there are all its possible adjuncts — delay, suspension, adjournment."
+			],
+			"shadow": ["Obstacles, adversity, calamity."],
+			"fortune": []
+		},
+		"ten-of-wands": {
+			"keywords": [],
+			"light": [
+				"A card of many significances, and some of the readings cannot be harmonized. I set aside that which connects it with honour and good faith. The chief meaning is oppression simply, but it is also fortune, gain, any kind of success, and then it is the oppression of these things. It is also a card of false-seeming, disguise, perfidy. The place which the figure is approaching may suffer from the rods that he carries. Success is stultified if the Nine of Swords follows, and if it is a question of a lawsuit, there will be certain loss."
+			],
+			"shadow": ["Contrarieties, difficulties, intrigues, and their analogies."],
+			"fortune": []
+		},
+		"page-of-wands": {
+			"keywords": [],
+			"light": [
+				"Dark young man, faithful, a lover, an envoy, a postman. Beside a man, he will bear favourable testimony concerning him. A dangerous rival, if followed by the Page of Cups. Has the chief qualities of his suit. He may signify family intelligence."
+			],
+			"shadow": [
+				"Anecdotes, announcements, evil news. Also indecision and the instability which accompanies it."
+			],
+			"fortune": []
+		},
+		"knight-of-wands": {
+			"keywords": [],
+			"light": [
+				"Departure, absence, flight, emigration. A dark young man, friendly. Change of residence."
+			],
+			"shadow": ["Rupture, division, interruption, discord."],
+			"fortune": []
+		},
+		"queen-of-wands": {
+			"keywords": [],
+			"light": [
+				"A dark woman, countrywoman, friendly, chaste, loving, honourable. If the card beside her signifies a man, she is well disposed towards him; if a woman, she is interested in the Querent. Also, love of money, or a certain success in business."
+			],
+			"shadow": [
+				"Good, economical, obliging, serviceable. Signifies also — but in certain positions and in the neighbourhood of other cards tending in such directions — opposition, jealousy, even deceit and infidelity."
+			],
+			"fortune": []
+		},
+		"king-of-wands": {
+			"keywords": [],
+			"light": [
+				"Dark man, friendly, countryman, generally married, honest and conscientious. The card always signifies honesty, and may mean news concerning an unexpected heritage to fall in before very long."
+			],
+			"shadow": ["Good, but severe; austere, yet tolerant."],
+			"fortune": []
+		},
+		"ace-of-cups": {
+			"keywords": [],
+			"light": [
+				"House of the true heart, joy, content, abode, nourishment, abundance, fertility; Holy Table, felicity hereof."
+			],
+			"shadow": ["House of the false heart, mutation, instability, revolution."],
+			"fortune": []
+		},
+		"two-of-cups": {
+			"keywords": [],
+			"light": [
+				"Love, passion, friendship, affinity, union, concord, sympathy, the interrelation of the sexes, and — as a suggestion apart from all offices of divination — that desire which is not in Nature, but by which Nature is sanctified."
+			],
+			"shadow": ["Passion."],
+			"fortune": []
+		},
+		"three-of-cups": {
+			"keywords": [],
+			"light": [
+				"The conclusion of any matter in plenty, perfection and merriment; happy issue, victory, fulfilment, solace, healing."
+			],
+			"shadow": [
+				"Expedition, dispatch, achievement, end. It signifies also the side of excess in physical enjoyment, and the pleasures of the senses."
+			],
+			"fortune": []
+		},
+		"four-of-cups": {
+			"keywords": [],
+			"light": [
+				"Weariness, disgust, aversion, imaginary vexations, as if the wine of this world had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel, but he sees no consolation therein. This is also a card of blended pleasure."
+			],
+			"shadow": ["Novelty, presage, new instruction, new relations."],
+			"fortune": []
+		},
+		"five-of-cups": {
+			"keywords": [],
+			"light": [
+				"It is a card of loss, but something remains over; three have been taken, but two are left; it is a card of inheritance, patrimony, transmission, but not corresponding to expectations; with some interpreters it is a card of marriage, but not without bitterness or frustration."
+			],
+			"shadow": ["News, alliances, affinity, consanguinity, ancestry, return, false projects."],
+			"fortune": []
+		},
+		"six-of-cups": {
+			"keywords": [],
+			"light": [
+				"A card of the past and of memories, looking back, as — for example — on childhood; happiness, enjoyment, but coming rather from the past; things that have vanished. Another reading reverses this, giving new relations, new knowledge, new environment, and then the children are disporting in an unfamiliar precinct."
+			],
+			"shadow": ["The future, renewal, that which will come to pass presently."],
+			"fortune": []
+		},
+		"seven-of-cups": {
+			"keywords": [],
+			"light": [
+				"Fairy favours, images of reflection, sentiment, imagination, things seen in the glass of contemplation; some attainment in these degrees, but nothing permanent or substantial is suggested."
+			],
+			"shadow": ["Desire, will, determination, project."],
+			"fortune": []
+		},
+		"eight-of-cups": {
+			"keywords": [],
+			"light": [
+				"The card speaks for itself on the surface, but other readings are entirely antithetical — giving joy, mildness, timidity, honour, modesty. In practice, it is usually found that the card shews the decline of a matter, or that a matter which has been thought to be important is really of slight consequence — either for good or evil."
+			],
+			"shadow": ["Great joy, happiness, feasting."],
+			"fortune": []
+		},
+		"nine-of-cups": {
+			"keywords": [],
+			"light": [
+				"Concord, contentment, physical bien-être; also victory, success, advantage; satisfaction for the Querent or person for whom the consultation is made."
+			],
+			"shadow": [
+				"Truth, loyalty, liberty; but the readings vary and include mistakes, imperfections, etc."
+			],
+			"fortune": []
+		},
+		"ten-of-cups": {
+			"keywords": [],
+			"light": [
+				"Contentment, repose of the entire heart; the perfection of that state; also perfection of human love and friendship; if with several picture-cards, a person who is taking charge of the Querent's interests; also the town, village or country inhabited by the Querent."
+			],
+			"shadow": ["Repose of the false heart, indignation, violence."],
+			"fortune": []
+		},
+		"page-of-cups": {
+			"keywords": [],
+			"light": [
+				"Fair young man, one impelled to render service and with whom the Querent will be connected; a studious youth; news, message; application, reflection, meditation; also these things directed to business."
+			],
+			"shadow": ["Taste, inclination, attachment, seduction, deception, artifice."],
+			"fortune": []
+		},
+		"knight-of-cups": {
+			"keywords": [],
+			"light": [
+				"Arrival, approach — sometimes that of a messenger; advances, proposition, demeanour, invitation, incitement."
+			],
+			"shadow": ["Trickery, artifice, subtlety, swindling, duplicity, fraud."],
+			"fortune": []
+		},
+		"queen-of-cups": {
+			"keywords": [],
+			"light": [
+				"Good, fair woman; honest, devoted woman, who will do service to the Querent; loving intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom, virtue; a perfect spouse and a good mother."
+			],
+			"shadow": [
+				"The accounts vary; good woman; otherwise, distinguished woman but one not to be trusted; perverse woman; vice, dishonour, depravity."
+			],
+			"fortune": []
+		},
+		"king-of-cups": {
+			"keywords": [],
+			"light": [
+				"Fair man, man of business, law, or divinity; responsible, disposed to oblige the Querent; also equity, art and science, including those who profess science, law and art; creative intelligence."
+			],
+			"shadow": [
+				"Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage, considerable loss."
+			],
+			"fortune": []
+		},
+		"ace-of-swords": {
+			"keywords": [],
+			"light": [
+				"Triumph, the excessive degree in everything, conquest, triumph of force. It is a card of great force, in love as well as in hatred. The crown may carry a much higher significance than comes usually within the sphere of fortune-telling."
+			],
+			"shadow": [
+				"The same, but the results are disastrous; another account says — conception, childbirth, augmentation, multiplicity."
+			],
+			"fortune": []
+		},
+		"two-of-swords": {
+			"keywords": [],
+			"light": [
+				"Conformity and the equipoise which it suggests, courage, friendship, concord in a state of arms; another reading gives tenderness, affection, intimacy. The suggestion of harmony and other favourable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs."
+			],
+			"shadow": ["Imposture, falsehood, duplicity, disloyalty."],
+			"fortune": []
+		},
+		"three-of-swords": {
+			"keywords": [],
+			"light": [
+				"Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally, being too simple and obvious to call for specific enumeration."
+			],
+			"shadow": ["Mental alienation, error, loss, distraction, disorder, confusion."],
+			"fortune": []
+		},
+		"four-of-swords": {
+			"keywords": [],
+			"light": [
+				"Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these last that have suggested the design."
+			],
+			"shadow": ["Wise administration, circumspection, economy, avarice, precaution, testament."],
+			"fortune": []
+		},
+		"five-of-swords": {
+			"keywords": [],
+			"light": [
+				"Degradation, destruction, revocation, infamy, dishonour, loss, with the variants and analogues of these."
+			],
+			"shadow": ["The same; burial and obsequies."],
+			"fortune": []
+		},
+		"six-of-swords": {
+			"keywords": [],
+			"light": ["Journey by water, route, way, envoy, commissionary, expedient."],
+			"shadow": [
+				"Declaration, confession, publicity; one account says that it is a proposal of love."
+			],
+			"fortune": []
+		},
+		"seven-of-swords": {
+			"keywords": [],
+			"light": [
+				"Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail, annoyance. The design is uncertain in its import, because the significations are widely at variance with each other."
+			],
+			"shadow": ["Good advice, counsel, instruction, slander, babbling."],
+			"fortune": []
+		},
+		"eight-of-swords": {
+			"keywords": [],
+			"light": [
+				"Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny; also sickness."
+			],
+			"shadow": [
+				"Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality."
+			],
+			"fortune": []
+		},
+		"nine-of-swords": {
+			"keywords": [],
+			"light": ["Death, failure, miscarriage, delay, deception, disappointment, despair."],
+			"shadow": ["Imprisonment, suspicion, doubt, reasonable fear, shame."],
+			"fortune": []
+		},
+		"ten-of-swords": {
+			"keywords": [],
+			"light": [
+				"Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death."
+			],
+			"shadow": [
+				"Advantage, profit, success, favour, but none of these are permanent; also power and authority."
+			],
+			"fortune": []
+		},
+		"page-of-swords": {
+			"keywords": [],
+			"light": [
+				"Authority, overseeing, secret service, vigilance, spying, examination, and the qualities thereto belonging."
+			],
+			"shadow": [
+				"More evil side of these qualities; what is unforeseen, unprepared state; sickness is also intimated."
+			],
+			"fortune": []
+		},
+		"knight-of-swords": {
+			"keywords": [],
+			"light": [
+				"Skill, bravery, capacity, defence, address, enmity, wrath, war, destruction, opposition, resistance, ruin. There is therefore a sense in which the card signifies death, but it carries this meaning only in its proximity to other cards of fatality."
+			],
+			"shadow": ["Imprudence, incapacity, extravagance."],
+			"fortune": []
+		},
+		"queen-of-swords": {
+			"keywords": [],
+			"light": [
+				"Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation, separation."
+			],
+			"shadow": ["Malice, bigotry, artifice, prudery, bale, deceit."],
+			"fortune": []
+		},
+		"king-of-swords": {
+			"keywords": [],
+			"light": [
+				"Whatsoever arises out of the idea of judgment and all its connexions — power, command, authority, militant intelligence, law, offices of the crown, and so forth."
+			],
+			"shadow": ["Cruelty, perversity, barbarity, perfidy, evil intention."],
+			"fortune": []
+		},
+		"ace-of-coins": {
+			"keywords": [],
+			"light": ["Perfect contentment, felicity, ecstasy; also speedy intelligence; gold."],
+			"shadow": [
+				"The evil side of wealth, bad intelligence; also great riches. In any case it shews prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not."
+			],
+			"fortune": []
+		},
+		"two-of-coins": {
+			"keywords": [],
+			"light": [
+				"On the one hand it is represented as a card of gaiety, recreation and its connexions, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment."
+			],
+			"shadow": [
+				"Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange."
+			],
+			"fortune": []
+		},
+		"three-of-coins": {
+			"keywords": [],
+			"light": [
+				"Métier, trade, skilled labour; usually, however, regarded as a card of nobility, aristocracy, renown, glory."
+			],
+			"shadow": ["Mediocrity, in work and otherwise, puerility, pettiness, weakness."],
+			"fortune": []
+		},
+		"four-of-coins": {
+			"keywords": [],
+			"light": [
+				"The surety of possessions, cleaving to that which one has, gift, legacy, inheritance."
+			],
+			"shadow": ["Suspense, delay, opposition."],
+			"fortune": []
+		},
+		"five-of-coins": {
+			"keywords": [],
+			"light": [
+				"The card foretells material trouble above all, whether in the form illustrated — that is, destitution — or otherwise. For some cartomancists, it is a card of love and lovers — wife, husband, friend, mistress; also concordance, affinities. These alternatives cannot be harmonized."
+			],
+			"shadow": ["Disorder, chaos, ruin, discord, profligacy."],
+			"fortune": []
+		},
+		"six-of-coins": {
+			"keywords": [],
+			"light": [
+				"Presents, gifts, gratification; another account says attention, vigilance; now is the accepted time, present prosperity, etc."
+			],
+			"shadow": ["Desire, cupidity, envy, jealousy, illusion."],
+			"fortune": []
+		},
+		"seven-of-coins": {
+			"keywords": [],
+			"light": [
+				"These are exceedingly contradictory; in the main, it is a card of money, business, barter; but one reading gives altercation, quarrels — and another innocence, ingenuity, purgation."
+			],
+			"shadow": ["Cause for anxiety regarding money which it may be proposed to lend."],
+			"fortune": []
+		},
+		"eight-of-coins": {
+			"keywords": [],
+			"light": [
+				"Work, employment, commission, craftsmanship, skill in craft and business, perhaps in the preparatory stage."
+			],
+			"shadow": [
+				"Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession of skill, in the sense of the ingenious mind turned to cunning and intrigue."
+			],
+			"fortune": []
+		},
+		"nine-of-coins": {
+			"keywords": [],
+			"light": ["Prudence, safety, success, accomplishment, certitude, discernment."],
+			"shadow": ["Roguery, deception, voided project, bad faith."],
+			"fortune": []
+		},
+		"ten-of-coins": {
+			"keywords": [],
+			"light": ["Gain, riches; family matters, archives, extraction, the abode of a family."],
+			"shadow": [
+				"Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension."
+			],
+			"fortune": []
+		},
+		"page-of-coins": {
+			"keywords": [],
+			"light": [
+				"Application, study, scholarship, reflection; another reading says news, messages and the bringer thereof; also rule, management."
+			],
+			"shadow": ["Prodigality, dissipation, liberality, luxury; unfavourable news."],
+			"fortune": []
+		},
+		"knight-of-coins": {
+			"keywords": [],
+			"light": [
+				"Utility, serviceableness, interest, responsibility, rectitude — all on the normal and external plane."
+			],
+			"shadow": [
+				"Inertia, idleness, repose of that kind, stagnation; also placidity, discouragement, carelessness."
+			],
+			"fortune": []
+		},
+		"queen-of-coins": {
+			"keywords": [],
+			"light": ["Opulence, generosity, magnificence, security, liberty."],
+			"shadow": ["Evil, suspicion, suspense, fear, mistrust."],
+			"fortune": []
+		},
+		"king-of-coins": {
+			"keywords": [],
+			"light": [
+				"Valour, realizing intelligence, business and normal intellectual aptitude, sometimes mathematical gifts and attainments of this kind; success in these paths."
+			],
+			"shadow": ["Vice, weakness, ugliness, perversity, corruption, peril."],
+			"fortune": []
+		}
+	}
+}

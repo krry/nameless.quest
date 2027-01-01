@@ -1,23 +1,33 @@
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { RouteLocationRaw } from 'vue-router';
 import { Card, CardWords, Deck, DrawnCard, Suit } from '../schema';
 import marseille from '../data/tarot/marseille/deck.json';
 import benDov from '../data/tarot/marseille/words.json';
 import soimoi from '../data/tarot/soimoi/deck.json';
 import mcElroy from '../data/tarot/soimoi/words.json';
-import { cfg } from '../store';
+import smithWaite from '../data/tarot/smith-waite/deck.json';
+import waite from '../data/tarot/smith-waite/words.json';
 
 // each deck names the words that go with it, and both know a card by the same id
-const decks = [marseille, soimoi] as unknown as Deck[];
-const words: CardWords[] = [benDov, mcElroy];
+export const decks = [marseille, smithWaite, soimoi] as unknown as Deck[];
+const words: CardWords[] = [benDov, waite, mcElroy];
+
+// 'soimoi' was a switch of its own when there were only two decks
+const KEY = 'tarot_deck';
+const chosen = ref(
+	localStorage.getItem(KEY) ?? (localStorage.getItem('soimoi') === 'true' ? 'soimoi' : '')
+);
+
+export function chooseDeck(id: string): void {
+	localStorage.setItem(KEY, id);
+	chosen.value = id;
+}
 
 /** the deck in use: the only place that chooses one */
-export const deck = computed<Deck>(() => decks[cfg.soimoi ? 1 : 0]);
+export const deck = computed<Deck>(() => decks.find(({ id }) => id === chosen.value) ?? decks[0]);
 
-const wordsFor = (deck: Deck): CardWords => words.find(({ id }) => id === deck.words) as CardWords;
-
-/** the words that go with the deck in use */
-export const deckWords = computed(() => wordsFor(deck.value));
+export const wordsFor = (deck: Deck): CardWords =>
+	words.find(({ id }) => id === deck.words) as CardWords;
 
 /** who to thank for a deck's pictures and its words */
 export const creditsFor = (deck: Deck): string[] => [deck.credit, wordsFor(deck).credit];
@@ -36,6 +46,7 @@ const cardsByDeck = new Map<string, Card[]>(
 			id,
 			deck,
 			suit: suitOf(id),
+			sides: wordsFor(deck).sides ?? ['Light', 'Shadow'],
 			...card,
 			...wordsFor(deck).cards[id],
 		})),

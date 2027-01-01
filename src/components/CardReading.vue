@@ -29,11 +29,11 @@ export default defineComponent({
 		reversed: Boolean,
 	},
 	setup(props) {
-		// both sides are always there to read, a reversed card just leads with its shadow
+		// both sides are always there to read, a reversed card just leads with its second
 		const sides = computed(() => {
 			const both = [
-				{ name: 'Light', lines: props.card.light },
-				{ name: 'Shadow', lines: props.card.shadow },
+				{ name: props.card.sides[0], lines: props.card.light },
+				{ name: props.card.sides[1], lines: props.card.shadow },
 			].filter(side => side.lines.length);
 			return props.reversed ? both.reverse() : both;
 		});

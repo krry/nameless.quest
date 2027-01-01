@@ -2,7 +2,7 @@
 .credits
 	p.credit.font.sm.alcenter(v-for="credit in deck ? creditsFor(deck) : allCredits" :key="credit")
 		template(v-for="(part, index) in split(credit)" :key="index")
-			app-link(v-if="part.startsWith('http')" :to="part") {{ part.replace(/^https?:\/\/|\/$/g, '') }}
+			app-link(v-if="part.startsWith('http')" :to="part") {{ decodeURI(part).replace(/^https?:\/\/|\/$/g, '') }}
 			template(v-else) {{ part }}
 </template>
 
@@ -25,7 +25,7 @@ export default defineComponent({
 	setup() {
 		// credits are plain text, so their addresses are picked out to be links
 		const split = (credit: string): string[] => credit.split(/(https?:\/\/[^\s)]+)/);
-		return { allCredits, creditsFor, split };
+		return { allCredits, creditsFor, decodeURI, split };
 	},
 });
 </script>

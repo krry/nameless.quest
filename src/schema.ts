@@ -95,6 +95,7 @@ export interface DeckCard {
 export interface CardWords {
 	id: string;
 	name: string;
+	sides?: string[]; // what they call the two sides, if not Light and Shadow
 	credit: string;
 	cards: Record<string, CardMeaning>;
 }
@@ -109,6 +110,7 @@ export interface CardMeaning {
 
 export interface Card extends DeckCard, CardMeaning {
 	id: string;
+	sides: string[];
 	deck: Deck;
 	suit?: Suit; // trumps have none
 }
@@ -116,12 +118,14 @@ export interface Card extends DeckCard, CardMeaning {
 export interface Spread {
 	id: string;
 	name: string;
+	hint: string; // what it is good for
 	places: Place[];
 }
 
 /** where a card sits in a spread, and what it speaks of */
 export interface Place {
 	name: string;
+	meaning?: string;
 	column: number; // from 1
 	row: number; // from 1
 	crossing?: boolean; // lies sideways over the card already there
