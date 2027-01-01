@@ -1,7 +1,7 @@
 {
 	"id": "mcelroy",
 	"name": "Mark McElroy",
-	"credit": "From \"A Guide to Tarot Card Meanings\" by Mark McElroy, who released its text into the public domain (https://markmcelroy.gumroad.com/l/xYra). Gendered wording edited for Nameless.",
+	"credit": "Words from \"A Guide to Tarot Card Meanings\" by Mark McElroy (https://markmcelroy.gumroad.com/l/xYra), who released them into the public domain. Gendered wording edited for Nameless.",
 	"cards": {
 		"fool": {
 			"keywords": ["freedom", "faith", "inexperience", "innocence"],
