@@ -3,7 +3,7 @@
 	p.message.text.lg.alcenter(v-if="card.message") {{ card.message }}
 	p.message.text.lg.alcenter(v-if="card.keywords.length") {{ card.keywords.join(', ') }}
 	section(v-for="side in sides" :key="side.name")
-		h2.font.lg {{ side.name }}
+		h2.font.lg(v-if="sides.length > 1") {{ side.name }}
 		p.text.md(v-if="side.lines.length === 1") {{ side.lines[0] }}
 		ul.text.md(v-else)
 			li(v-for="line in side.lines" :key="line") {{ line }}
@@ -12,7 +12,6 @@
 		summary.font.lg Fortune says…
 		ul.text.md
 			li(v-for="line in card.fortune" :key="line") {{ line }}
-	p.text.md.alcenter(v-if="!card.shadow.length") Upside down, it says much the same.
 </template>
 
 <script lang="ts">
