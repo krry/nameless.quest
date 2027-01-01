@@ -69,6 +69,49 @@ export const defHex: Hexagram = {
 	],
 };
 
+export type Suit = 'wands' | 'cups' | 'swords' | 'coins';
+
+// cards go by the same ids in every deck: 'strength', 'ace-of-cups'
+
+/** what a deck says of its own cards: pictures, titles and numbers */
+export interface Deck {
+	id: string;
+	name: string;
+	words: string; // id of the words that go with it
+	credit: string;
+	back: string; // like a card's image
+	sizes: [width: number, height: number][]; // smallest first
+	cards: Record<string, DeckCard>;
+}
+
+export interface DeckCard {
+	number: string; // '' where the card has none
+	title: string;
+	printed?: string; // what the card itself says, if it isn't the title
+	image: string; // '/cards/deck/fool', to which '-293.webp' is added for each width
+}
+
+/** what the cards mean, apart from any deck */
+export interface CardWords {
+	id: string;
+	name: string;
+	credit: string;
+	cards: Record<string, CardMeaning>;
+}
+
+export interface CardMeaning {
+	keywords: string[];
+	light: string[];
+	shadow: string[]; // empty where a card says much the same upside down
+	fortune: string[];
+	message?: string;
+}
+
+export interface Card extends DeckCard, CardMeaning {
+	id: string;
+	suit?: Suit; // trumps have none
+}
+
 export interface DrawnCard {
 	card: string; // a card's id, like 'ace-of-cups'
 	reversed: boolean;

@@ -33,7 +33,8 @@ transition(name="fade")
 				blockquote.query.mrg0
 					h2 {{ roll.query }}
 					ol.draw.font.lg(v-if="roll.oracle === 'tarot'")
-						li(v-for="drawn in roll.draw" :key="drawn.card") {{ titleCard(drawn) }}
+						li(v-for="drawn in roll.draw" :key="drawn.card")
+							router-link.btn.naked.skinny(:to="{ name: 'card', params: { id: drawn.card } }") {{ titleCard(drawn) }}
 					template(v-else)
 						h3.x2l.font {{ roll.toss }}
 						.lines.whole.font.alcenter.mrg.mrgs.y
@@ -82,6 +83,7 @@ import { isOpen, openReading, clearReading } from '../store/reading';
 import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
 import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
+import { titleCard } from '../composables/cards';
 import { useHexagrams } from '../composables/hexagrams';
 import Page from '../components/Page.vue';
 import NamePromptModal from '../components/NamePromptModal.vue';
@@ -96,7 +98,7 @@ import IconSeven from '../icons/IconSeven.vue';
 import IconEight from '../icons/IconEight.vue';
 import IconNine from '../icons/IconNine.vue';
 import IconSpellBook from '../icons/IconSpellBook.vue';
-import { symbolize, lineIconByNumber, titleCard } from '../utils';
+import { symbolize, lineIconByNumber } from '../utils';
 
 const laterDatesFirst = (a: Roll, b: Roll): number => {
 	const dateA = new Date(a.moment).getTime();

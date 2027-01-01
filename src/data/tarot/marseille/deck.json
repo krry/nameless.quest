@@ -1,0 +1,439 @@
+{
+	"id": "marseille",
+	"name": "Tarot de Marseille",
+	"words": "ben-dov",
+	"back": "/cards/marseille/back",
+	"sizes": [
+		[147, 284],
+		[293, 567]
+	],
+	"credit": "\"CBD Tarot de Marseille\" by Dr. Yoav Ben-Dov (https://cbdtarot.com), licensed under CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). Resized for Nameless.",
+	"cards": {
+		"magician": {
+			"number": "I",
+			"title": "The Magician",
+			"image": "/cards/marseille/magician",
+			"printed": "Le Bateleur"
+		},
+		"high-priestess": {
+			"number": "II",
+			"title": "The Popess",
+			"image": "/cards/marseille/high-priestess",
+			"printed": "La Papesse"
+		},
+		"empress": {
+			"number": "III",
+			"title": "The Empress",
+			"image": "/cards/marseille/empress",
+			"printed": "L'Imperatrice"
+		},
+		"emperor": {
+			"number": "IIII",
+			"title": "The Emperor",
+			"image": "/cards/marseille/emperor",
+			"printed": "L'Empereur"
+		},
+		"hierophant": {
+			"number": "V",
+			"title": "The Pope",
+			"image": "/cards/marseille/hierophant",
+			"printed": "Le Pape"
+		},
+		"lovers": {
+			"number": "VI",
+			"title": "The Lover",
+			"image": "/cards/marseille/lovers",
+			"printed": "L'Amoureux"
+		},
+		"chariot": {
+			"number": "VII",
+			"title": "The Chariot",
+			"image": "/cards/marseille/chariot",
+			"printed": "Le Chariot"
+		},
+		"justice": {
+			"number": "VIII",
+			"title": "Justice",
+			"image": "/cards/marseille/justice",
+			"printed": "La Justice"
+		},
+		"hermit": {
+			"number": "VIIII",
+			"title": "The Hermit",
+			"image": "/cards/marseille/hermit",
+			"printed": "L'Hermite"
+		},
+		"wheel-of-fortune": {
+			"number": "X",
+			"title": "The Wheel of Fortune",
+			"image": "/cards/marseille/wheel-of-fortune",
+			"printed": "La Roue de Fortune"
+		},
+		"strength": {
+			"number": "XI",
+			"title": "The Force",
+			"image": "/cards/marseille/strength",
+			"printed": "La Force"
+		},
+		"hanged-man": {
+			"number": "XII",
+			"title": "The Hanged Man",
+			"image": "/cards/marseille/hanged-man",
+			"printed": "Le Pendu"
+		},
+		"death": {
+			"number": "XIII",
+			"title": "Nameless",
+			"image": "/cards/marseille/death"
+		},
+		"temperance": {
+			"number": "XIIII",
+			"title": "Temperance",
+			"image": "/cards/marseille/temperance",
+			"printed": "Temperance"
+		},
+		"devil": {
+			"number": "XV",
+			"title": "The Devil",
+			"image": "/cards/marseille/devil",
+			"printed": "Le Diable"
+		},
+		"tower": {
+			"number": "XVI",
+			"title": "The Tower",
+			"image": "/cards/marseille/tower",
+			"printed": "La Maison Dieu"
+		},
+		"star": {
+			"number": "XVII",
+			"title": "The Star",
+			"image": "/cards/marseille/star",
+			"printed": "Le Toille"
+		},
+		"moon": {
+			"number": "XVIII",
+			"title": "The Moon",
+			"image": "/cards/marseille/moon",
+			"printed": "La Lune"
+		},
+		"sun": {
+			"number": "XVIIII",
+			"title": "The Sun",
+			"image": "/cards/marseille/sun",
+			"printed": "Le Soleil"
+		},
+		"judgement": {
+			"number": "XX",
+			"title": "Judgment",
+			"image": "/cards/marseille/judgement",
+			"printed": "Le Jugement"
+		},
+		"world": {
+			"number": "XXI",
+			"title": "The World",
+			"image": "/cards/marseille/world",
+			"printed": "Le Monde"
+		},
+		"fool": {
+			"number": "",
+			"title": "The Fool",
+			"image": "/cards/marseille/fool",
+			"printed": "Le Mat"
+		},
+		"ace-of-wands": {
+			"number": "",
+			"title": "Ace of Wands",
+			"image": "/cards/marseille/ace-of-wands"
+		},
+		"two-of-wands": {
+			"number": "II",
+			"title": "Two of Wands",
+			"image": "/cards/marseille/two-of-wands"
+		},
+		"three-of-wands": {
+			"number": "III",
+			"title": "Three of Wands",
+			"image": "/cards/marseille/three-of-wands"
+		},
+		"four-of-wands": {
+			"number": "IIII",
+			"title": "Four of Wands",
+			"image": "/cards/marseille/four-of-wands"
+		},
+		"five-of-wands": {
+			"number": "V",
+			"title": "Five of Wands",
+			"image": "/cards/marseille/five-of-wands"
+		},
+		"six-of-wands": {
+			"number": "VI",
+			"title": "Six of Wands",
+			"image": "/cards/marseille/six-of-wands"
+		},
+		"seven-of-wands": {
+			"number": "VII",
+			"title": "Seven of Wands",
+			"image": "/cards/marseille/seven-of-wands"
+		},
+		"eight-of-wands": {
+			"number": "VIII",
+			"title": "Eight of Wands",
+			"image": "/cards/marseille/eight-of-wands"
+		},
+		"nine-of-wands": {
+			"number": "VIIII",
+			"title": "Nine of Wands",
+			"image": "/cards/marseille/nine-of-wands"
+		},
+		"ten-of-wands": {
+			"number": "X",
+			"title": "Ten of Wands",
+			"image": "/cards/marseille/ten-of-wands"
+		},
+		"page-of-wands": {
+			"number": "",
+			"title": "Page of Wands",
+			"image": "/cards/marseille/page-of-wands",
+			"printed": "Valet de Baton"
+		},
+		"knight-of-wands": {
+			"number": "",
+			"title": "Knight of Wands",
+			"image": "/cards/marseille/knight-of-wands",
+			"printed": "Cavalier de Baton"
+		},
+		"queen-of-wands": {
+			"number": "",
+			"title": "Queen of Wands",
+			"image": "/cards/marseille/queen-of-wands",
+			"printed": "Reyne de Baston"
+		},
+		"king-of-wands": {
+			"number": "",
+			"title": "King of Wands",
+			"image": "/cards/marseille/king-of-wands",
+			"printed": "Roy de Baton"
+		},
+		"ace-of-cups": {
+			"number": "",
+			"title": "Ace of Cups",
+			"image": "/cards/marseille/ace-of-cups"
+		},
+		"two-of-cups": {
+			"number": "II",
+			"title": "Two of Cups",
+			"image": "/cards/marseille/two-of-cups"
+		},
+		"three-of-cups": {
+			"number": "III",
+			"title": "Three of Cups",
+			"image": "/cards/marseille/three-of-cups"
+		},
+		"four-of-cups": {
+			"number": "IIII",
+			"title": "Four of Cups",
+			"image": "/cards/marseille/four-of-cups"
+		},
+		"five-of-cups": {
+			"number": "V",
+			"title": "Five of Cups",
+			"image": "/cards/marseille/five-of-cups"
+		},
+		"six-of-cups": {
+			"number": "VI",
+			"title": "Six of Cups",
+			"image": "/cards/marseille/six-of-cups"
+		},
+		"seven-of-cups": {
+			"number": "VII",
+			"title": "Seven of Cups",
+			"image": "/cards/marseille/seven-of-cups"
+		},
+		"eight-of-cups": {
+			"number": "VIII",
+			"title": "Eight of Cups",
+			"image": "/cards/marseille/eight-of-cups"
+		},
+		"nine-of-cups": {
+			"number": "VIIII",
+			"title": "Nine of Cups",
+			"image": "/cards/marseille/nine-of-cups"
+		},
+		"ten-of-cups": {
+			"number": "X",
+			"title": "Ten of Cups",
+			"image": "/cards/marseille/ten-of-cups"
+		},
+		"page-of-cups": {
+			"number": "",
+			"title": "Page of Cups",
+			"image": "/cards/marseille/page-of-cups",
+			"printed": "Valet de Coupe"
+		},
+		"knight-of-cups": {
+			"number": "",
+			"title": "Knight of Cups",
+			"image": "/cards/marseille/knight-of-cups",
+			"printed": "Cavalier de Coupe"
+		},
+		"queen-of-cups": {
+			"number": "",
+			"title": "Queen of Cups",
+			"image": "/cards/marseille/queen-of-cups",
+			"printed": "Reyne de Coupe"
+		},
+		"king-of-cups": {
+			"number": "",
+			"title": "King of Cups",
+			"image": "/cards/marseille/king-of-cups",
+			"printed": "Roy de Coupe"
+		},
+		"ace-of-swords": {
+			"number": "",
+			"title": "Ace of Swords",
+			"image": "/cards/marseille/ace-of-swords"
+		},
+		"two-of-swords": {
+			"number": "II",
+			"title": "Two of Swords",
+			"image": "/cards/marseille/two-of-swords"
+		},
+		"three-of-swords": {
+			"number": "III",
+			"title": "Three of Swords",
+			"image": "/cards/marseille/three-of-swords"
+		},
+		"four-of-swords": {
+			"number": "IIII",
+			"title": "Four of Swords",
+			"image": "/cards/marseille/four-of-swords"
+		},
+		"five-of-swords": {
+			"number": "V",
+			"title": "Five of Swords",
+			"image": "/cards/marseille/five-of-swords"
+		},
+		"six-of-swords": {
+			"number": "VI",
+			"title": "Six of Swords",
+			"image": "/cards/marseille/six-of-swords"
+		},
+		"seven-of-swords": {
+			"number": "VII",
+			"title": "Seven of Swords",
+			"image": "/cards/marseille/seven-of-swords"
+		},
+		"eight-of-swords": {
+			"number": "VIII",
+			"title": "Eight of Swords",
+			"image": "/cards/marseille/eight-of-swords"
+		},
+		"nine-of-swords": {
+			"number": "VIIII",
+			"title": "Nine of Swords",
+			"image": "/cards/marseille/nine-of-swords"
+		},
+		"ten-of-swords": {
+			"number": "X",
+			"title": "Ten of Swords",
+			"image": "/cards/marseille/ten-of-swords"
+		},
+		"page-of-swords": {
+			"number": "",
+			"title": "Page of Swords",
+			"image": "/cards/marseille/page-of-swords",
+			"printed": "Valet d'Epee"
+		},
+		"knight-of-swords": {
+			"number": "",
+			"title": "Knight of Swords",
+			"image": "/cards/marseille/knight-of-swords",
+			"printed": "Cavalier d'Epee"
+		},
+		"queen-of-swords": {
+			"number": "",
+			"title": "Queen of Swords",
+			"image": "/cards/marseille/queen-of-swords",
+			"printed": "Reyne d'Epee"
+		},
+		"king-of-swords": {
+			"number": "",
+			"title": "King of Swords",
+			"image": "/cards/marseille/king-of-swords",
+			"printed": "Roy d'Epee"
+		},
+		"ace-of-coins": {
+			"number": "",
+			"title": "Ace of Coins",
+			"image": "/cards/marseille/ace-of-coins"
+		},
+		"two-of-coins": {
+			"number": "",
+			"title": "Two of Coins",
+			"image": "/cards/marseille/two-of-coins"
+		},
+		"three-of-coins": {
+			"number": "",
+			"title": "Three of Coins",
+			"image": "/cards/marseille/three-of-coins"
+		},
+		"four-of-coins": {
+			"number": "",
+			"title": "Four of Coins",
+			"image": "/cards/marseille/four-of-coins"
+		},
+		"five-of-coins": {
+			"number": "",
+			"title": "Five of Coins",
+			"image": "/cards/marseille/five-of-coins"
+		},
+		"six-of-coins": {
+			"number": "",
+			"title": "Six of Coins",
+			"image": "/cards/marseille/six-of-coins"
+		},
+		"seven-of-coins": {
+			"number": "",
+			"title": "Seven of Coins",
+			"image": "/cards/marseille/seven-of-coins"
+		},
+		"eight-of-coins": {
+			"number": "",
+			"title": "Eight of Coins",
+			"image": "/cards/marseille/eight-of-coins"
+		},
+		"nine-of-coins": {
+			"number": "",
+			"title": "Nine of Coins",
+			"image": "/cards/marseille/nine-of-coins"
+		},
+		"ten-of-coins": {
+			"number": "",
+			"title": "Ten of Coins",
+			"image": "/cards/marseille/ten-of-coins"
+		},
+		"page-of-coins": {
+			"number": "",
+			"title": "Page of Coins",
+			"image": "/cards/marseille/page-of-coins"
+		},
+		"knight-of-coins": {
+			"number": "",
+			"title": "Knight of Coins",
+			"image": "/cards/marseille/knight-of-coins",
+			"printed": "Cavalier de Deniers"
+		},
+		"queen-of-coins": {
+			"number": "",
+			"title": "Queen of Coins",
+			"image": "/cards/marseille/queen-of-coins",
+			"printed": "Reyne de Deniers"
+		},
+		"king-of-coins": {
+			"number": "",
+			"title": "King of Coins",
+			"image": "/cards/marseille/king-of-coins",
+			"printed": "Roy de Deniers"
+		}
+	}
+}
