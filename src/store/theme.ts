@@ -59,6 +59,9 @@ export const matchDeck = (): void => uncache('card_theme');
 /** the cards bring their own theme, and put back the room's when they leave */
 export const deckTheme = ref('');
 
+/** the deck whose cards are on the page, if any. An old reading's may not be the one in use */
+export const deckOut = ref('');
+
 watch(deckTheme, theme =>
 	document.documentElement.setAttribute('data-theme', theme || activeTheme.value)
 );

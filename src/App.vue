@@ -3,6 +3,7 @@ FeedbackFish(projectId="b186633d70b54b")
 AppCurtain
 #app.app.rel
 	router-view
+	AppFooter
 ReloadPrompt
 </template>
 
@@ -10,6 +11,7 @@ ReloadPrompt
 import { defineComponent, onMounted, watchEffect } from 'vue';
 import { cfg } from './store';
 import { FeedbackFish } from '@feedback-fish/vue';
+import AppFooter from './components/AppFooter.vue';
 import AppCurtain from './components/AppCurtain.vue';
 import { useTimeAgo } from '@vueuse/core';
 import { activeTheme, setTheme } from './store/theme';
@@ -35,6 +37,7 @@ export default defineComponent({
 	name: 'App',
 	components: {
 		AppCurtain,
+		AppFooter,
 		FeedbackFish,
 		ReloadPrompt,
 	},
@@ -57,6 +60,12 @@ export default defineComponent({
 	z-index: 1;
 	pointer-events: none;
 	display: flex;
-	flex-direction: row;
+	flex-direction: column;
+	width: 100%;
+	min-height: calc(100vh + 1px);
+
+	@media (min-width: 36rem) and (min-height: 36rem) {
+		min-height: 100vh;
+	}
 }
 </style>

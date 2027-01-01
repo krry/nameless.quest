@@ -12,7 +12,7 @@ main.desk.flex.string(
 <script lang="ts">
 import { useResizeObserver } from '@vueuse/core';
 import { defineComponent, ref, watchEffect, onMounted, onBeforeUnmount } from 'vue';
-import { activeTheme, cardTheme, deckTheme } from '../store/theme';
+import { activeTheme, cardTheme, deckOut, deckTheme } from '../store/theme';
 import { hangPhoto } from '../utils/bkgds';
 import * as curtain from '../utils/curtain';
 
@@ -32,9 +32,12 @@ export default defineComponent({
 			backdrop.value = props.theme ? '' : hangPhoto(activeTheme.value);
 		});
 
-		watchEffect(() => (deckTheme.value = props.theme && cardTheme(props.theme)));
+		watchEffect(() => {
+			deckOut.value = props.theme;
+			deckTheme.value = props.theme && cardTheme(props.theme);
+		});
 		// before the next page is made, which may bring its own
-		onBeforeUnmount(() => (deckTheme.value = ''));
+		onBeforeUnmount(() => (deckOut.value = deckTheme.value = ''));
 
 		onMounted(() => curtain.close());
 
@@ -65,11 +68,7 @@ main {
 	font-size: var(--font-clamp);
 	pointer-events: auto;
 	box-shadow: 0 0 0.5rem var(--glow);
-	min-height: calc(100vh + 1px);
-
-	@media (min-width: 36rem) and (min-height: 36rem) {
-		min-height: 100vh;
-	}
+	flex: 1 0 auto;
 }
 
 .desk {
