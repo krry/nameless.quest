@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { beforeEach, afterEach } from './guards';
+import { beforeEach } from './guards';
 import routes from './routes';
 
 const router = createRouter({
@@ -17,6 +17,5 @@ const router = createRouter({
 });
 
 router.beforeEach(beforeEach);
-router.afterEach(afterEach);
 
 export default router;

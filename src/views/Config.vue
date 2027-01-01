@@ -193,6 +193,10 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .setting {
 	margin: 1rem;
+
+	@media (max-width: 27rem) {
+		margin: 1rem 0;
+	}
 }
 
 h3 {
@@ -225,6 +229,6 @@ label + input {
 <style lang="postcss">
 .config .page {
 	/* background-color: var(--pencil); */
-	min-width: 24rem;
+	min-width: min(24rem, 100%);
 }
 </style>

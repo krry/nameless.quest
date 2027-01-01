@@ -10,7 +10,7 @@ export function isEmptyObject(obj: Record<string, unknown>): boolean {
 type Node = string | number | symbol | null | undefined;
 
 export function getRandNode(arr: Node[]): Node {
-	return arr[getRandTo(arr.length)];
+	return arr[getRandTo(arr.length) - 1];
 }
 
 export const cruiseTo = (el?: HTMLElement): void => {

@@ -46,23 +46,16 @@ main {
 	background-size: cover;
 	font-size: var(--font-clamp);
 	pointer-events: auto;
-	margin-left: var(--drawer-buffer);
 	box-shadow: 0 0 0.5rem var(--glow);
-	scroll-snap-align: start;
-	min-width: calc(100vw - var(--drawer-dim));
 	min-height: calc(100vh + 1px);
 
-	@media (min-width: 27rem) {
-		margin-left: var(--drawer-dim);
-	}
 	@media (min-width: 36rem) and (min-height: 36rem) {
 		min-height: 100vh;
 	}
 }
 
 .desk {
-	width: 100vw;
-	max-width: 100vw;
+	width: 100%;
 	--matting: 0.5rem;
 	padding-left: var(--matting);
 	padding-right: var(--matting);
