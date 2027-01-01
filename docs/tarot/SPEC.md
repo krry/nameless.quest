@@ -204,6 +204,16 @@ To confirm before building:
 - Image size, format and file naming
 - The source and rights of each deck's scans, not only of the repository. Modern restorations, such as Camoin-Jodorowsky or Flornoy's, have rights of their own. Ben-Dov's CBD restoration of Conver is said to be CC BY-NC-SA 3.0, which would rule out commercial use; this is confirmed above
 
+## Third deck: Smith-Waite
+
+Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1909. Rider-Waite, Smith-Waite and Rider-Waite-Smith are all the same deck. Waite's own meanings are in _The Pictorial Key to the Tarot_, part III.
+
+- **The drawings** are reported to be in the public domain in the US, and in the UK and EU since 2022, 70 years after Smith's death. A modern restoration of them may not be.
+- **Don't use the first set of pictures.** Kerry's `rider-waite.zip` (78 cards and two backs, 1086 × 1810, files dated September 2025) says "Public Domain" in its metadata, but that describes 7 cards at 800px, so it doesn't match. The set appears to come from `mixvlad/TarotCards`. According to a search summary of that repository's 2026-12-19 release, its earlier Rider-Waite pictures were restorations by Steve Phillips (steve-p.org), not in the public domain and labelled so by mistake. The release replaces them with cleaned 1909/1910 scans from Wikimedia Commons, marked PD-old-70. None of these pages could be opened from the cloud session.
+- **Use the replacements** from that release or from Wikimedia Commons, and check each file's own page.
+- **The name.** U.S. Games Systems has registered "Rider-Waite" as a trademark, and has filed for "Smith-Waite Centennial Tarot". Crediting Smith and Waite by name describes the deck, but get proper advice before using either name to sell anything.
+- **Reversed isn't shadow.** Like Mathers, Waite writes some reversals kinder than the upright: the Empress reversed is "Light, truth, the unravelling of involved matters, public rejoicings". Show upright and reversed as he wrote them.
+
 ## Order of work
 
 Each step is its own pull request, and leaves the site working.
