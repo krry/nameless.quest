@@ -47,9 +47,7 @@ export async function addRoll(roll: Omit<Roll, 'id' | 'user_id' | 'created_at'>)
 
 	// Avoid duplicates
 	const rolls = loadRollsFromStorage();
-	const queryIndex = rolls.map(r => r.query).indexOf(roll.query);
-	const tossIndex = rolls.map(r => r.toss).indexOf(roll.toss);
-	if (queryIndex !== -1 && queryIndex === tossIndex) {
+	if (rolls.some(r => r.query === roll.query && r.toss === roll.toss)) {
 		console.log('Duplicate roll detected, skipping');
 		return;
 	}

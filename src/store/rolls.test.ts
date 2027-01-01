@@ -115,6 +115,15 @@ describe('Rolls Store - localStorage persistence', () => {
 		expect(activeRolls.value.length).toBe(1);
 	});
 
+	it('should prevent duplicates of a question asked more than once', async () => {
+		const moment = new Date().toISOString();
+		await addRoll({ query: 'Again?', toss: '777777', moment });
+		await addRoll({ query: 'Again?', toss: '888888', moment });
+		await addRoll({ query: 'Again?', toss: '888888', moment });
+
+		expect(activeRolls.value.length).toBe(2);
+	});
+
 	it('should store rolls per user', async () => {
 		const roll1 = {
 			query: 'Query 1',
