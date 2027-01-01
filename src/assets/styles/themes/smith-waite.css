@@ -1,3 +1,24 @@
+@font-face {
+	font-family: 'Modern Antiqua';
+	src: url('../../fonts/decks/modern-antiqua-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Caudex';
+	src: url('../../fonts/decks/caudex-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Caudex';
+	src: url('../../fonts/decks/caudex-700.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+
 /*
 SMITH-WAITE palette
 a print of 1909: aged cream, the blue of its roses and lilies, and brick
@@ -5,6 +26,12 @@ a print of 1909: aged cream, the blue of its roses and lilies, and brick
 [data-theme='smith-waite'] {
 	--theme-icons: '🌹🌻';
 	--pip: '🌹';
+	font-synthesis: none; /* these come in the weights they were cut in */
+	--titles: uppercase; /* as on the cards */
+	--cloth: #561019;
+	--heading: 'Modern Antiqua', 'Recursive', var(--serif);
+	--font: 'Caudex', 'Recursive', var(--serif);
+	--text: 'Caudex', 'Recursive', var(--serif);
 	--paper: #53111a;
 	--silk: rgb(83 17 26 / 97%);
 	--ground: #3f0b14;
@@ -25,10 +52,6 @@ a print of 1909: aged cream, the blue of its roses and lilies, and brick
 		background-image: url('/bg/decks/smith-waite.webp');
 		background-size: 22rem auto;
 		background-repeat: repeat;
-	}
-
-	.page.carded {
-		background: url('/bg/decks/smith-waite-cloth.webp') 0 0 / 32rem;
 	}
 
 	/* words lie on paper, and the paper on the cloth */

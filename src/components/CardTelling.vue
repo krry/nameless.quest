@@ -54,6 +54,7 @@ export default defineComponent({
 
 .telling h2 {
 	margin: 0;
+	text-transform: var(--titles, none);
 	font-size: 1.5rem;
 	line-height: 1.2;
 }
@@ -106,6 +107,14 @@ small {
 	margin: 0;
 	font-size: 1.125rem;
 	text-align: left;
+}
+
+.page .telling :deep(section h2) {
+	color: var(--flair);
+}
+
+.telling :deep(.fortune) {
+	margin-top: 1rem;
 }
 
 .telling :deep(section p),

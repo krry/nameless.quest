@@ -1,3 +1,11 @@
+@font-face {
+	font-family: 'IM Fell DW Pica';
+	src: url('../../fonts/decks/im-fell-dw-pica-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+	size-adjust: 112%;
+}
+
 /*
 MARSEILLE palette
 from the back, cobalt dots on a paler blue. From the faces, black ink and red
@@ -5,6 +13,12 @@ from the back, cobalt dots on a paler blue. From the faces, black ink and red
 [data-theme='marseille'] {
 	--theme-icons: '⚜️🃏';
 	--pip: '⚜️';
+	font-synthesis: none; /* these come in the weights they were cut in */
+	--titles: uppercase; /* as on the cards */
+	--cloth: #182765;
+	--heading: 'IM Fell DW Pica', 'Recursive', var(--serif);
+	--font: 'IM Fell DW Pica', 'Recursive', var(--serif);
+	--text: 'IM Fell DW Pica', 'Recursive', var(--serif);
 	--paper: #1c2e75;
 	--silk: rgb(28 46 117 / 97%);
 	--ground: #16245f;
@@ -24,10 +38,6 @@ from the back, cobalt dots on a paler blue. From the faces, black ink and red
 	main.desk {
 		background-image: url('/bg/decks/marseille.svg');
 		background-size: cover;
-	}
-
-	.page.carded {
-		background: url('/bg/decks/marseille-cloth.webp') 0 0 / 32rem;
 	}
 
 	/* words lie on paper, and the paper on the cloth */

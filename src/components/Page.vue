@@ -148,6 +148,15 @@ main {
 .page.carded {
 	border-radius: 2rem;
 
+	/* velvet, woven from sheets whose sizes share no common measure, so that their folds and
+	   scuffs never fall together twice and the repeat can't be seen */
+	background-color: var(--cloth);
+	background-image: url('/bg/decks/velvet-folds.webp'), url('/bg/decks/velvet-crush.webp'),
+		url('/bg/decks/velvet-crush.webp'), url('/bg/decks/velvet-pile.webp');
+	background-position: -13rem -7rem, -5rem -11rem, 19rem 3rem, 0 0;
+	background-size: 131rem 97rem, 43rem 37rem, 71rem 59rem, 20rem 20rem;
+	background-blend-mode: overlay;
+
 	.card-image {
 		box-shadow: 0 0 0.75rem rgb(0 0 0 / 45%);
 	}
