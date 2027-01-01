@@ -15,6 +15,12 @@ import {
 } from './cards';
 
 describe('the cards', () => {
+	it('knows its own by name where they look the same upside down', () => {
+		const { symmetric = [], cards } = deck.value;
+		expect(new Set(symmetric).size).toBe(16);
+		expect(symmetric.filter(id => !cards[id])).toEqual([]);
+	});
+
 	it('has 78: 22 trumps and four suits of 14', () => {
 		expect(new Set(cards.value.map(card => card.id)).size).toBe(78);
 		expect(suits.value.map(({ name, cards }) => [name, cards.length])).toEqual([

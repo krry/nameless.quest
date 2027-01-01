@@ -253,6 +253,7 @@ Each step is its own pull request, and leaves the site working.
 - Tarot lives inside Nameless.
 - Marseille first: Ben-Dov's CBD restoration of Conver's 1760 deck, with his own meanings, both under CC BY-NC-SA 3.0. Rider-Waite-Smith may follow.
 - Soimoi is the second deck: Mike Koz's pictures (CC BY 4.0, made with a generative image model) with McElroy's words, whose gendered lines are edited. Pictures and words change together.
+- Sixteen Marseille number cards look the same upside down, and are never dealt reversed: Wands Two to Ten, Swords Two and Eight, Coins Five, Six, Eight, Nine and Ten. They were picked by eye and are listed under `symmetric` in its `deck.json`. Older journal entries keep what they say. Ben-Dov also gives one reading to 16 cards, and 14 are the same. He has the Ace and Two of Coins where we have the Five and Six of Wands.
 - Reversals are part of the draw, with no switch in Config. A guest who ignores them still finds both light and shadow on every card.
 - A turned card shows its picture first, and words on a tap.
 - A reversed card leads with its shadow. Light and shadow are both always available, except on the 16 cards where Ben-Dov's inverse is only "similar". Those have no shadow and say so.

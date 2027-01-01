@@ -8,6 +8,24 @@
 		[293, 567]
 	],
 	"credit": "Dr. Yoav Ben-Dov, for the [CBD Tarot de Marseille](https://cbdtarot.com), shared under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Resized here.",
+	"symmetric": [
+		"two-of-wands",
+		"three-of-wands",
+		"four-of-wands",
+		"five-of-wands",
+		"six-of-wands",
+		"seven-of-wands",
+		"eight-of-wands",
+		"nine-of-wands",
+		"ten-of-wands",
+		"two-of-swords",
+		"eight-of-swords",
+		"five-of-coins",
+		"six-of-coins",
+		"eight-of-coins",
+		"nine-of-coins",
+		"ten-of-coins"
+	],
 	"cards": {
 		"magician": {
 			"number": "I",

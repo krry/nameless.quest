@@ -21,9 +21,9 @@ export function shuffle<T>(items: T[]): T[] {
 	return shuffled;
 }
 
-/** shuffle the whole deck and deal from the top */
-export function drawCards(ids: string[], count: number): DrawnCard[] {
+/** shuffle the whole deck and deal from the top. Symmetric cards have no upside down */
+export function drawCards(ids: string[], count: number, symmetric: string[] = []): DrawnCard[] {
 	return shuffle(ids)
 		.slice(0, count)
-		.map(card => ({ card, reversed: randomBelow(2) === 1 }));
+		.map(card => ({ card, reversed: !symmetric.includes(card) && randomBelow(2) === 1 }));
 }
