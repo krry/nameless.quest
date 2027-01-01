@@ -7,8 +7,8 @@ Page.query
 			IconMiracle
 	transition(name="slide-fade" appear mode="out-in")
 		OracleCast(v-if="cached.step === 'cast'")
-		OracleResponse(v-else-if="cached.step === 'response'" :justCast="justCast" @clear="clearBoth")
-		OracleQuery(v-else @clear="clearBoth")
+		OracleResponse(v-else-if="cached.step === 'response'" :justCast="justCast" @clear="startOver")
+		OracleQuery(v-else)
 	Spinnable.mrg.mrg4.t
 		IconBase.mrg.mrgs.y(size="72" viewBox="0 0 100 100" iconColor="var(--glow)")
 			IconThreeLegs
@@ -57,27 +57,20 @@ export default defineComponent({
 			(step, previous) => (justCast.value = step === 'response' && previous === 'cast')
 		);
 
-		function clearBoth(event?: MouseEvent, confirmed = false) {
-			const clearAffirmed =
-				confirmed ||
-				confirm('Are you sure you want to start over? This will clear the latest entry.');
-
-			if (clearAffirmed) {
-				cfg.saved = false;
-				uncache('query');
-				uncache('toss');
-				uncache('step');
-			}
+		function startOver() {
+			uncache('query');
+			uncache('toss');
+			uncache('step');
 		}
 
-		if (props.fresh) clearBoth(undefined, true);
+		if (props.fresh) startOver();
 
 		return {
 			cfg,
 			help,
 			cached,
 			justCast,
-			clearBoth,
+			startOver,
 		};
 	},
 });

@@ -4,7 +4,7 @@
 		button.btn.naked(
 			type="button"
 			title="New Cast"
-			@click="clearBoth"
+			@click="$emit('clear')"
 			) ♽ New Cast
 	blockquote.mrg.mrg1.b
 		h2 {{cached.query.trim()}}
@@ -51,17 +51,13 @@
 		button.btn.naked(
 			type="button"
 			title="Start Over"
-			@click="clearBoth"
+			@click="$emit('clear')"
 			) ♽ Start Over
-		button.btn(
-			v-if="!cfg.saved"
-			@click="saveToJournal"
-			) Save to your Journal
+		router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import VueScrollTo from 'vue-scrollto';
 import { useHexagrams } from '../composables/hexagrams';
 import IconBase from '../icons/IconBase.vue';
@@ -70,10 +66,9 @@ import IconNine from '../icons/IconNine.vue';
 import IconSeven from '../icons/IconSeven.vue';
 import IconSix from '../icons/IconSix.vue';
 import { cfg } from '../store';
-import { cached, uncache } from '../store/cache';
+import { cached } from '../store/cache';
 import { activeLots, setLots } from '../store/lots';
-import { addRoll, cachedRoll } from '../store/rolls';
-import { hasUserProfile } from '../store/userProfile';
+import { addRoll } from '../store/rolls';
 import { lineIconByNumber, symbolize } from '../utils';
 import { parseTossToBinary } from '../utils/tosses';
 import HanziChar from './HanziChar.vue';
@@ -93,60 +88,21 @@ export default defineComponent({
 	props: {
 		justCast: Boolean,
 	},
+	emits: ['clear'],
 	setup(props) {
 		setLots(parseTossToBinary(cached.toss));
-		const router = useRouter();
 		const { getHexagramByBin } = useHexagrams();
 		const hexs = computed(() => activeLots.value.map((l: string) => getHexagramByBin(l)));
 		// console.log('hexs', hexs.value)
 
-		function clearBoth(event?: MouseEvent, confirmed = false) {
-			const clearAffirmed =
-				confirmed ||
-				confirm('Are you sure you want to start over? This will clear the current entry.');
-
-			if (clearAffirmed) {
-				cfg.saved = false;
-				uncache('query');
-				uncache('toss');
-				uncache('step');
-			}
-		}
-
-		if (hasUserProfile()) {
-			cacheRoll();
-			cfg.saved = true;
-		}
-
-		function cacheRoll() {
-			const now = new Date();
-			if (hasUserProfile()) {
-				addRoll({
-					moment: now.toISOString(),
-					query: cached.query,
-					toss: cached.toss,
-				});
-				cachedRoll.value = null;
-			} else {
-				cachedRoll.value = {
-					id: '',
-					user_id: '',
-					moment: now.toISOString(),
-					query: cached.query,
-					toss: cached.toss,
-				};
-			}
-		}
-
-		function saveToJournal() {
-			cacheRoll();
-			router.push('/journal');
-		}
+		// every reading goes straight into the journal, so starting over loses nothing
+		addRoll({
+			moment: new Date().toISOString(),
+			query: cached.query,
+			toss: cached.toss,
+		});
 
 		onMounted(() => {
-			if (hasUserProfile()) {
-				cfg.saved = true;
-			}
 			if (props.justCast) VueScrollTo.scrollTo('#oracle_response', 500);
 		});
 
@@ -154,9 +110,7 @@ export default defineComponent({
 			cfg,
 			hexs,
 			cached,
-			clearBoth,
 			symbolize,
-			saveToJournal,
 			lineIconByNumber,
 		};
 	},

@@ -3,7 +3,6 @@ import { cfg } from '../store';
 import { userProfile } from './userProfile';
 import { Roll } from '../schema';
 
-export const cachedRoll = ref<Roll | null>();
 export const activeRolls = ref<Roll[]>([]);
 
 // Storage key for rolls
