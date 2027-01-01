@@ -17,7 +17,7 @@
 - `/src/components` — 20 Vue components (565 lines max: OracleInfo)
 - `/src/views` — Router views (Gratitude, About, Config, Journal, Change)
 - `/src/composables` — Logic extraction (6 files: hexagrams, dragging, spinnable, etc.)
-- `/src/utils` — Helpers (cards, tosses, backgrounds, auth, drawer state)
+- `/src/utils` — Helpers (cards, tosses, backgrounds, auth, curtain state)
 - `/src/store` — Centralized state (rolls, theme, config)
 - `/src/assets` — Fonts, styles, SVG icons, backgrounds (114M source)
 

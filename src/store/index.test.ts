@@ -67,9 +67,9 @@ describe('Store Config', () => {
 		});
 
 		it('should toggle a false value to true', () => {
-			cfg.drawer = false;
-			tog('drawer');
-			expect(cfg.drawer).toBe(true);
+			cfg.curtain = false;
+			tog('curtain');
+			expect(cfg.curtain).toBe(true);
 		});
 
 		it('should persist toggled value to localStorage', () => {
@@ -131,7 +131,7 @@ describe('Store Config', () => {
 				'navvy',
 				'beeny',
 				'baguy',
-				'drawer',
+				'curtain',
 				'threedy',
 				'loading',
 				'perused',

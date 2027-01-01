@@ -3,17 +3,18 @@ main.desk.flex.string(
   :style="{backgroundImage: backdrop}"
   )
   .page.rel.flex.mid.col(
-		:class="{inactive: cfg.drawer, carded: theme}"
+		ref="sheet"
+		:class="{carded: theme}"
 	)
     slot
 </template>
 
 <script lang="ts">
+import { useResizeObserver } from '@vueuse/core';
 import { defineComponent, ref, watchEffect, onMounted, onBeforeUnmount } from 'vue';
 import { activeTheme, cardTheme, deckTheme } from '../store/theme';
-import { cfg } from '../store';
 import { hangPhoto } from '../utils/bkgds';
-import * as drawer from '../utils/drawer';
+import * as curtain from '../utils/curtain';
 
 export default defineComponent({
 	name: 'PageLayout',
@@ -35,10 +36,17 @@ export default defineComponent({
 		// before the next page is made, which may bring its own
 		onBeforeUnmount(() => (deckTheme.value = ''));
 
-		onMounted(() => drawer.close());
+		onMounted(() => curtain.close());
+
+		// body as well, since a wider window can move the page without resizing it
+		const sheet = ref<HTMLElement>();
+		const follow = () => (curtain.edge.value = sheet.value?.getBoundingClientRect().left);
+		useResizeObserver(sheet, follow);
+		useResizeObserver(ref(document.body), follow);
+		onBeforeUnmount(() => (curtain.edge.value = undefined));
 
 		return {
-			cfg,
+			sheet,
 			backdrop,
 		};
 	},
@@ -98,13 +106,7 @@ main {
 	width: calc(100vw - 4em);
 	max-width: 48rem;
 	box-shadow: var(--inglow);
-	transition: box-shadow var(--beat-1);
-	transition-timing-function: var(--ease-out-quart);
 	border-radius: var(--bevels);
-
-	&.inactive {
-		box-shadow: var(--sha-glow);
-	}
 
 	@media (min-height: 36rem) {
 		padding-top: 2rem;

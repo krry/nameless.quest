@@ -146,15 +146,17 @@ export default defineComponent({
 }
 
 nav {
-	/* divides what's left beside the logo and theme switch among the eight rows */
-	--screen: 100vh;
-	--row: clamp(2.75rem, calc((var(--screen) - 11.5rem) / 8), 3.75rem);
-	flex: none;
-	margin: 0.5rem 0;
+	--row: 3rem;
 	text-align: left;
+}
 
-	@supports (height: 100dvh) {
-		--screen: 100dvh;
+nav ul.site-nav {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.25rem;
+
+	@media (min-width: 48rem) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 
@@ -173,8 +175,17 @@ nav .btn {
 	height: var(--row);
 	line-height: calc(var(--row) - 4px);
 	margin: 0;
-	padding: 0 0.75rem;
-	font-size: 1.125rem;
+	padding: 0 0.25rem;
+	font-size: 0.875rem;
+
+	@media (min-width: 24rem) {
+		padding: 0 0.5rem;
+	}
+
+	@media (min-width: 64rem) {
+		font-size: 0.9375rem;
+	}
+
 	--font-casual: 0.75;
 	--font-mono: 0;
 	--font-weight: 555;
@@ -183,8 +194,8 @@ nav .btn {
 }
 
 nav .btn svg {
-	width: 2.5rem;
+	width: 1.75rem;
 	height: calc(var(--row) * 0.6);
-	margin-right: 0.5rem;
+	margin-right: 0.375rem;
 }
 </style>

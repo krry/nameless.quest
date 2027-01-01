@@ -11,7 +11,7 @@ export const cfg: { [key: string]: boolean } = reactive({
 	navvy: lsd('navvy'), // prefer no more hints
 	beeny: lsd('beeny'), // seen the intro pane
 	baguy: lsd('baguy'), // bagua doors shut
-	drawer: false, // site nav visible, always starts closed
+	curtain: false, // site nav visible, always starts closed
 	threedy: lsd('threedy'), // spinnables in 3d
 	loading: lsd('loading'), // loading something
 	perused: lsd('perused'), // visited changes

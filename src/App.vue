@@ -1,6 +1,6 @@
 <template lang="pug">
 FeedbackFish(projectId="b186633d70b54b") 
-AppDrawer
+AppCurtain
 #app.app.rel
 	router-view
 ReloadPrompt
@@ -10,7 +10,7 @@ ReloadPrompt
 import { defineComponent, onMounted, watchEffect } from 'vue';
 import { cfg, set } from './store';
 import { FeedbackFish } from '@feedback-fish/vue';
-import AppDrawer from './components/AppDrawer.vue';
+import AppCurtain from './components/AppCurtain.vue';
 import { useTimeAgo } from '@vueuse/core';
 import { activeTheme, setTheme } from './store/theme';
 import ReloadPrompt from './components/ReloadPrompt.vue';
@@ -34,7 +34,7 @@ const { /*offlineReady, needRefresh, */ updateServiceWorker } = useRegisterSW({
 export default defineComponent({
 	name: 'App',
 	components: {
-		AppDrawer,
+		AppCurtain,
 		FeedbackFish,
 		ReloadPrompt,
 	},
