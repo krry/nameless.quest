@@ -91,9 +91,9 @@ Places in today's code that assume a toss and have to change:
 
 ## Words
 
-Recommended for the Marseille: **Yoav Ben-Dov's short interpretations**, written for his own restoration of Conver. Mathers is the fallback. Kerry hasn't chosen yet, and McElroy's words stand in until then. Keep the words apart from the deck, so that they can be swapped.
+Chosen for the Marseille: **Yoav Ben-Dov's short interpretations**, written for his own restoration of Conver. Mathers was the runner-up, and McElroy's words are no longer needed as a stand-in. Keep the words apart from the deck, so that they can be swapped.
 
-### Ben-Dov, the best candidate
+### Ben-Dov, chosen
 
 Read in full on 2027-01-01 at [cbdtarot.com](https://cbdtarot.com/the-cards/short-interpretations/). Dr. Yoav Ben-Dov (1957-2016) made the CBD ("Conver - Ben-Dov") Tarot de Marseille.
 
@@ -104,7 +104,7 @@ Read in full on 2027-01-01 at [cbdtarot.com](https://cbdtarot.com/the-cards/shor
 - **Rights: CC BY-NC-SA 3.0**, for texts and card pictures alike, by [his own terms](https://cbdtarot.com/about/share-and-use/): "you can use my texts and the CBD Tarot de marseille card pictures without special permission or payment, as long as you don't sell them for money, and provided that you give the appropriate credit and link to this site". He names "online reading app" as an example of use.
 - **What that asks of us.** Credit him with a link, and name the licence. Anything we adapt from his text or pictures carries the same licence, so keep them in their own folder with a notice, apart from the MIT code. Nameless can't sell them. The site has Ko-fi tip links; tips aren't sales, but whether they count as commercial use is a judgement call, so keep them off the tarot pages.
 
-### Mathers, the fallback
+### Mathers, the runner-up
 
 The essay and all the meanings were read on 2027-01-01 (not his spreads or rules of play) in [an archive.org text](https://archive.org/stream/andrew.chumbleyazoetia/S.%20L.%20MacGregor%20Mathers%20-%20The%20Tarot_djvu.txt), from an upload that doesn't say where its copy came from.
 
@@ -131,7 +131,7 @@ Searches for an openly licensed text in French found none. The French pages that
 
 Jodorowsky and Costa's _The Way of Tarot_ is in copyright and can't be used.
 
-### For now: McElroy
+### McElroy, the former stand-in
 
 The source is Mark McElroy's _A Guide to Tarot Card Meanings_, in `mcelroy-source.json` beside this file, from `dariusk/corpora`. It has all 78 cards, with no gaps or repeats. Each has keywords, a light side, a shadow side and fortune-telling lines.
 
@@ -183,13 +183,11 @@ Each step is its own pull request, and leaves the site working.
 ## Decided
 
 - Tarot lives inside Nameless.
-- Marseille first, ideally Conver's of 1760. Rider-Waite-Smith may follow.
+- Marseille first: Ben-Dov's CBD restoration of Conver's 1760 deck, with his own meanings, both under CC BY-NC-SA 3.0. Rider-Waite-Smith may follow.
 - A turned card shows its picture first, and words on a tap.
 - A reversed card leads with its shadow. Light and shadow are both always available.
 
 ## To decide
 
-- **Which Marseille text and pictures?** Recommended: Ben-Dov's for both, if CC BY-NC-SA suits Nameless. Otherwise Mathers, once proofread.
 - **What does a reversed card show when Ben-Dov's inverse is "similar"?** Suggested: the upright lines, with no shadow.
-- **If Mathers, what does a reversed card lead with?** Recommended: his own reversed meaning, with the upright still a tap away. This would replace "leads with its shadow" for this text only.
 - **Reversals** on by default? Suggested: yes.
