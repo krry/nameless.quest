@@ -82,6 +82,10 @@ h2 {
 	margin: 1em 0 0.5em;
 }
 
+blockquote {
+	border-left: 0;
+}
+
 .choose,
 .shuffle {
 	text-align: center;

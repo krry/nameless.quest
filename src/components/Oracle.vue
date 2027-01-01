@@ -17,7 +17,8 @@ Page.query(:class="{wide: isDealt}" :theme="theme")
 	Spinnable.mrg.mrg4.t
 		IconBase.mrg.mrgs.y(size="72" viewBox="0 0 100 100" iconColor="var(--glow)")
 			IconThreeLegs
-	OracleInfo(ref="help")
+	//- it is all about the Yì, so it stays out of the way of the cards
+	OracleInfo(v-if="!theme" ref="help")
 </template>
 
 <script lang="ts">

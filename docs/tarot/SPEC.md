@@ -113,6 +113,8 @@ A new deck needs a file in `src/assets/styles/themes`, named for its id, and a b
 
 Add it to the list in `src/composables/spreads.ts`, with a hint, and a name, meaning, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Keep to four columns, since names get cramped beyond that on a 320px phone. The larger spreads, and where their places come from, are in `SPREADS.md`.
 
+On a wide screen the cards, the words and, for spreads of more than one row, a full-size picture of the card being read sit side by side with their tops level. What to do next goes right under the cards. The card's name links to its own page. The Yì's help stays hidden while cards are out.
+
 ## The journal
 
 `Roll` is built around a six-digit toss. It gains four optional fields, so old entries stay valid untouched:

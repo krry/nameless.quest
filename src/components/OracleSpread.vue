@@ -1,65 +1,68 @@
 <template lang="pug">
 #oracle_spread.response
-	blockquote.mrg.mrg1.b
-		h2 {{ query.trim() }}
-	p.font.sm.alcenter {{ hint }}
-	.reading(:class="{alongside: isWide}")
-		.table(ref="table" :style="measures" @touchstart="pinch" @touchmove="pinch" @touchend="pinched = 0")
-			//- every card in its place
-			ol.spread(v-if="!single" :class="{tall: rows > 1}")
-				li(
-					v-for="(place, index) in places"
-					:key="index"
-					:class="{crossing: place.crossing}"
-					:style="{gridColumn: place.column, gridRow: place.row}"
-					)
-					h3.position {{ place.position }}
-					button.turner(
-						ref="turners"
-						type="button"
-						:aria-label="sides[index] ? `Read ${place.title}` : `Turn over: ${place.position}`"
-						:class="{reading: isWide && reading === index}"
-						@click="tap(index)"
+	h2.question {{ query.trim() }}
+	p.hint.font.sm.alcenter(v-if="!isWide") {{ hint }}
+	.reading(:class="{alongside: isWide, large: rows > 1}" :style="measures")
+		.board(ref="board")
+			.table(ref="table" @touchstart="pinch" @touchmove="pinch" @touchend="pinched = 0")
+				//- every card in its place
+				ol.spread(v-if="!single" :class="{tall: rows > 1}")
+					li(
+						v-for="(place, index) in places"
+						:key="index"
+						:class="{crossing: place.crossing}"
+						:style="{gridColumn: place.column, gridRow: place.row}"
 						)
-						transition(name="turn" mode="out-in")
-							span.side(v-if="sides[index]" key="face")
-								CardImage(:card="place.card" :reversed="place.reversed" :sizes="sizes")
-							span.side(v-else key="back")
-								CardImage(:card="place.card" facedown :sizes="sizes")
-					p.name.font(v-if="rows === 1 && places.length > 1" aria-live="polite")
-						template(v-if="sides[index]") {{ place.title }}
-			//- or one at a time, on whichever side it was left
-			ol.singles(v-else ref="singles" @scroll.passive="follow")
-				li(v-for="(place, index) in places" :key="index")
-					h3.position(v-if="places.length > 1") {{ place.position }}
-					transition(name="turn" mode="out-in")
-						.single(v-if="sides[index] === 2" key="words" @click="putBack($event, index)")
-							CardTelling(:place="place" tabindex="0")
-								br
-								button.btn.naked(type="button") ↺ Turn it back
-						button.turner.single(
-							v-else
-							:key="sides[index] ? 'face' : 'back'"
+						h3.position {{ place.position }}
+						button.turner(
+							ref="turners"
 							type="button"
-							:aria-label="sides[index] ? `${place.title}: read its words` : `Turn over: ${place.position}`"
+							:aria-label="sides[index] ? `Read ${place.title}` : `Turn over: ${place.position}`"
+							:class="{reading: isWide && reading === index}"
 							@click="tap(index)"
 							)
-							CardImage(:card="place.card" :reversed="place.reversed" :facedown="!sides[index]" :sizes="sizes")
+							transition(name="turn" mode="out-in")
+								span.side(v-if="sides[index]" key="face")
+									CardImage(:card="place.card" :reversed="place.reversed" :sizes="sizes")
+								span.side(v-else key="back")
+									CardImage(:card="place.card" facedown :sizes="sizes")
+						p.name.font(v-if="rows === 1 && places.length > 1" aria-live="polite")
+							template(v-if="sides[index]") {{ place.title }}
+				//- or one at a time, on whichever side it was left
+				ol.singles(v-else ref="singles" @scroll.passive="follow")
+					li(v-for="(place, index) in places" :key="index")
+						h3.position(v-if="places.length > 1") {{ place.position }}
+						transition(name="turn" mode="out-in")
+							.single(v-if="sides[index] === 2" key="words" @click="putBack($event, index)")
+								CardTelling(:place="place" tabindex="0")
+									br
+									button.btn.naked(type="button") ↺ Turn it back
+							button.turner.single(
+								v-else
+								:key="sides[index] ? 'face' : 'back'"
+								type="button"
+								:aria-label="sides[index] ? `${place.title}: read its words` : `Turn over: ${place.position}`"
+								@click="tap(index)"
+								)
+								CardImage(:card="place.card" :reversed="place.reversed" :facedown="!sides[index]" :sizes="sizes")
+			nav.flex.string.mid(v-if="!isWide && places.length > 1" aria-label="Cards")
+				template(v-if="single")
+					button.btn.naked.skinny(type="button" aria-label="Previous card" :disabled="!reading" @click="go(reading - 1)") ⇜
+					button.btn.naked.skinny(type="button" @click="showAll") All the cards
+					button.btn.naked.skinny(type="button" aria-label="Next card" :disabled="reading === places.length - 1" @click="go(reading + 1)") ⇝
+			.actions(v-if="done")
+				button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
+				router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
+		//- the cards of a large spread are small, so the one being read is shown again at full size
+		.closeup(v-if="isWide && rows > 1 && reading !== undefined" aria-hidden="true")
+			CardImage(:key="reading" :card="places[reading].card" :reversed="places[reading].reversed" :sizes="closeup")
 		CardTelling(
 			v-if="isWide && reading !== undefined"
 			:key="reading"
 			:place="places[reading]"
 			:position="places.length > 1 ? places[reading].position : ''"
 			)
-		p.font.sm.alcenter(v-else-if="isWide") A card's words will appear here
-	nav.flex.string.mid(v-if="!isWide && places.length > 1" aria-label="Cards")
-		template(v-if="single")
-			button.btn.naked.skinny(type="button" aria-label="Previous card" :disabled="!reading" @click="go(reading - 1)") ⇜
-			button.btn.naked.skinny(type="button" @click="showAll") All the cards
-			button.btn.naked.skinny(type="button" aria-label="Next card" :disabled="reading === places.length - 1" @click="go(reading + 1)") ⇝
-	.whole.flex.string(v-if="done")
-		button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
-		router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
+		p.font.sm.alcenter.waiting(v-else-if="isWide") {{ places.length > 1 ? 'Turn the cards when you are ready' : 'Turn the card when you are ready' }}
 </template>
 
 <script lang="ts">
@@ -120,7 +123,11 @@ export default defineComponent({
 		const table = ref<HTMLElement>();
 		const singles = ref<HTMLElement>();
 		const turners = ref<HTMLElement[]>([]);
-		const { width, height } = useElementSize(table);
+		const board = ref<HTMLElement>();
+		const { width, height: tall } = useElementSize(table);
+		const { height: room } = useElementSize(board);
+		// beside the words, what to do next goes right under the cards, so leave room for it
+		const height = computed(() => (isWide.value ? room.value - 72 : tall.value));
 		const measures = computed(() => {
 			const [w, h] = places[0].card.deck.sizes[0];
 			const layout = single.value
@@ -135,19 +142,19 @@ export default defineComponent({
 				'--column': `${size.column}px`,
 				'--columns': columns,
 				'--gap': `${size.gap}px`,
+				'--ratio': h / w,
 				'--label': `${size.label}px`,
 				'--name': `${size.name}px`,
 			};
 		});
 		const sizes = computed(() => measures.value['--card']);
 
+		const closeup = '24rem';
+
 		const hint = computed(() => {
 			if (!done.value) return 'Turn the cards when you are ready';
-			if (isWide.value) return 'The cards say…';
 			if (!single.value) return 'Tap a card to see it up close';
-			return sides.value[reading.value ?? 0] === Side.Face
-				? 'Tap the card for its words'
-				: 'The cards say…';
+			return sides.value[reading.value ?? 0] === Side.Face ? 'Tap the card for its words' : '';
 		});
 
 		function tap(index: number) {
@@ -251,13 +258,17 @@ export default defineComponent({
 			VueScrollTo.scrollTo('#oracle_spread', 500);
 			// so that no card turns over to a blank
 			places.forEach(({ card }) => {
-				const image = new Image();
-				image.sizes = sizes.value;
-				image.srcset = getPicture(card.image, card.deck.sizes).srcset;
+				[sizes.value, ...(isWide.value && rows > 1 ? [closeup] : [])].forEach(size => {
+					const image = new Image();
+					image.sizes = size;
+					image.srcset = getPicture(card.image, card.deck.sizes).srcset;
+				});
 			});
 		});
 
 		return {
+			board,
+			closeup,
 			done,
 			follow,
 			go,
@@ -289,8 +300,15 @@ export default defineComponent({
 	width: 100%;
 }
 
-blockquote h2 {
-	margin-bottom: 0;
+h2.question {
+	margin: 0.5rem 1rem;
+	text-align: center;
+}
+
+/* as tall when it's empty, so that nothing moves */
+.page p.hint {
+	min-height: 1.5em;
+	margin: 0.5rem 0;
 }
 
 /* always the same height, so that nothing below it moves */
@@ -303,20 +321,63 @@ blockquote h2 {
 }
 
 .alongside {
-	.table {
-		touch-action: auto;
-	}
+	--room: clamp(20rem, 72vh, 50rem);
 
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
 	gap: 2rem;
-	align-items: center;
+	align-items: start;
+	margin-top: 1rem;
 
-	.telling {
-		height: 72vh;
-		min-height: 20rem;
-		max-height: 50rem;
+	.board {
+		height: var(--room);
+	}
+
+	.table {
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		touch-action: auto;
+	}
+
+	.spread {
+		margin: 0;
+	}
+
+	/* level with the cards, whose labels are above them */
+	.telling,
+	.waiting {
+		height: calc(var(--room) - var(--label));
+		margin: var(--label) 0 0;
 		padding: 1.5rem;
+	}
+
+	&.large {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(18rem, 24rem);
+
+		/* where it's tight, the spread needs the room most */
+		@media (max-width: 80rem) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 18rem;
+			gap: 1.5rem;
+		}
+
+		.waiting {
+			grid-column: 2 / -1;
+		}
+	}
+
+	.closeup {
+		width: min(100%, calc((var(--room) - var(--label)) / var(--ratio)));
+		margin: var(--label) auto 0;
+	}
+
+	.waiting {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		border: 2px dashed var(--pencil);
+		border-radius: 0.5rem;
 	}
 }
 
@@ -440,8 +501,17 @@ nav .btn:disabled {
 	opacity: 0.3;
 }
 
-.whole .btn {
-	white-space: nowrap;
+.actions {
+	display: flex;
+	gap: 0.5rem;
+	justify-content: center;
+	padding-top: 1.25rem;
+
+	.btn {
+		flex: none;
+		margin: 0;
+		white-space: nowrap;
+	}
 }
 
 .side {

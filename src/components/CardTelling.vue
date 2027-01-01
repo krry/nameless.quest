@@ -54,7 +54,7 @@ export default defineComponent({
 
 .telling h2 {
 	margin: 0;
-	font-size: 1.25rem;
+	font-size: 1.5rem;
 	line-height: 1.2;
 }
 
@@ -93,6 +93,19 @@ small {
 .telling :deep(.text) {
 	font-size: 1rem;
 	line-height: 1.4;
+}
+
+/* the card's name comes first, then its gist, then the two sides of it */
+.page .telling :deep(.message) {
+	margin: 0.75rem 0 0;
+	font-size: 1.125rem;
+}
+
+.page .telling :deep(section h2),
+.telling :deep(summary) {
+	margin: 0;
+	font-size: 1.125rem;
+	text-align: left;
 }
 
 .telling :deep(section p),
