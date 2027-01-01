@@ -3,7 +3,7 @@ main.desk.flex.string(
   :style="{backgroundImage: backdrop}"
   )
   .page.rel.flex.mid.col(
-		:class="{inactive: cfg.drawer}"
+		:class="{inactive: cfg.drawer, carded: theme}"
 	)
     slot
 </template>
@@ -141,6 +141,15 @@ main {
 		padding-left: 3rem;
 		padding-right: 3rem;
 		max-width: min(72ch, 92vw);
+	}
+}
+
+/* cornered like a card, where an arch would cut into the words */
+.page.carded {
+	border-radius: 2rem;
+
+	.card-image {
+		box-shadow: 0 0 0.75rem rgb(0 0 0 / 45%);
 	}
 }
 

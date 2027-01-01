@@ -103,9 +103,11 @@ Nothing on the page moves while cards are turned and read: the table keeps one h
 
 ### Each deck's colours
 
-Each deck has a theme of its own, drawn from its back: cobalt dots on white for the Marseille, blue roses and lilies on cream for Smith-Waite, and teal waves with gold seams for Soimoi. `Page` takes the deck's id as `theme` and wears it wherever that deck's cards are out. The room's own theme comes back on every other page, and isn't changed.
+Each deck has a theme of its own, drawn from its back: cobalt dots on pale blue for the Marseille, blue roses and lilies on cream for Smith-Waite, and teal waves with gold seams for Soimoi. `Page` takes the deck's id as `theme` and wears it wherever that deck's cards are out. The room's own theme comes back on every other page, and isn't changed.
 
-A new deck needs a file in `src/assets/styles/themes`, named for its id, and a backdrop in `public/bg/decks`. The Marseille and Soimoi backdrops were drawn for Nameless, after the backs. Smith-Waite's is cut from the back itself, which is in the public domain.
+The cards lie on velvet: cobalt, oxblood and deep teal. Words go on a panel of paper on top of it, which has colours of its own (`.telling, .card-reading section` in each theme). The velvet is made of noise that repeats without a seam.
+
+A new deck needs a file in `src/assets/styles/themes`, named for its id, and a backdrop and a cloth in `public/bg/decks`. The Marseille and Soimoi backdrops were drawn for Nameless, after the backs. Smith-Waite's is cut from the back itself, which is in the public domain.
 
 ### Adding a spread
 

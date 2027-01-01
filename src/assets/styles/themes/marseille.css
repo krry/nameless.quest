@@ -1,28 +1,45 @@
 /*
 MARSEILLE palette
-from the back, white paper and cobalt dots. From the faces, black ink and red
+from the back, cobalt dots on a paler blue. From the faces, black ink and red
 */
 [data-theme='marseille'] {
 	--theme-icons: '⚜️🃏';
 	--pip: '⚜️';
-	--paper: #fdfdfb;
-	--silk: rgb(255 255 253 / 97%);
-	--ground: #e9edf8;
-	--ink: #1c1a17;
-	--link: #3a509c;
-	--flair: #a3222a;
-	--pencil: rgb(58 80 156 / 35%);
-	--dust: rgb(58 80 156 / 65%);
-	--good: #235b38;
-	--bad: #a3222a;
-	--glow: rgb(58 80 156 / 70%);
-	--shade: rgb(91 114 181 / 35%);
-	--focus-glow: 0 0 0 2px #1c1a17, 0 0 0 10px #fdfdfb, 0 0 0 12px #5b72b5;
-	--inglow: inset 0 0 0 1px #1c1a17, inset 0 0 0 4px #fdfdfb, inset 0 0 0 6px #5b72b5;
+	--paper: #1c2e75;
+	--silk: rgb(28 46 117 / 97%);
+	--ground: #16245f;
+	--ink: #eef2ff;
+	--link: #f7dc55;
+	--flair: #ffb9ae;
+	--pencil: rgb(238 242 255 / 30%);
+	--dust: rgb(238 242 255 / 60%);
+	--good: #a9dcb8;
+	--bad: #ffb9ae;
+	--glow: rgb(238 242 255 / 60%);
+	--shade: rgb(8 14 48 / 60%);
+	--focus-glow: 0 0 0 2px #1c1a17, 0 0 0 10px #edf2fb, 0 0 0 12px #5b72b5;
+	--inglow: inset 0 0 0 1px #1c1a17, inset 0 0 0 4px #edf2fb, inset 0 0 0 6px #5b72b5;
 	--border-style: solid;
 
 	main.desk {
 		background-image: url('/bg/decks/marseille.svg');
 		background-size: cover;
+	}
+
+	.page.carded {
+		background: url('/bg/decks/marseille-cloth.webp') 0 0 / 32rem;
+	}
+
+	/* words lie on paper, and the paper on the cloth */
+	.telling,
+	.card-reading section {
+		--ink: #1c1a17;
+		--link: #2f4590;
+		--flair: #a3222a;
+		--paper: #e6ecfa;
+		--ground: #f3f6fd;
+		--pencil: rgb(58 80 156 / 35%);
+		--glow: rgb(58 80 156 / 50%);
+		color: var(--ink);
 	}
 }

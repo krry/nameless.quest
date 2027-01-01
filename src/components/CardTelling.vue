@@ -1,11 +1,11 @@
 <template lang="pug">
 .telling
-	h2.font {{ place.title }}
+	h2.font
+		router-link(:to="linkToCard(place.card)" title="The card's own page") {{ place.title }}
 	p.font.place(v-if="position || place.meaning")
 		| {{ position }}
 		small(v-if="place.meaning") {{ place.meaning }}
 	CardReading(:card="place.card" :reversed="place.reversed")
-	router-link.btn.naked(:to="linkToCard(place.card)") See the card's own page
 	slot
 </template>
 
@@ -58,6 +58,19 @@ export default defineComponent({
 	line-height: 1.2;
 }
 
+.telling h2 a {
+	font: inherit;
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--flair);
+	}
+}
+
 .page .telling .place {
 	margin: 0.25rem 0 0;
 	font-size: 1rem;
@@ -73,6 +86,8 @@ small {
 	margin: 1rem 0 0;
 	padding: 0;
 	border: 0;
+	background: none;
+	box-shadow: none;
 }
 
 .telling :deep(.text) {
@@ -83,10 +98,5 @@ small {
 .telling :deep(section p),
 .telling :deep(section ul) {
 	margin: 0.25rem 0 0;
-}
-
-.btn {
-	margin: 1rem 0 0;
-	font-size: 0.9rem;
 }
 </style>
