@@ -22,8 +22,8 @@ export function shuffle<T>(items: T[]): T[] {
 }
 
 /** shuffle the whole deck and deal from the top */
-export function drawCards(ids: string[], count: number, reversals = true): DrawnCard[] {
+export function drawCards(ids: string[], count: number): DrawnCard[] {
 	return shuffle(ids)
 		.slice(0, count)
-		.map(card => ({ card, reversed: reversals && randomBelow(2) === 1 }));
+		.map(card => ({ card, reversed: randomBelow(2) === 1 }));
 }

@@ -6,7 +6,7 @@ Nameless becomes a house with two oracles. Both answer the same question, in the
 
 ## What a guest does
 
-1. **Asks.** The Oracle page keeps its one question, "What do you wonder?", and its second button becomes a choice: _Ask Yì_ or _Draw cards_.
+1. **Asks.** The Oracle page keeps its one question, "What do you wonder?", and below it a pair of equal buttons, _Ask Yī_ and _Draw cards_. Enter leads to the pair without choosing.
 2. **Chooses a spread.** One card, or three.
 3. **Shuffles and draws.** The deck shuffles until the guest stops it, then they tap to turn each card over.
 4. **Looks, then reads.** A turned card shows only its picture, name and place in the spread. A tap brings the words: keywords, then light and shadow, with shadow first when the card is reversed. Both are always there to read. One more tap opens _Fortune says…_, for whoever wants the carnival tent. A link leads to the card's own page.
@@ -16,13 +16,13 @@ Coming back to the Oracle mid-draw resumes it, as it does mid-cast.
 
 ## First version
 
-| In                                                    | Later                                             |
-| ----------------------------------------------------- | ------------------------------------------------- |
-| Two decks of 78 cards, chosen in Config               | More decks                                        |
-| One-card and three-card spreads                       | Celtic Cross and others, up to ten cards or more  |
-| Drawing on screen                                     | Entering a draw from a deck in the hand           |
-| Reversed cards, with a Config switch to turn them off | A choice of translator or author for the meanings |
-| A page for each card, and a grid of them all          | Links between cards and hexagrams                 |
+| In                                           | Later                                             |
+| -------------------------------------------- | ------------------------------------------------- |
+| Two decks of 78 cards, chosen in Config      | More decks                                        |
+| One-card and three-card spreads              | Celtic Cross and others, up to ten cards or more  |
+| Drawing on screen                            | Entering a draw from a deck in the hand           |
+| Reversed cards, always                       | A choice of translator or author for the meanings |
+| A page for each card, and a grid of them all | Links between cards and hexagrams                 |
 
 Three cards read as _Past, Present, Future_ by default.
 
@@ -91,12 +91,12 @@ A deck's cards are shown in the order of its file. The heading for each suit com
 ## The draw
 
 - Shuffle all 78 with Fisher-Yates, using `crypto.getRandomValues`, and deal from the top. No card can appear twice in a reading.
-- When reversals are on, each card has an even chance of landing upside down.
+- Each card has an even chance of landing upside down.
 - The shuffle happens once, when the guest stops the deck. The cards are dealt face down and cached with their deck and moment, so leaving and coming back finds the same cards, turned or not. They can be turned in any order.
 
 ### Adding a spread
 
-Add it to the list in `src/composables/spreads.ts`, with a name, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Tried with a stand-in of ten cards, one crossing another, which fits a 320px phone in four columns. Keep to four there, since names get cramped beyond that. The real Celtic Cross and the other larger spreads still need their research: which ones, and what each place means.
+Add it to the list in `src/composables/spreads.ts`, with a name, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Tried with a stand-in of ten cards, one crossing another, which fits a 320px phone in four columns. Keep to four there, since names get cramped beyond that. The larger spreads, and what each place means, are in `SPREADS.md`.
 
 ## The journal
 
@@ -204,14 +204,25 @@ To confirm before building:
 - Image size, format and file naming
 - The source and rights of each deck's scans, not only of the repository. Modern restorations, such as Camoin-Jodorowsky or Flornoy's, have rights of their own. Ben-Dov's CBD restoration of Conver is said to be CC BY-NC-SA 3.0, which would rule out commercial use; this is confirmed above
 
+## Third deck: Smith-Waite
+
+Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1909. Rider-Waite, Smith-Waite and Rider-Waite-Smith are all the same deck. Waite's own meanings are in _The Pictorial Key to the Tarot_, part III.
+
+- **The drawings** are reported to be in the public domain in the US, and in the UK and EU since 2022, 70 years after Smith's death. A modern restoration of them may not be.
+- **Don't use the first set of pictures.** Kerry's `rider-waite.zip` (78 cards and two backs, 1086 × 1810, files dated September 2025) says "Public Domain" in its metadata, but that describes 7 cards at 800px, so it doesn't match. The set appears to come from `mixvlad/TarotCards`. According to a search summary of that repository's 2026-12-19 release, its earlier Rider-Waite pictures were restorations by Steve Phillips (steve-p.org), not in the public domain and labelled so by mistake. The release replaces them with cleaned 1909/1910 scans from Wikimedia Commons, marked PD-old-70. None of these pages could be opened from the cloud session.
+- **Use the replacements** from that release or from Wikimedia Commons, and check each file's own page.
+- **The name.** U.S. Games Systems has registered "Rider-Waite" as a trademark, and has filed for "Smith-Waite Centennial Tarot". Crediting Smith and Waite by name describes the deck, but get proper advice before using either name to sell anything.
+- **Reversed isn't shadow.** Like Mathers, Waite writes some reversals kinder than the upright: the Empress reversed is "Light, truth, the unravelling of involved matters, public rejoicings". Show upright and reversed as he wrote them.
+
 ## Order of work
 
 Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
 2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits show on both pages.
-3. The draw: choice of oracle, spreads, shuffle and reading. Reversals are on until step 4 brings the switch.
-4. Config switch for reversals, credits in Gratitude, and a word about tarot in About.
+3. The draw: choice of oracle, spreads, shuffle and reading.
+4. Larger spreads, from the shortlist in `SPREADS.md`.
+5. A word about tarot in About. Kerry wants to think about this one. Gratitude already has its credits.
 
 ## Done when
 
@@ -225,9 +236,8 @@ Each step is its own pull request, and leaves the site working.
 - Tarot lives inside Nameless.
 - Marseille first: Ben-Dov's CBD restoration of Conver's 1760 deck, with his own meanings, both under CC BY-NC-SA 3.0. Rider-Waite-Smith may follow.
 - Soimoi is the second deck: Mike Koz's pictures (CC BY 4.0, made with a generative image model) with McElroy's words, whose gendered lines are edited. Pictures and words change together.
+- Reversals are part of the draw, with no switch in Config. A guest who ignores them still finds both light and shadow on every card.
 - A turned card shows its picture first, and words on a tap.
 - A reversed card leads with its shadow. Light and shadow are both always available, except on the 16 cards where Ben-Dov's inverse is only "similar". Those have no shadow and say so.
 
 ## To decide
-
-- **Reversals** on by default? Suggested: yes.

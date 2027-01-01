@@ -99,7 +99,8 @@ export default defineComponent({
 	background-color: var(--ground);
 	border: 0;
 	border-radius: 0 var(--bevel) var(--bevel) 0;
-	box-shadow: var(--inglow);
+	/* --inglow grows with the window, and on a wide one it would flood the tab */
+	box-shadow: inset 0 0 2px 1px var(--glow), inset 0 0 6px 1px var(--glow);
 	transition: transform var(--slide), background-color var(--beat-2);
 
 	/* touch screens would leave the hover on after a tap */
@@ -118,7 +119,10 @@ export default defineComponent({
 .menu-glyph {
 	width: 2rem;
 	height: 2rem;
-	background: url('../assets/svg/bagua.svg') center / contain no-repeat;
+	/* one colour, so it stands clear of the glow around the tab */
+	background-color: var(--ink);
+	-webkit-mask: url('../assets/svg/bagua.svg') center / contain no-repeat;
+	mask: url('../assets/svg/bagua.svg') center / contain no-repeat;
 	transition: transform var(--slide);
 }
 
