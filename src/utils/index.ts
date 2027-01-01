@@ -1,3 +1,5 @@
+import { DrawnCard } from '../schema';
+
 // I'm thinking of a number between one and …
 export function getRandTo(max: number): number {
 	return Math.floor(Math.random() * max) + 1;
@@ -46,4 +48,13 @@ export const lineIconByNumber = (char?: string): string | undefined => {
 		default:
 			return;
 	}
+};
+
+// until the decks arrive with titles of their own: 'ace-of-cups' → 'Ace of Cups'
+export const titleCard = ({ card, reversed }: DrawnCard): string => {
+	const title = card
+		.split('-')
+		.map(word => (word === 'of' ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+		.join(' ');
+	return reversed ? `${title}, reversed` : title;
 };

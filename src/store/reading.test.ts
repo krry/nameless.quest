@@ -1,0 +1,66 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cache, cached } from './cache';
+import { clearReading, isOpen, openReading, sameReading } from './reading';
+
+vi.mock('.', () => ({ set: vi.fn() }));
+
+const cast = { query: 'Who?', toss: '678987', moment: '2027-01-01T00:00:00.000Z' };
+const drawn = {
+	query: 'Who?',
+	toss: '',
+	moment: '2027-01-01T00:00:00.000Z',
+	oracle: 'tarot' as const,
+	spread: 'three',
+	draw: [
+		{ card: 'the-fool', reversed: false },
+		{ card: 'ace-of-cups', reversed: true },
+	],
+};
+
+describe('the reading in progress', () => {
+	beforeEach(clearReading);
+
+	it('knows a cast by its question and toss, whenever it was saved', () => {
+		const later = { ...cast, moment: '2027-01-02T00:00:00.000Z' };
+		expect(sameReading(cast, later)).toBe(true);
+		expect(sameReading(cast, { ...later, oracle: 'yi' })).toBe(true);
+		expect(sameReading(cast, { ...cast, toss: '777777' })).toBe(false);
+	});
+
+	it('tells draws apart by card, order, orientation, spread and moment', () => {
+		const [fool, ace] = drawn.draw;
+		expect(sameReading(drawn, { ...drawn, draw: [{ ...fool }, { ...ace }] })).toBe(true);
+		expect(sameReading(drawn, { ...drawn, draw: [ace, fool] })).toBe(false);
+		expect(sameReading(drawn, { ...drawn, draw: [fool, { ...ace, reversed: false }] })).toBe(false);
+		expect(sameReading(drawn, { ...drawn, spread: 'other' })).toBe(false);
+		expect(sameReading(drawn, { ...drawn, moment: '2027-01-02T00:00:00.000Z' })).toBe(false);
+		expect(sameReading(drawn, { ...drawn, oracle: undefined })).toBe(false);
+	});
+
+	it.each([
+		['cast', cast, drawn],
+		['draw', drawn, cast],
+	])('opens, recognises and clears a %s', (_, reading, other) => {
+		expect(isOpen(reading)).toBe(false);
+		openReading(other);
+		openReading(reading);
+		expect(isOpen(reading)).toBe(true);
+		expect(isOpen(other)).toBe(false);
+		clearReading();
+		expect(isOpen(reading)).toBe(false);
+		expect(cached.query + cached.toss + cached.draw + cached.oracle).toBe('');
+	});
+
+	it('recognises a reading left open before tarot arrived', () => {
+		cache('query', cast.query);
+		cache('toss', cast.toss);
+		cache('step', 'response');
+		expect(isOpen(cast)).toBe(true);
+	});
+
+	it('survives a garbled draw', () => {
+		openReading(drawn);
+		cache('draw', '{oops');
+		expect(isOpen(drawn)).toBe(false);
+	});
+});

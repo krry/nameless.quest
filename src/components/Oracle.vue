@@ -17,7 +17,8 @@ Page.query
 
 <script lang="ts">
 import { defineComponent, ref, watch } from 'vue';
-import { cached, uncache } from '../store/cache';
+import { cached } from '../store/cache';
+import { clearReading } from '../store/reading';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import Waiter from './Waiter.vue';
@@ -57,20 +58,14 @@ export default defineComponent({
 			(step, previous) => (justCast.value = step === 'response' && previous === 'cast')
 		);
 
-		function startOver() {
-			uncache('query');
-			uncache('toss');
-			uncache('step');
-		}
-
-		if (props.fresh) startOver();
+		if (props.fresh) clearReading();
 
 		return {
 			cfg,
 			help,
 			cached,
 			justCast,
-			startOver,
+			startOver: clearReading,
 		};
 	},
 });

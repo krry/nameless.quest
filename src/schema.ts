@@ -69,11 +69,19 @@ export const defHex: Hexagram = {
 	],
 };
 
+export interface DrawnCard {
+	card: string; // a card's id, like 'ace-of-cups'
+	reversed: boolean;
+}
+
 export interface Roll {
 	id: string; // UUID (primary key)
 	user_id: string; // UUID (references auth.users)
 	query: string;
-	toss: string;
+	toss: string; // empty for a tarot reading
+	oracle?: 'yi' | 'tarot'; // missing means 'yi'
+	spread?: string;
+	draw?: DrawnCard[];
 	notes?: string;
 	moment: string; // ISO 8601 timestamp
 	created_at?: string; // ISO 8601 timestamp

@@ -32,22 +32,25 @@ transition(name="fade")
 					) {{ rollMomentToDate(roll) }}
 				blockquote.query.mrg0
 					h2 {{ roll.query }}
-					h3.x2l.font {{ roll.toss }}
-					.lines.whole.font.alcenter.mrg.mrgs.y
-						IconBase.line(
-							v-for="char in [...roll.toss]"
-							:key="symbolize(char).toString()"
-							height="36"
-							width="20"
-							size="48"
-							)
-							component( :is="lineIconByNumber(char)" )
-					.flex.wrap.mid.string(v-if="roll.toss")
-						router-link.btn.naked.mrg.mrg1.x.y.skinny.block(
-							v-for="bin in parseTossToBinary(roll.toss)"
-							:key="symbolize(bin)"
-							:to="'/changes/' + getWenByBin(bin)"
-							) {{ getWenByBin(bin) + '. ' + getEnglishNameByBin(bin) }}
+					ol.draw.font.lg(v-if="roll.oracle === 'tarot'")
+						li(v-for="drawn in roll.draw" :key="drawn.card") {{ titleCard(drawn) }}
+					template(v-else)
+						h3.x2l.font {{ roll.toss }}
+						.lines.whole.font.alcenter.mrg.mrgs.y
+							IconBase.line(
+								v-for="char in [...roll.toss]"
+								:key="symbolize(char).toString()"
+								height="36"
+								width="20"
+								size="48"
+								)
+								component( :is="lineIconByNumber(char)" )
+						.flex.wrap.mid.string(v-if="roll.toss")
+							router-link.btn.naked.mrg.mrg1.x.y.skinny.block(
+								v-for="bin in parseTossToBinary(roll.toss)"
+								:key="symbolize(bin)"
+								:to="'/changes/' + getWenByBin(bin)"
+								) {{ getWenByBin(bin) + '. ' + getEnglishNameByBin(bin) }}
 				.field
 					label.font.lg(for="notes") Context/Notes/Insight
 					textarea#notes(
@@ -74,7 +77,8 @@ transition(name="fade")
 import { defineComponent, onUnmounted, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
 import { cfg, set } from '../store';
-import { cache, cached, uncache } from '../store/cache';
+import { cached } from '../store/cache';
+import { isOpen, openReading, clearReading } from '../store/reading';
 import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
 import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
@@ -92,7 +96,7 @@ import IconSeven from '../icons/IconSeven.vue';
 import IconEight from '../icons/IconEight.vue';
 import IconNine from '../icons/IconNine.vue';
 import IconSpellBook from '../icons/IconSpellBook.vue';
-import { symbolize, lineIconByNumber } from '../utils';
+import { symbolize, lineIconByNumber, titleCard } from '../utils';
 
 const laterDatesFirst = (a: Roll, b: Roll): number => {
 	const dateA = new Date(a.moment).getTime();
@@ -178,9 +182,8 @@ export default defineComponent({
 
 		function removeRoll(roll: Roll): void {
 			// a reading left open on the Oracle would save itself again on the next visit
-			const wasOpen =
-				cached.step === 'response' && cached.query === roll.query && cached.toss === roll.toss;
-			if (wasOpen) ['query', 'toss', 'step'].forEach(uncache);
+			const wasOpen = isOpen(roll);
+			if (wasOpen) clearReading();
 
 			deleteRoll(roll.id);
 			deleted.value = { roll: { ...roll }, wasOpen };
@@ -193,11 +196,7 @@ export default defineComponent({
 			const { roll, wasOpen } = deleted.value;
 			restoreRoll(roll);
 			// put it back on the Oracle too, unless something else has begun there
-			if (wasOpen && !cached.step) {
-				cache('query', roll.query);
-				cache('toss', roll.toss);
-				cache('step', 'response');
-			}
+			if (wasOpen && !cached.step) openReading(roll);
 			window.clearTimeout(undoTimer);
 			deleted.value = undefined;
 		}
@@ -210,6 +209,7 @@ export default defineComponent({
 			userProfile,
 			showNamePrompt,
 			symbolize,
+			titleCard,
 			updateRoll,
 			deleted,
 			removeRoll,
@@ -259,6 +259,19 @@ h1.head,
 	transition-property: outline, border-color, background-color, color;
 	transition-duration: var(--beat);
 	transition-timing-function: var(--ease-out-circ);
+}
+
+ol.draw {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0 0 0.5em;
+		padding: 0;
+		line-height: 1.2;
+		text-align: center;
+	}
 }
 
 button.close {
