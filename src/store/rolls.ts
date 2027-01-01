@@ -1,6 +1,7 @@
 import { ref } from 'vue';
 import { cfg } from '../store';
 import { userProfile } from './userProfile';
+import { sameReading } from './reading';
 import { Roll } from '../schema';
 
 export const activeRolls = ref<Roll[]>([]);
@@ -46,7 +47,7 @@ export async function addRoll(roll: Omit<Roll, 'id' | 'user_id' | 'created_at'>)
 
 	// Avoid duplicates
 	const rolls = loadRollsFromStorage();
-	if (rolls.some(r => r.query === roll.query && r.toss === roll.toss)) {
+	if (rolls.some(r => sameReading(r, roll))) {
 		console.log('Duplicate roll detected, skipping');
 		return;
 	}

@@ -145,6 +145,29 @@ describe('Rolls Store - localStorage persistence', () => {
 		expect(activeRolls.value.length).toBe(2);
 	});
 
+	it('should keep every tarot reading, and each only once', async () => {
+		const first = {
+			query: 'Again?',
+			toss: '',
+			oracle: 'tarot' as const,
+			spread: 'one',
+			draw: [{ card: 'strength', reversed: false }],
+			moment: '2027-01-01T00:00:00.000Z',
+		};
+		const sameCardLater = { ...first, moment: '2027-01-01T00:05:00.000Z' };
+		const anotherCard = { ...first, draw: [{ card: 'justice', reversed: false }] };
+
+		await addRoll(first);
+		await addRoll(first);
+		await addRoll(sameCardLater);
+		await addRoll(anotherCard);
+		await addRoll({ query: 'Again?', toss: '777777', moment: first.moment });
+		await getRolls();
+
+		expect(activeRolls.value.length).toBe(4);
+		expect(activeRolls.value.filter(r => r.oracle === 'tarot').length).toBe(3);
+	});
+
 	it('should store rolls per user', async () => {
 		const roll1 = {
 			query: 'Query 1',

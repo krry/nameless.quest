@@ -13,10 +13,14 @@ export const cached: { [key: string]: string } = reactive({
 	toss: lsd('toss'),
 	step: lsd('step'),
 	help: lsd('help'),
+	draw: lsd('draw'), // JSON
 	email: lsd('email'),
 	theme: lsd('theme'),
 	query: lsd('query'),
 	token: lsd('token'),
+	moment: lsd('moment'),
+	oracle: lsd('oracle'),
+	spread: lsd('spread'),
 	newRoll: lsd('newRoll'),
 });
 

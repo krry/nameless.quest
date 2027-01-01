@@ -73,10 +73,10 @@ draw?: { card: string; reversed: boolean }[];
 
 Places in today's code that assume a toss and have to change:
 
-- `addRoll` in `src/store/rolls.ts` treats the same question and toss as a duplicate. Tarot readings have no toss, so a question asked twice would lose its second reading. It must compare the draw too.
+- `addRoll` in `src/store/rolls.ts` treats the same question and toss as a duplicate. Tarot readings have no toss, so a question asked twice would lose its second reading. It must compare the draw too, and the moment it was made: one card drawn twice for the same question has a 1 in 156 chance of matching exactly, and both readings count.
 - `Journal.vue` draws six lines and links to hexagrams for every entry. Tarot entries need their own layout.
 - `removeRoll` in `Journal.vue` decides whether the deleted reading is still open on the Oracle by comparing question and toss. Same fix.
-- `cached` in `src/store/cache.ts` holds the reading in progress, and needs `oracle`, `spread` and `draw`.
+- `cached` in `src/store/cache.ts` holds the reading in progress, and needs `oracle`, `spread`, `draw` and `moment`. Step 3 must cache the moment of the draw and save the reading with that same moment.
 
 ## Getting around
 
