@@ -428,6 +428,48 @@ h5 {
 	flex-flow: row wrap;
 }
 
+/* let the glyph rows fit within a phone */
+@media (max-width: 35.99rem) {
+	h1 .spinnable {
+		padding: 1em 0.25em;
+	}
+
+	section.numbers {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.numbers .datum {
+		margin: 0 1.5vw;
+	}
+
+	.trigram.laze {
+		padding: 0;
+	}
+
+	.trigram .col {
+		margin: 0 0.25rem;
+	}
+
+	.images .trivert {
+		margin: 0.5em 0 0;
+	}
+}
+
+@media (max-width: 22rem) {
+	h1 {
+		font-size: 1.75rem;
+	}
+
+	.numbers .datum {
+		margin: 0 1vw;
+	}
+
+	.images .datum.middle {
+		zoom: 0.7;
+	}
+}
+
 @media (min-width: 36rem) {
 	.grid8 {
 		display: grid;

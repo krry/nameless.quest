@@ -175,4 +175,18 @@ export default defineComponent({
 h3 {
 	margin-bottom: 0.25em;
 }
+
+/* let the readings fit within a phone */
+@media (max-width: 35.99rem) {
+	section.col {
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+	}
+
+	section.col .col {
+		margin-right: 0;
+	}
+}
 </style>

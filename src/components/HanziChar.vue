@@ -285,6 +285,30 @@ export default defineComponent({
 .pinyin.side.slide-fade-enter-from {
 	transform: translateX(50%) translateY(-50%);
 }
+
+/* on phones, keep the pinyin within the char's own padding so it can't hang off the page */
+@media (max-width: 35.99rem) {
+	.char.side:not(.ib) {
+		--room: 2.875rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0 var(--room);
+
+		@media (max-width: 22rem) {
+			--room: 3.5rem;
+			padding-left: 0.5rem;
+		}
+	}
+
+	.char.side:not(.ib) .pinyin.side {
+		left: calc(100% - var(--room) + 0.25rem);
+		right: auto;
+		width: max-content;
+		padding: 0;
+		font-size: 1rem;
+		transform: translateY(-50%);
+	}
+}
 </style>
 <style lang="postcss">
 .change-node:focus-within .tile .hanzi {
