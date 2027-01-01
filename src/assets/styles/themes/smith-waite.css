@@ -1,3 +1,24 @@
+@font-face {
+	font-family: 'Modern Antiqua';
+	src: url('../../fonts/decks/modern-antiqua-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Caudex';
+	src: url('../../fonts/decks/caudex-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Caudex';
+	src: url('../../fonts/decks/caudex-700.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+
 /*
 SMITH-WAITE palette
 a print of 1909: aged cream, the blue of its roses and lilies, and brick
@@ -5,18 +26,24 @@ a print of 1909: aged cream, the blue of its roses and lilies, and brick
 [data-theme='smith-waite'] {
 	--theme-icons: '🌹🌻';
 	--pip: '🌹';
-	--paper: #efe3c8;
-	--silk: rgb(244 234 210 / 97%);
-	--ground: #e6d6ae;
-	--ink: #33231d;
-	--link: #2a5364;
-	--flair: #8f3320;
-	--pencil: rgb(51 35 29 / 35%);
-	--dust: rgb(51 35 29 / 60%);
-	--good: #4c5a1f;
-	--bad: #8f3320;
-	--glow: rgb(51 35 29 / 60%);
-	--shade: rgb(56 120 168 / 35%);
+	font-synthesis: none; /* these come in the weights they were cut in */
+	--titles: uppercase; /* as on the cards */
+	--cloth: #561019;
+	--heading: 'Modern Antiqua', 'Recursive', var(--serif);
+	--font: 'Caudex', 'Recursive', var(--serif);
+	--text: 'Caudex', 'Recursive', var(--serif);
+	--paper: #53111a;
+	--silk: rgb(83 17 26 / 97%);
+	--ground: #3f0b14;
+	--ink: #f8ecd2;
+	--link: #ffd979;
+	--flair: #a9d4ee;
+	--pencil: rgb(248 236 210 / 30%);
+	--dust: rgb(248 236 210 / 60%);
+	--good: #cbd99a;
+	--bad: #ffc2ad;
+	--glow: rgb(248 236 210 / 60%);
+	--shade: rgb(28 4 8 / 60%);
 	--focus-glow: 0 0 0 2px #33231d, 0 0 0 12px #3878a8, 0 0 0 14px #33231d;
 	--inglow: inset 0 0 0 1px #33231d, inset 0 0 0 5px #3878a8, inset 0 0 0 6px #33231d;
 	--border-style: solid;
@@ -25,5 +52,18 @@ a print of 1909: aged cream, the blue of its roses and lilies, and brick
 		background-image: url('/bg/decks/smith-waite.webp');
 		background-size: 22rem auto;
 		background-repeat: repeat;
+	}
+
+	/* words lie on paper, and the paper on the cloth */
+	.telling,
+	.card-reading section {
+		--ink: #33231d;
+		--link: #245a80;
+		--flair: #8f3320;
+		--paper: #f4ead2;
+		--ground: #faf3e2;
+		--pencil: rgb(51 35 29 / 30%);
+		--glow: rgb(51 35 29 / 45%);
+		color: var(--ink);
 	}
 }

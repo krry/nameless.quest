@@ -65,6 +65,7 @@ nav {
 
 .page h1.name {
 	margin: 1rem 0 0;
+	text-transform: var(--titles, none);
 }
 
 .page p.printed {

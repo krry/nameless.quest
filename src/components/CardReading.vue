@@ -46,6 +46,11 @@ export default defineComponent({
 	width: 100%;
 }
 
+section {
+	background: var(--paper);
+	box-shadow: 0 0 0.75rem rgb(0 0 0 / 35%);
+}
+
 .page p.message {
 	margin: 1em 0 0;
 }

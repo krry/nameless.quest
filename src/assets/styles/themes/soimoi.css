@@ -1,3 +1,17 @@
+@font-face {
+	font-family: 'Kaisei Decol';
+	src: url('../../fonts/decks/kaisei-decol-400.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Kaisei Decol';
+	src: url('../../fonts/decks/kaisei-decol-700.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+
 /*
 SOIMOI palette
 from the back, deep teal with gold in its cracks. From the faces, lantern light
@@ -5,16 +19,21 @@ from the back, deep teal with gold in its cracks. From the faces, lantern light
 [data-theme='soimoi'] {
 	--theme-icons: '🏮🍁';
 	--pip: '🏮';
-	--paper: #0b2a2b;
-	--silk: rgb(8 30 31 / 95%);
-	--ground: #123a3a;
-	--ink: #ecd9a8;
-	--link: #f0963e;
-	--flair: #ff8f6b;
+	font-synthesis: none; /* these come in the weights they were cut in */
+	--cloth: #0a2928;
+	--heading: 'Kaisei Decol', 'Recursive', var(--serif);
+	--font: 'Kaisei Decol', 'Recursive', var(--serif);
+	--text: 'Kaisei Decol', 'Recursive', var(--serif);
+	--paper: #0c2e2e;
+	--silk: rgb(12 46 46 / 97%);
+	--ground: #0a2728;
+	--ink: #f0dfb2;
+	--link: #ffa95a;
+	--flair: #ffa88a;
 	--pencil: rgb(201 149 47 / 35%);
 	--dust: rgb(201 149 47 / 65%);
-	--good: #7cc4a4;
-	--bad: #ff8f6b;
+	--good: #8fd6b6;
+	--bad: #ffa88a;
 	--glow: rgb(201 149 47 / 70%);
 	--shade: rgb(5 12 11 / 77%);
 	--focus-glow: 0 0 0 8px #0b2a2b, 0 0 0 11px #c9952f, 0 0 0 20px #0b2a2b;
@@ -24,5 +43,16 @@ from the back, deep teal with gold in its cracks. From the faces, lantern light
 	main.desk {
 		background-image: url('/bg/decks/soimoi.svg');
 		background-size: cover;
+	}
+
+	/* words lie on paper, and the paper on the cloth */
+	.telling,
+	.card-reading section {
+		--paper: #0a2425;
+		--ground: #123a3a;
+		--ink: #ecd9a8;
+		--link: #f0963e;
+		--flair: #ff8f6b;
+		color: var(--ink);
 	}
 }
