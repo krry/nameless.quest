@@ -135,19 +135,6 @@ Page.config.col
 			Spinnable
 				IconBase(viewBox="-1163 1657.697 56.693 56.693" size="64" iconColor="var(--ink)")
 					IconOctocat
-		.setting
-			ToggleSwitch(
-				label="Show hotkey hints"
-				v-model:checked="navvy"
-				tabindex="0"
-				dis="No, thanks"
-				dat="Yes, please"
-			)
-			transition.over(name="slide-fade")
-				h5.example.pad.pads.y(v-if="navvy")
-					| You can&nbsp;
-					kbd tab
-					|  among the switches.
 	//- AppLink.btn(to="https://ko-fi.com/kerryourself") Gift our baby some diapers 🐻
 </template>
 <script lang="ts">
@@ -194,7 +181,6 @@ export default defineComponent({
 			pinny: cfg.pinny,
 			texty: cfg.texty,
 			turny: cfg.turny,
-			navvy: cfg.navvy,
 			wenny: cfg.wenny,
 			gendy: cfg.gendy,
 			manpo: cfg.manpo,
@@ -206,7 +192,6 @@ export default defineComponent({
 			set('pinny', rx.pinny);
 			set('texty', rx.texty);
 			set('turny', rx.turny);
-			set('navvy', rx.navvy);
 			set('wenny', rx.wenny);
 			set('gendy', rx.gendy);
 			set('manpo', rx.manpo);

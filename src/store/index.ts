@@ -8,7 +8,6 @@ export const cfg: { [key: string]: boolean } = reactive({
 	gendy: lsd('gendy'), // prefer ungendered text
 	manpo: lsd('manpo'), // prefer manpo's translation to Wilhelm's
 	turny: lsd('turny'), // prefer vertical lines
-	navvy: lsd('navvy'), // prefer no more hints
 	beeny: lsd('beeny'), // seen the intro pane
 	baguy: lsd('baguy'), // bagua doors shut
 	curtain: false, // site nav visible, always starts closed

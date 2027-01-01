@@ -8,7 +8,7 @@ ReloadPrompt
 
 <script lang="ts">
 import { defineComponent, onMounted, watchEffect } from 'vue';
-import { cfg, set } from './store';
+import { cfg } from './store';
 import { FeedbackFish } from '@feedback-fish/vue';
 import AppCurtain from './components/AppCurtain.vue';
 import { useTimeAgo } from '@vueuse/core';
@@ -41,10 +41,6 @@ export default defineComponent({
 	setup() {
 		onMounted(() => {
 			setTheme(activeTheme.value);
-			window.addEventListener('touchstart', () => set('navvy', true), {
-				capture: true,
-				passive: true,
-			});
 			console.log('Built', timeAgo.value);
 			updateServiceWorker();
 		});
