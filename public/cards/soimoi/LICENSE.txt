@@ -1,0 +1,6 @@
+"Soimoi Tarot" by Mike Koz (https://koz.tv/), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+
+Source: https://github.com/mixvlad/TarotCards/tree/main/tarot/soimoi
+The artist made the deck with a generative image model.
+Changes: resized to 300px and 800px wide, and converted to WebP.

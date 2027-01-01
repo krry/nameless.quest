@@ -2,18 +2,27 @@ import { computed } from 'vue';
 import { Card, CardWords, Deck, DrawnCard, Suit } from '../schema';
 import marseille from '../data/tarot/marseille/deck.json';
 import benDov from '../data/tarot/marseille/words.json';
+import soimoi from '../data/tarot/soimoi/deck.json';
+import mcElroy from '../data/tarot/soimoi/words.json';
+import { cfg } from '../store';
 
 // each deck names the words that go with it, and both know a card by the same id
-const decks: Deck[] = [marseille as unknown as Deck];
-const words: CardWords[] = [benDov];
+const decks = [marseille, soimoi] as unknown as Deck[];
+const words: CardWords[] = [benDov, mcElroy];
 
 /** the deck in use: the only place that chooses one */
-export const deck = computed<Deck>(() => decks[0]);
+export const deck = computed<Deck>(() => decks[cfg.soimoi ? 1 : 0]);
 
-const deckWords = computed(() => words.find(({ id }) => id === deck.value.words) as CardWords);
+/** the words that go with the deck in use */
+export const deckWords = computed(
+	() => words.find(({ id }) => id === deck.value.words) as CardWords
+);
 
 /** who to thank for the pictures and the words */
 export const credits = computed(() => [deck.value.credit, deckWords.value.credit]);
+
+/** who to thank for every deck, whichever is in use */
+export const allCredits = [...decks, ...words].map(({ credit }) => credit);
 
 const suitOf = (id: string): Suit | undefined =>
 	id.match(/-of-(wands|cups|swords|coins)$/)?.[1] as Suit | undefined;

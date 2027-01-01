@@ -18,7 +18,7 @@ Coming back to the Oracle mid-draw resumes it, as it does mid-cast.
 
 | In                                                    | Later                                             |
 | ----------------------------------------------------- | ------------------------------------------------- |
-| One deck, all 78 cards                                | More decks, chosen in Config                      |
+| Two decks of 78 cards, chosen in Config               | More decks                                        |
 | One-card and three-card spreads                       | Celtic Cross and others                           |
 | Drawing on screen                                     | Entering a draw from a deck in the hand           |
 | Reversed cards, with a Config switch to turn them off | A choice of translator or author for the meanings |
@@ -77,7 +77,7 @@ interface Spread {
 
 1. Put its pictures in `public/cards/<deck>/`, named `<card id>-<width>.webp`, with the back among them and a licence notice.
 2. Add its deck and words files under `src/data/tarot/`, and import both into the two lists at the top of `src/composables/cards.ts`.
-3. `deck` in that file is the only place that chooses a deck. Everything else follows it, so a Config setting only has to change that one line.
+3. `deck` in that file is the only place that chooses a deck. Everything else follows it. It reads the _Tarot Deck_ switch in Config, which holds two; a third deck needs a list there instead.
 
 A deck's cards are shown in the order of its file. The heading for each suit comes from the title of its ace, so "Ace of Pentacles" gives "Pentacles".
 
@@ -116,7 +116,7 @@ Places in today's code that assume a toss and have to change:
 
 ## Words
 
-Chosen for the Marseille: **Yoav Ben-Dov's short interpretations**, written for his own restoration of Conver. Mathers was the runner-up, and McElroy's words are no longer needed as a stand-in. Keep the words apart from the deck, so that they can be swapped.
+Chosen for the Marseille: **Yoav Ben-Dov's short interpretations**, written for his own restoration of Conver. Mathers was the runner-up, and McElroy's words now go with the Soimoi deck. Keep the words apart from the deck, so that they can be swapped.
 
 ### Ben-Dov, chosen
 
@@ -156,7 +156,7 @@ Searches for an openly licensed text in French found none. The French pages that
 
 Jodorowsky and Costa's _The Way of Tarot_ is in copyright and can't be used.
 
-### McElroy, the former stand-in
+### McElroy, chosen for Soimoi
 
 The source is Mark McElroy's _A Guide to Tarot Card Meanings_, in `mcelroy-source.json` beside this file, from `dariusk/corpora`. It has all 78 cards, with no gaps or repeats. Each has keywords, a light side, a shadow side and fortune-telling lines.
 
@@ -209,6 +209,7 @@ Each step is its own pull request, and leaves the site working.
 
 - Tarot lives inside Nameless.
 - Marseille first: Ben-Dov's CBD restoration of Conver's 1760 deck, with his own meanings, both under CC BY-NC-SA 3.0. Rider-Waite-Smith may follow.
+- Soimoi is the second deck: Mike Koz's pictures (CC BY 4.0, made with a generative image model) with McElroy's words, whose gendered lines are edited. Pictures and words change together.
 - A turned card shows its picture first, and words on a tap.
 - A reversed card leads with its shadow. Light and shadow are both always available, except on the 16 cards where Ben-Dov's inverse is only "similar". Those have no shadow and say so.
 

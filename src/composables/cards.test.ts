@@ -1,6 +1,17 @@
 import { existsSync } from 'fs';
-import { describe, expect, it } from 'vitest';
-import { cards, deck, getCard, getNeighbours, getPicture, suits, titleCard } from './cards';
+import { afterEach, describe, expect, it } from 'vitest';
+import { cfg } from '../store';
+import {
+	allCredits,
+	cards,
+	credits,
+	deck,
+	getCard,
+	getNeighbours,
+	getPicture,
+	suits,
+	titleCard,
+} from './cards';
 
 describe('the cards', () => {
 	it('has 78: 22 trumps and four suits of 14', () => {
@@ -56,5 +67,45 @@ describe('the cards', () => {
 			width: 800,
 			height: 1200,
 		});
+	});
+});
+
+describe('the Soimoi deck', () => {
+	const choose = (soimoi: boolean) => (cfg.soimoi = soimoi);
+	afterEach(() => choose(false));
+
+	it('has the same cards as the Marseille, with every side of their meanings', () => {
+		const marseille = cards.value.map(card => card.id).sort();
+		choose(true);
+		expect(cards.value.map(card => card.id).sort()).toEqual(marseille);
+		const bare = cards.value.filter(card =>
+			[card.title, card.keywords, card.light, card.shadow, card.fortune].some(it => !it?.length)
+		);
+		expect(bare).toEqual([]);
+	});
+
+	it('has every size of every picture, and of the back', () => {
+		choose(true);
+		const images = [deck.value.back, ...cards.value.map(card => card.image)];
+		const files = images.flatMap(image =>
+			deck.value.sizes.map(([width]) => `public${image}-${width}.webp`)
+		);
+		expect(files).toHaveLength(158);
+		expect(files.filter(file => !existsSync(file))).toEqual([]);
+	});
+
+	it('brings its own numbers, titles, words and credits', () => {
+		const drawn = { card: 'hierophant', reversed: true };
+		expect(titleCard(drawn)).toBe('The Pope, reversed');
+		choose(true);
+		expect(titleCard(drawn)).toBe('The Hierophant, reversed');
+		expect(getCard('strength')?.number).toBe('VIII');
+		expect(getCard('justice')?.number).toBe('XI');
+		expect(suits.value.map(({ name }) => name)).toContain('Pentacles');
+		expect(credits.value.join()).toMatch(/Mike Koz.*McElroy/);
+	});
+
+	it('thanks the makers of both decks, whichever is in use', () => {
+		expect(allCredits).toHaveLength(4);
 	});
 });

@@ -115,6 +115,17 @@ Page.config.col
 				span(v-else) Thus the superior one encourages people to approach them by their readiness to receive them.
 		.setting.half
 			ToggleSwitch(
+				label="Tarot Deck"
+				dis="Marseille"
+				dat="Soimoi"
+				v-model:checked="soimoi"
+				tabindex="0"
+				)
+			h5.font.mrg.t.mrg1
+				router-link(:to="{ name: 'card', params: { id: strength.id } }") {{ strength.number }} · {{ strength.title }}
+				|  in the words of {{ author }}
+		.setting.half
+			ToggleSwitch(
 				label="Bagua Doors"
 				dis="Open"
 				dat="Closed"
@@ -140,8 +151,10 @@ Page.config.col
 	//- AppLink.btn(to="https://ko-fi.com/kerryourself") Gift our baby some diapers 🐻
 </template>
 <script lang="ts">
-import { defineComponent, reactive, toRefs, watchEffect } from 'vue';
+import { computed, defineComponent, reactive, toRefs, watchEffect } from 'vue';
 import { cfg, set } from '../store';
+import { deckWords, getCard } from '../composables/cards';
+import { Card } from '../schema';
 import Page from '../components/Page.vue';
 import AppLink from '../components/AppLink.vue';
 import ComingSoon from '../components/ComingSoon.vue';
@@ -182,6 +195,7 @@ export default defineComponent({
 			wenny: cfg.wenny,
 			gendy: cfg.gendy,
 			manpo: cfg.manpo,
+			soimoi: cfg.soimoi,
 			baguy: cfg.baguy,
 			threedy: cfg.threedy,
 		});
@@ -194,12 +208,16 @@ export default defineComponent({
 			set('wenny', rx.wenny);
 			set('gendy', rx.gendy);
 			set('manpo', rx.manpo);
+			set('soimoi', rx.soimoi);
 			set('baguy', rx.baguy);
 			set('threedy', rx.threedy);
 		});
 
 		return {
 			...toRefs(rx),
+			// the decks number this one differently, so it shows which is in use
+			strength: computed(() => getCard('strength') as Card),
+			author: computed(() => deckWords.value.name),
 		};
 	},
 });

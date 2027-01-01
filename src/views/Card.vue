@@ -14,6 +14,11 @@ Page.font.center#card
 		p.text.md(v-if="side.lines.length === 1") {{ side.lines[0] }}
 		ul.text.md(v-else)
 			li(v-for="line in side.lines" :key="line") {{ line }}
+	//- these predict rather than reflect, so nobody meets them without asking
+	details.fortune(v-if="card.fortune.length" :key="card.id")
+		summary.font.lg Fortune says…
+		ul.text.md
+			li(v-for="line in card.fortune" :key="line") {{ line }}
 	p.text.md.alcenter(v-if="!card.shadow.length") Upside down, it says much the same.
 	CardCredit
 </template>
@@ -46,7 +51,6 @@ export default defineComponent({
 			[
 				{ name: 'Light', lines: card.value.light },
 				{ name: 'Shadow', lines: card.value.shadow },
-				{ name: 'Fortune', lines: card.value.fortune },
 			].filter(side => side.lines.length)
 		);
 		// what the card itself says, in its own numerals and spelling
@@ -87,7 +91,13 @@ nav {
 	margin: 1em 0 0;
 }
 
-section {
+section,
+.fortune {
 	width: 100%;
+}
+
+.fortune summary {
+	cursor: pointer;
+	text-align: center;
 }
 </style>

@@ -140,6 +140,10 @@ Page.gratitude
 					| . Choose it over Wilhelm in&nbsp;
 					router-link(to="/config") Config
 					| .
+	section.pad.pads.y
+		h3.head.xxl Thanks
+		h4.font.lg to those who drew the tarot, and those who found words for it…
+		CardCredit(all)
 	section.flex.col.string
 		h3.head.xxl Thanks
 		h4.font.lg to the vector artists who made these rad icons…
@@ -227,6 +231,7 @@ import { defineComponent } from 'vue';
 import Page from '../components/Page.vue';
 import AppLink from '../components/AppLink.vue';
 import Spinnable from '../components/Spinnable.vue';
+import CardCredit from '../components/CardCredit.vue';
 import Busking from '../components/Busking.vue';
 import IconBase from '../icons/IconBase.vue';
 import IconCoin from '../icons/IconCoin.vue';
@@ -253,6 +258,7 @@ export default defineComponent({
 		AppLink,
 		Spinnable,
 		Busking,
+		CardCredit,
 		IconBase,
 		IconCauldron,
 		IconMiracle,
