@@ -91,9 +91,20 @@ Places in today's code that assume a toss and have to change:
 
 ## Words
 
-Recommended for the Marseille: **Mathers, _The Tarot_ (1888)**. Kerry hasn't chosen yet, and McElroy's words stand in until then. Keep the words apart from the deck, so that they can be swapped.
+Recommended for the Marseille: **Yoav Ben-Dov's short interpretations**, written for his own restoration of Conver. Mathers is the fallback. Kerry hasn't chosen yet, and McElroy's words stand in until then. Keep the words apart from the deck, so that they can be swapped.
 
-### Mathers, the best candidate
+### Ben-Dov, the best candidate
+
+Read in full on 2027-01-01 at [cbdtarot.com](https://cbdtarot.com/the-cards/short-interpretations/). Dr. Yoav Ben-Dov (1957-2016) made the CBD ("Conver - Ben-Dov") Tarot de Marseille.
+
+- **Coverage.** All 78 cards, in English, each with upright lines and an "Inverse" entry. The 22 trumps also have a one-line message ("Message: act from the guts."). On 17 number cards the inverse is only "similar". The Three of Swords has both a real inverse and a stray "similar".
+- **Fit.** Written for this pattern: Justice 8, The Force 11, card 13 "(no name)", The Fool unnumbered. Suits are wands, cups, swords and coins.
+- **Inverse is close to our shadow.** He says that without reversed cards "the "inverse" sections can be taken as negative aspects of the card". So upright as light and inverse as shadow nearly fits what we decided. "Similar" needs a design answer.
+- **Review some lines.** A few trumps mention sexual abuse, depression or a past death.
+- **Rights: CC BY-NC-SA 3.0**, for texts and card pictures alike, by [his own terms](https://cbdtarot.com/about/share-and-use/): "you can use my texts and the CBD Tarot de marseille card pictures without special permission or payment, as long as you don't sell them for money, and provided that you give the appropriate credit and link to this site". He names "online reading app" as an example of use.
+- **What that asks of us.** Credit him with a link, and name the licence. Anything we adapt from his text or pictures carries the same licence, so keep them in their own folder with a notice, apart from the MIT code. Nameless can't sell them. The site has Ko-fi tip links; tips aren't sales, but whether they count as commercial use is a judgement call, so keep them off the tarot pages.
+
+### Mathers, the fallback
 
 The essay and all the meanings were read on 2027-01-01 (not his spreads or rules of play) in [an archive.org text](https://archive.org/stream/andrew.chumbleyazoetia/S.%20L.%20MacGregor%20Mathers%20-%20The%20Tarot_djvu.txt), from an upload that doesn't say where its copy came from.
 
@@ -109,6 +120,8 @@ The essay and all the meanings were read on 2027-01-01 (not his spreads or rules
 - **Proofread before shipping.** That copy has scanning errors ("Queen of Pentodes", "Voilence"). We found no scan of the 1888 printing. sacred-texts.com blocked automated reading, and the globalgreyebooks.com PDF link we had returned 404. Compare it with [the sacred-texts page](https://sacred-texts.com/tarot/mathers/mtar03.htm) in a browser.
 
 ### The other leads
+
+Searches for an openly licensed text in French found none. The French pages that turned up were commercial or fortune-telling sites with no open licence shown in the results.
 
 | Lead                                                                                                             | Finding                                                                                                                                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,13 +145,24 @@ Waite's _The Pictorial Key to the Tarot_ (1910) is a possible second voice later
 
 ## The assets
 
+### CBD Tarot de Marseille, downloaded and checked
+
+From [Ben-Dov's download page](https://cbdtarot.com/download/), under the same CC BY-NC-SA 3.0 licence as his text. The set could stand in for the folder on Kerry's computer, or be compared with it.
+
+- A complete 78, plus a card back, a blank card and a title card. It is a hand-drawn restoration of Conver's 1760 deck, not a scan. He says he softened the faces.
+- We looked at 18 of the 78. They are clean and bright. VIII is La Justice, XI is La Force, XIII has no title, and Le Mat has no number.
+- JPEG, 293x567, 9.1 MB in all. There is also a 205x397 set. Files run `a01`-`a22` (trumps, Le Mat last), then `b` wands, `c` cups, `d` coins and `e` swords, each `01`-`14` with the page, knight, queen and king as `11`-`14`.
+- **Too small for our 800px target.** 293px is fine for a grid or three cards, and soft on one large card. We found no larger set on his site.
+
+### The folder on Kerry's computer
+
 They are in `~/house/floor/TarotCards-main` on Kerry's computer, and **still haven't been looked at**. The 2027-01-01 session ran in the cloud and couldn't reach that computer. The name matches the public repository `mixvlad/TarotCards`, which describes itself as public-domain decks including Rider-Waite, Sola Busca and Marseille, and lists an MIT licence. That match is a guess. A search summary of that repository says its Marseille deck comes from Wikimedia Commons with historical trump numbering, and that a `SOURCES.md` records sources. We haven't read it, and it doesn't name Conver.
 
 To confirm before building:
 
 - Which decks are there, and whether each has all 78 cards and a back
 - Image size, format and file naming
-- The source and rights of each deck's scans, not only of the repository. Modern restorations, such as Camoin-Jodorowsky or Flornoy's, have rights of their own. Ben-Dov's CBD restoration of Conver is said to be CC BY-NC-SA 3.0, which would rule out commercial use; this is unconfirmed
+- The source and rights of each deck's scans, not only of the repository. Modern restorations, such as Camoin-Jodorowsky or Flornoy's, have rights of their own. Ben-Dov's CBD restoration of Conver is said to be CC BY-NC-SA 3.0, which would rule out commercial use; this is confirmed above
 
 ## Order of work
 
@@ -165,6 +189,7 @@ Each step is its own pull request, and leaves the site working.
 
 ## To decide
 
-- **Which Marseille text?** Recommended: Mathers, once proofread.
+- **Which Marseille text and pictures?** Recommended: Ben-Dov's for both, if CC BY-NC-SA suits Nameless. Otherwise Mathers, once proofread.
+- **What does a reversed card show when Ben-Dov's inverse is "similar"?** Suggested: the upright lines, with no shadow.
 - **If Mathers, what does a reversed card lead with?** Recommended: his own reversed meaning, with the upright still a tap away. This would replace "leads with its shadow" for this text only.
 - **Reversals** on by default? Suggested: yes.
