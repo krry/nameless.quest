@@ -68,24 +68,3 @@ export function resetUserProfile(): void {
 	};
 	saveUserProfile(newProfile);
 }
-
-/**
- * Login with a secret phrase (deterministic UID)
- * Allows restoring profile across devices without a backend
- */
-export async function loginWithSecret(name: string, secret: string): Promise<void> {
-	// Simple hash of the secret to generate UID
-	const encoder = new TextEncoder();
-	const data = encoder.encode(secret.trim());
-	const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-	const hashArray = Array.from(new Uint8Array(hashBuffer));
-	const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-	const deterministicProfile: UserProfile = {
-		uid: 'user_' + hashHex.substring(0, 16), // Use first 16 chars of hash
-		name: name.trim() || DEFAULT_NAME,
-		createdAt: userProfile.createdAt || new Date().toISOString(),
-	};
-
-	saveUserProfile(deterministicProfile);
-}
