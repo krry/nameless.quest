@@ -12,10 +12,10 @@ describe('UserProfile Store', () => {
 		localStorage.clear();
 	});
 
-	it('should initialize with empty name on first visit', () => {
+	it('should initialize with the default name on first visit', () => {
 		const profile = userProfile;
 		expect(profile.uid).toBeTruthy();
-		expect(profile.name).toBe('');
+		expect(profile.name).toBe('Who');
 	});
 
 	it('should save user name to localStorage', () => {
@@ -42,7 +42,7 @@ describe('UserProfile Store', () => {
 		expect(userProfile.name).toBe('Charlie');
 
 		resetUserProfile();
-		expect(userProfile.name).toBe('');
+		expect(userProfile.name).toBe('Who');
 		expect(userProfile.uid).toBeTruthy();
 	});
 
