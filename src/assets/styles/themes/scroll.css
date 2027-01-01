@@ -1,0 +1,73 @@
+@font-face {
+	font-family: 'Nameless Brush';
+	src: url('../../fonts/scroll/brush.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Nameless Brush Text';
+	src: url('../../fonts/scroll/text.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+
+/*
+SCROLL palette
+only what a scribe had to hand: soot ink, cinnabar, malachite, ochre, and the sheet itself
+*/
+[data-theme='scroll'] {
+	--theme-icons: '📜🖌️';
+	--pip: '📜';
+	font-synthesis: none; /* there is one brush */
+	--brush: 'Nameless Brush', var(--serif); /* hexagrams and characters */
+	--brushed: #1f1913;
+	--heading: 'Nameless Brush', var(--serif);
+	--font: 'Nameless Brush Text', 'Nameless Brush', var(--serif);
+	--text: 'Nameless Brush Text', 'Nameless Brush', var(--serif);
+	--paper: #e4cf9f;
+	--silk: rgb(228 207 159 / 96%);
+	--ground: #f0e1bb;
+	--ink: #1f1913;
+	--link: #8c2014;
+	--flair: #a02616;
+	--brand: #98261a;
+	--pencil: rgb(70 45 22 / 30%);
+	--dust: rgb(70 45 22 / 70%);
+	--good: #3f5b36;
+	--bad: #a02616;
+	--glow: rgb(70 45 22 / 60%);
+	--shade: rgb(70 45 22 / 35%);
+	--focus-glow: 0 0 0 0.5rem #5b3a20, 0 0 0 0.625rem #2c1a0e,
+		0 1rem 2.5rem 0.5rem rgb(31 20 10 / 55%);
+	--inglow: inset 0 0 0 0.25rem #5b3a20, inset 0 0 0 0.3rem #2c1a0e;
+	--border-style: solid;
+
+	main.desk,
+	main.hexagrid {
+		background-image: url('/bg/scroll/mountains-wide.webp');
+
+		@media (orientation: portrait) {
+			background-image: url('/bg/scroll/mountains-tall.webp');
+		}
+	}
+
+	/* a sheet of papyrus, hung between two rollers */
+	.page {
+		--roller: linear-gradient(#2c1a0e, #7d5430 30%, #936740 42%, #5b3a20 72%, #24150b);
+
+		background-color: #dfc896;
+		background-image: var(--roller), var(--roller), url('/bg/scroll/papyrus.webp');
+		background-position: top, bottom, 0 0;
+		background-size: 100% 1.125rem, 100% 1.125rem, 64rem 64rem;
+		background-repeat: no-repeat, no-repeat, repeat;
+		background-blend-mode: normal, normal, overlay;
+		border: 0;
+		border-radius: 0.25rem;
+	}
+
+	/* the brush needs room, which buttons don't have */
+	.btn {
+		font-family: var(--font);
+	}
+}

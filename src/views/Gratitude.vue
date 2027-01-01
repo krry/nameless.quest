@@ -146,12 +146,13 @@ Page.gratitude
 		CardCredit
 	section.flex.col.string
 		h3.head.xxl Thanks
-		h4.font.lg to those who cut the letters that go with the cards…
+		h4.font.lg to those who cut the letters that go with the cards, and with the Changes…
 		ul.ls.text.md.alcenter
 			li Igino Marini, for the Fell Types (IM Fell DW Pica), digitally reproduced
 			li wmk69, for Modern Antiqua
 			li Hjort Nidudsson, for Caudex
 			li The Kaisei Project, for Kaisei Decol
+			li Kinuta Font Factory, for Yuji, the brush in the Scroll theme
 		p.text.md.alcenter
 			| All are under the&nbsp;
 			AppLink._blank(to="https://openfontlicense.org") SIL Open Font License

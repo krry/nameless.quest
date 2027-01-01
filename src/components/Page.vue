@@ -10,10 +10,9 @@ main.desk.flex.string(
 
 <script lang="ts">
 import { defineComponent, ref, watchEffect, onMounted, onBeforeUnmount } from 'vue';
-import { activeTheme, deckTheme } from '../store/theme';
+import { activeTheme, cardTheme, deckTheme } from '../store/theme';
 import { cfg } from '../store';
-import { getRandTo } from '../utils';
-import { sizeBg } from '../utils/bkgds';
+import { hangPhoto } from '../utils/bkgds';
 import * as drawer from '../utils/drawer';
 
 export default defineComponent({
@@ -29,14 +28,10 @@ export default defineComponent({
 		const backdrop = ref('');
 
 		watchEffect(() => {
-			if (props.theme) {
-				backdrop.value = ''; // the deck's theme has its own
-				return;
-			}
-			backdrop.value = 'url(/bg/' + sizeBg() + '/' + activeTheme.value + getRandTo(5) + '.jpg)';
+			backdrop.value = props.theme ? '' : hangPhoto(activeTheme.value);
 		});
 
-		watchEffect(() => (deckTheme.value = props.theme));
+		watchEffect(() => (deckTheme.value = props.theme && cardTheme(props.theme)));
 		// before the next page is made, which may bring its own
 		onBeforeUnmount(() => (deckTheme.value = ''));
 

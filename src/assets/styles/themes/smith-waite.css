@@ -47,6 +47,7 @@ a print of 1909: aged cream, the blue of its roses and lilies, and brick
 	--focus-glow: 0 0 0 2px #33231d, 0 0 0 12px #3878a8, 0 0 0 14px #33231d;
 	--inglow: inset 0 0 0 1px #33231d, inset 0 0 0 5px #3878a8, inset 0 0 0 6px #33231d;
 	--border-style: solid;
+	--brand: var(--link);
 
 	main.desk {
 		background-image: url('/bg/decks/smith-waite.webp');

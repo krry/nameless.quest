@@ -10,6 +10,9 @@ Page.config.col
 	section#the-changes
 		h2.font.xl The Changes
 		.setting
+			h4.font.md.thicc Theme
+			ThemePicker(label="Theme for the Changes" :themes="THEMES" :chosen="activeTheme" @choose="setTheme")
+		.setting
 			ToggleSwitch(
 				label="Translation"
 				dis="Wilhelm"
@@ -116,11 +119,11 @@ Page.config.col
 		h2.font.xl The Cards
 		.setting
 			DeckPicker
-	section#the-room
-		h2.font.xl The Room
 		.setting
 			h4.font.md.thicc Theme
-			ThemePicker
+			ThemePicker(label="Theme for the cards" :themes="CARD_THEMES" :chosen="cardTheme(deck.id)" @choose="setCardTheme")
+	section#the-room
+		h2.font.xl The Room
 		.setting
 			ToggleSwitch(
 				label="Spin Dimensions"
@@ -149,7 +152,10 @@ Page.config.col
 </template>
 <script lang="ts">
 import { defineComponent, reactive, toRefs, watchEffect } from 'vue';
+import { CARD_THEMES, THEMES } from '../constants';
+import { deck } from '../composables/cards';
 import { cfg, set } from '../store';
+import { activeTheme, cardTheme, setCardTheme, setTheme } from '../store/theme';
 import Page from '../components/Page.vue';
 import AppLink from '../components/AppLink.vue';
 import ComingSoon from '../components/ComingSoon.vue';
@@ -210,6 +216,13 @@ export default defineComponent({
 
 		return {
 			...toRefs(rx),
+			CARD_THEMES,
+			THEMES,
+			activeTheme,
+			cardTheme,
+			deck,
+			setCardTheme,
+			setTheme,
 			groups: [
 				{ id: 'the-changes', name: 'Changes' },
 				{ id: 'the-cards', name: 'Cards' },

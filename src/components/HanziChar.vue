@@ -78,7 +78,8 @@ export default defineComponent({
 
 .hanzi {
 	font-size: 1em;
-	color: var(--flair);
+	font-family: var(--brush, inherit);
+	color: var(--brushed, var(--flair));
 	cursor: pointer;
 }
 

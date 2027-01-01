@@ -1,7 +1,7 @@
 import { ref, watch } from 'vue';
 import { defTheme } from '../schema';
-import { THEMES } from '../constants';
-import { cached, cache } from './cache';
+import { CARD_THEMES, THEMES } from '../constants';
+import { cached, cache, uncache } from './cache';
 
 function checkThemePrefs() {
 	let mediaPref, dayOrNight;
@@ -12,7 +12,12 @@ function checkThemePrefs() {
 		mediaPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : defTheme;
 	}
 	if (tiempo) dayOrNight = tiempo < 7 ?? tiempo > 19 ? 'night' : '';
-	return savedTheme || mediaPref || dayOrNight || THEMES[1].title;
+	return (
+		(THEMES.some(t => t.title === savedTheme) && savedTheme) ||
+		mediaPref ||
+		dayOrNight ||
+		THEMES[1].title
+	);
 }
 
 export const activeTheme = ref<string>(checkThemePrefs());
@@ -40,7 +45,18 @@ function applyTheme(theme: string) {
 	return theme;
 }
 
-/** a deck of cards brings its own theme, and puts back the room's when it leaves */
+/** what the cards are read on: the theme chosen for them, or else their deck's own */
+export const cardTheme = (deckId: string): string =>
+	CARD_THEMES.some(t => t.title === cached.card_theme) ? cached.card_theme : deckId;
+
+export function setCardTheme(title: string): void {
+	if (CARD_THEMES.some(t => t.title === title)) cache('card_theme', title);
+}
+
+/** each deck in its own colours again */
+export const matchDeck = (): void => uncache('card_theme');
+
+/** the cards bring their own theme, and put back the room's when they leave */
 export const deckTheme = ref('');
 
 watch(deckTheme, theme =>

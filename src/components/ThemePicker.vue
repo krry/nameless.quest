@@ -2,7 +2,7 @@
 .theme-picker(
 	ref="row"
 	role="group"
-	aria-label="Theme"
+	:aria-label="label"
 	:class="{dragging}"
 	@pointerdown="grab"
 	@pointermove="drag"
@@ -17,54 +17,63 @@
 		type="button"
 		:data-theme="item.title"
 		:data-away="item.away"
-		:aria-label="label(item)"
+		:aria-label="describe(item)"
 		:aria-hidden="Math.abs(item.away) > 1 ? 'true' : undefined"
 		:tabindex="Math.abs(item.away) > 1 ? -1 : 0"
 		:style="{'--away': item.away + moved / step}"
 		@click="tap(item)"
-		) {{ titlize(item.title) }}
+		) {{ item.name }}
 	.frame(aria-hidden="true")
-	span.said(aria-live="polite") {{ titlize(activeTheme) }}
+	span.said(aria-live="polite") {{ items[2].name }}
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, watch } from 'vue';
-import { THEMES } from '../constants';
+import { computed, defineComponent, PropType, ref, watch } from 'vue';
+import { Theme } from '../constants';
 import { atPlace, nearestPlace, settle } from '../composables/carousel';
-import { activeTheme, setTheme } from '../store/theme';
-import { titlize } from '../utils';
 
 interface Item {
 	place: number;
 	title: string;
+	name: string;
 	away: number; // places from the middle, to the right if positive
 }
 
 export default defineComponent({
 	name: 'ThemePicker',
-	setup() {
-		const titles = THEMES.map(({ title }) => title);
+	props: {
+		label: { type: String, required: true },
+		themes: { type: Array as PropType<Theme[]>, required: true },
+		chosen: { type: String, required: true },
+	},
+	emits: ['choose'],
+	setup(props, { emit }) {
+		const titles = props.themes.map(({ title }) => title);
 		const row = ref<HTMLElement>();
-		const place = ref(Math.max(titles.indexOf(activeTheme.value), 0));
+		const place = ref(Math.max(titles.indexOf(props.chosen), 0));
 
 		// two to each side, so that the next one along is there to slide in
 		const items = computed<Item[]>(() =>
 			[-2, -1, 0, 1, 2].map(away => ({
 				away,
 				place: place.value + away,
-				title: titles[atPlace(place.value + away, titles.length)],
+				title: props.themes[atPlace(place.value + away, titles.length)].title,
+				name: props.themes[atPlace(place.value + away, titles.length)].name,
 			}))
 		);
 
 		function go(to: number) {
 			place.value = to;
-			setTheme(titles[atPlace(to, titles.length)]);
+			emit('choose', titles[atPlace(to, titles.length)]);
 		}
 
-		// the theme can be changed from the menu as well
-		watch(activeTheme, theme => {
-			place.value = nearestPlace(place.value, titles.indexOf(theme), titles.length);
-		});
+		// it can be changed from elsewhere as well
+		watch(
+			() => props.chosen,
+			theme => {
+				place.value = nearestPlace(place.value, titles.indexOf(theme), titles.length);
+			}
+		);
 
 		const dragging = ref(false);
 		const moved = ref(0);
@@ -112,27 +121,25 @@ export default defineComponent({
 			go(away ? to : to + 1);
 		}
 
-		function label({ title, away }: Item) {
-			if (!away) return `${titlize(title)}, in use. Go to the next theme`;
-			return `${away < 0 ? 'Previous' : 'Next'} theme: ${titlize(title)}`;
+		function describe({ name, away }: Item) {
+			if (!away) return `${name}, in use. Go to the next theme`;
+			return `${away < 0 ? 'Previous' : 'Next'} theme: ${name}`;
 		}
 
 		return {
-			activeTheme,
 			drag,
 			dragging,
 			drop,
 			go,
 			grab,
 			items,
-			label,
+			describe,
 			moved,
 			place,
 			release,
 			row,
 			step,
 			tap,
-			titlize,
 		};
 	},
 });
@@ -140,7 +147,7 @@ export default defineComponent({
 
 <style lang="postcss" scoped>
 .theme-picker {
-	--width: min(11rem, 44%);
+	--width: min(11rem, 48%);
 
 	position: relative;
 	width: 100%;
@@ -181,7 +188,7 @@ export default defineComponent({
 	background: var(--ground);
 	color: var(--link);
 	font-family: var(--heading);
-	font-size: clamp(1rem, 4.5vw, 1.25rem);
+	font-size: clamp(0.875rem, 4vw, 1.25rem);
 	white-space: nowrap;
 	cursor: inherit;
 	opacity: clamp(0, calc(1 - var(--distance) * 0.4), 1);

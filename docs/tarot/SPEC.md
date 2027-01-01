@@ -105,6 +105,10 @@ Nothing on the page moves while cards are turned and read: the table keeps one h
 
 Each deck has a theme of its own, drawn from its back: cobalt dots on pale blue for the Marseille, blue roses and lilies on cream for Smith-Waite, and teal waves with gold seams for Soimoi. `Page` takes the deck's id as `theme` and wears it wherever that deck's cards are out. The room's own theme comes back on every other page, and isn't changed.
 
+There are two lists of themes, and nothing is in both (`src/constants.ts`). `THEMES` are for the Changes and the rest of the house. `CARD_THEMES` are for the cards. Each has its own row in Config. The cards' theme follows the deck until another is chosen (`card_theme` in localStorage), and choosing a deck makes it follow again.
+
+An entry's title in the Journal opens its reading again on the Oracle. A reading that wasn't finished is set aside meanwhile, and comes back once the old one is cleared.
+
 The cards lie on velvet: cobalt, oxblood and deep teal. Words go on a panel of paper on top of it, which has colours of its own (`.telling, .card-reading section` in each theme). The velvet is one set of three grey sheets (`velvet-*.webp`), tinted by each theme's `--cloth`. They are laid over each other at sizes with no common measure, so the repeat can't be seen.
 
 Each deck has its own type too. The Marseille's is IM Fell DW Pica, and the Smith-Waite's is Modern Antiqua over Caudex, both chosen by holding them against the lettering on the cards. The Soimoi has no lettering to match, so Kaisei Decol is a matter of taste. All are under the SIL Open Font License, with their licences in `public/fonts`.
