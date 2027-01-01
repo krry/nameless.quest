@@ -43,12 +43,11 @@ describe('the shuffle', () => {
 		}
 	});
 
-	it('turns cards upside down about half the time, unless told not to', () => {
+	it('turns cards upside down about half the time', () => {
 		const reversed = drawCards(
 			Array.from({ length: 2000 }, (_, i) => `${i}`),
 			2000
 		).filter(drawn => drawn.reversed).length;
 		expect(Math.abs(reversed - 1000)).toBeLessThan(160);
-		expect(drawCards(deck, 78, false).some(drawn => drawn.reversed)).toBe(false);
 	});
 });

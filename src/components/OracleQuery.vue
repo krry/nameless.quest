@@ -36,33 +36,31 @@
                 v-model="cached.query"
                 placeholder='"How do I choose?"'
                 :rows="1"
-                pattern="\?$"
-                @keydown.meta.enter.exact="askTheOracle()"
-                @keydown.ctrl.enter.exact="askTheOracle()"
-                @keyup.enter.exact.prevent.stop.capture="askTheOracle()"
-                :class="{invalid: invalidQuery}"
+                @keydown.meta.enter.exact="offerOracles"
+                @keydown.ctrl.enter.exact="offerOracles"
+                @keydown.enter.exact="e => e.isComposing || e.preventDefault()"
+                @keyup.enter.exact.prevent.stop.capture="offerOracles"
                 )
             transition(name="slide-fade" appear)
-                button.btn.action.right.text.thicc(type="button" @click="askTheOracle()" :disabled="!cached.query.trim()")
-                    IconBase(size="36" viewBox="0 0 1000 1125")
-                        IconCrystalBall
-                    |  Ask Yī
-            transition(name="slide-fade" appear)
-                button.btn.outline.action.right.text.thicc(type="button" @click="askTheOracle('tarot')" :disabled="!cached.query.trim()")
-                    | 🎴 Draw cards
-            transition(name="slide-fade" appear)
-                label.validation.mrg.mrg1.t(
-                    v-if="invalidQuery"
-                    ) Is that a question?
+                .oracles(role="group" aria-label="Choose an oracle")
+                    button.btn.text.thicc(ref="first" type="button" @click="askTheOracle('yi')" :disabled="!cached.query.trim()")
+                        IconBase(size="48" viewBox="0 0 1000 1125")
+                            IconCrystalBall
+                        span Ask Yī
+                    button.btn.text.thicc(type="button" @click="askTheOracle('tarot')" :disabled="!cached.query.trim()")
+                        IconBase(size="48" viewBox="0 0 100 104")
+                            IconCards
+                        span Draw cards
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, toRefs } from 'vue';
+import { defineComponent, reactive, ref, toRefs } from 'vue';
 import { cached, cache, uncache } from '../store/cache';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import IconBase from '../icons/IconBase.vue';
 import HanziChar from './HanziChar.vue';
+import IconCards from '../icons/IconCards.vue';
 import IconCrystalBall from '../icons/IconCrystalBall.vue';
 
 export default defineComponent({
@@ -71,31 +69,34 @@ export default defineComponent({
 		Page,
 		HanziChar,
 		IconBase,
+		IconCards,
 		IconCrystalBall,
 	},
 	setup() {
 		const rx = reactive({
-			invalidQuery: false,
 			curious: false,
 		});
 
-		function askTheOracle(oracle?: 'tarot') {
-			if (cached.query.length > 0 && cached.query.substr(-2).includes('?')) {
-				cache('query', cached.query);
-				if (oracle) cache('oracle', oracle);
-				else uncache('oracle');
-				cache('step', 'cast');
-			} else {
-				rx.invalidQuery = true;
-				// TODO: focus the query again
-				console.warn('Non-question detected!');
-			}
+		const first = ref<HTMLButtonElement>();
+
+		// Enter leads to the two oracles, but doesn't choose between them
+		function offerOracles() {
+			first.value?.focus();
+		}
+
+		function askTheOracle(oracle: 'yi' | 'tarot') {
+			cache('query', cached.query);
+			if (oracle === 'tarot') cache('oracle', oracle);
+			else uncache('oracle');
+			cache('step', 'cast');
 		}
 
 		return {
 			cfg,
 			cached,
 			askTheOracle,
+			first,
+			offerOracles,
 			...toRefs(rx),
 		};
 	},
@@ -103,20 +104,34 @@ export default defineComponent({
 </script>
 
 <style lang="postcss" scoped>
-.validation {
-	order: 4;
-	color: var(--brand);
-	--font-casual: 0.75;
-	--font-mono: 0;
-	--font-weight: 555;
-}
-
 .feedback {
 	order: 6;
 }
 
-.action {
+.oracles {
 	order: 5;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+	width: 100%;
+	max-width: 20rem;
+	margin-top: 1rem;
+
+	.btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+		width: 100%;
+		margin: 0;
+		padding: 0.75rem 0.25rem;
+		font-size: 1rem;
+		white-space: nowrap;
+
+		@media (min-width: 27rem) {
+			font-size: 1.125rem;
+		}
+	}
 }
 
 .outro {
