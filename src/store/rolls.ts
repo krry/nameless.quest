@@ -133,6 +133,15 @@ export async function deleteRoll(docId: string): Promise<void> {
 	cfg.loading = false;
 }
 
+// UNDELETE
+export async function restoreRoll(roll: Roll): Promise<void> {
+	const rolls = loadRollsFromStorage();
+	if (rolls.some(r => r.id === roll.id)) return;
+	rolls.push(roll);
+	saveRollsToStorage(rolls);
+	activeRolls.value = rolls;
+}
+
 // Helper to generate a unique roll ID
 function generateRollID(): string {
 	return 'roll_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
