@@ -256,14 +256,35 @@ export default defineComponent({
 		onMounted(() => {
 			if (done.value) return;
 			VueScrollTo.scrollTo('#oracle_spread', 500);
-			// so that no card turns over to a blank
-			places.forEach(({ card }) => {
-				[sizes.value, ...(isWide.value && rows > 1 ? [closeup] : [])].forEach(size => {
+		});
+
+		// so that no card turns over, opens or is swiped to as a blank. Kept here because a browser
+		// may drop a picture that nothing refers to
+		const pictures: HTMLImageElement[] = [];
+
+		const fetchPictures = (size: string) =>
+			Promise.all(
+				places.map(({ card }) => {
 					const image = new Image();
 					image.sizes = size;
 					image.srcset = getPicture(card.image, card.deck.sizes).srcset;
-				});
-			});
+					pictures.push(image);
+					return image.decode().catch(() => undefined); // it will be tried again when shown
+				})
+			);
+
+		// which files are wanted isn't known until the table has been measured
+		const stopWaiting = watch([width, height], async () => {
+			if (width.value <= 0 || height.value <= 0) return;
+			stopWaiting();
+			await fetchPictures(sizes.value); // what's on the table comes first
+			if (isWide.value) {
+				if (rows > 1) fetchPictures(closeup);
+			} else if (!single.value) {
+				const [w, h] = places[0].card.deck.sizes[0];
+				const layout = { columns: 1, rows: 1, ratio: h / w };
+				fetchPictures(`${fitCards(width.value - 8, height.value - 8, layout)}px`);
+			}
 		});
 
 		return {
