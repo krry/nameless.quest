@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { userProfile, setUserName, hasUserProfile, resetUserProfile } from './userProfile';
+import {
+	userProfile,
+	setUserName,
+	hasUserProfile,
+	hasChosenName,
+	resetUserProfile,
+} from './userProfile';
 
 describe('UserProfile Store', () => {
 	beforeEach(() => {
@@ -35,6 +41,15 @@ describe('UserProfile Store', () => {
 	it('should return true for hasUserProfile when name is set', () => {
 		setUserName('Bob');
 		expect(hasUserProfile()).toBe(true);
+	});
+
+	it('should know a chosen name from the default one', () => {
+		resetUserProfile();
+		expect(hasUserProfile()).toBe(true);
+		expect(hasChosenName()).toBe(false);
+
+		setUserName('Bob');
+		expect(hasChosenName()).toBe(true);
 	});
 
 	it('should reset user profile on resetUserProfile', () => {

@@ -34,7 +34,8 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted } from 'vue';
-import { setUserName, loginWithSecret } from '../store/userProfile';
+import { adoptRolls } from '../store/rolls';
+import { userProfile, setUserName, loginWithSecret } from '../store/userProfile';
 
 export default defineComponent({
 	name: 'NamePromptModal',
@@ -63,10 +64,12 @@ export default defineComponent({
 		const handleSubmit = async () => {
 			const name = inputName.value.trim();
 			const secret = inputSecret.value.trim();
-			
+
 			if (name) {
 				if (secret) {
+					const guestUid = userProfile.uid;
 					await loginWithSecret(name, secret);
+					await adoptRolls(guestUid);
 				} else {
 					setUserName(name);
 				}
@@ -111,7 +114,7 @@ export default defineComponent({
 }
 
 .modal-content {
-	background-color: var(--silk);
+	background-color: var(--paper);
 	border-radius: 12px;
 	padding: 2rem;
 	max-width: 400px;
