@@ -55,17 +55,27 @@ transition(name="fade")
 						v-model.lazy="roll.notes"
 						@blur="updateRoll(roll)"
 					)
-				.close.abs.t.r(@click.stop="doubleCheckBeforeDeleteRoll(roll.id)") ⓧ
+				button.close.abs.t.r(
+					type="button"
+					aria-label="Delete this entry"
+					@click.stop="removeRoll(roll)"
+					) ⓧ
 		hr.dinkus.fleur.xxl
 		h3.head.lg Want to fuel development?
 		AppLink.outline.btn(to="https://ko-fi.com/kerryourself") 🍕 Feed the Devs 🐻
+.undo(role="status")
+	transition(name="fade")
+		.undo-toast(v-if="deleted")
+			span Entry deleted
+			button.btn.naked(type="button" @click="undoRemove") Undo
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watchEffect } from 'vue';
+import { defineComponent, onUnmounted, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
 import { cfg, set } from '../store';
-import { activeRolls, getRolls, deleteRoll, updateRoll } from '../store/rolls';
+import { cache, cached, uncache } from '../store/cache';
+import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
 import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
 import { useHexagrams } from '../composables/hexagrams';
@@ -94,6 +104,9 @@ const rollMomentToDate = (roll: Roll): string => {
 	const date = new Date(roll.moment);
 	return date.toDateString();
 };
+
+// how long a deleted entry can be brought back, in ms
+const UNDO_TIME = 8000;
 
 // once dismissed, don't ask again until the next page load
 let promptDismissed = false;
@@ -159,20 +172,37 @@ export default defineComponent({
 			}
 		}
 
-		function doubleCheckBeforeDeleteRoll(id: string | undefined): void {
-			const deleteConfirmed = confirm('Are you sure you want to delete this journal entry?');
-			if (id && deleteConfirmed) {
-				deleteRoll(id);
-				removeDeletedRoll(id);
-			}
+		// the last entry deleted, for as long as it can be brought back
+		const deleted = ref<{ roll: Roll; wasOpen: boolean }>();
+		let undoTimer: number | undefined;
+
+		function removeRoll(roll: Roll): void {
+			// a reading left open on the Oracle would save itself again on the next visit
+			const wasOpen =
+				cached.step === 'response' && cached.query === roll.query && cached.toss === roll.toss;
+			if (wasOpen) ['query', 'toss', 'step'].forEach(uncache);
+
+			deleteRoll(roll.id);
+			deleted.value = { roll: { ...roll }, wasOpen };
+			window.clearTimeout(undoTimer);
+			undoTimer = window.setTimeout(() => (deleted.value = undefined), UNDO_TIME);
 		}
 
-		function removeDeletedRoll(id: string): void {
-			// remove the deleted roll from the array of rolls
-			if (rolls.value) {
-				rolls.value = rolls.value.filter(roll => roll.id !== id);
+		function undoRemove(): void {
+			if (!deleted.value) return;
+			const { roll, wasOpen } = deleted.value;
+			restoreRoll(roll);
+			// put it back on the Oracle too, unless something else has begun there
+			if (wasOpen && !cached.step) {
+				cache('query', roll.query);
+				cache('toss', roll.toss);
+				cache('step', 'response');
 			}
+			window.clearTimeout(undoTimer);
+			deleted.value = undefined;
 		}
+
+		onUnmounted(() => window.clearTimeout(undoTimer));
 
 		return {
 			cfg,
@@ -181,7 +211,9 @@ export default defineComponent({
 			showNamePrompt,
 			symbolize,
 			updateRoll,
-			doubleCheckBeforeDeleteRoll,
+			deleted,
+			removeRoll,
+			undoRemove,
 			handleNameSubmitted,
 			handleModalClosed,
 			saveName,
@@ -227,5 +259,40 @@ h1.head,
 	transition-property: outline, border-color, background-color, color;
 	transition-duration: var(--beat);
 	transition-timing-function: var(--ease-out-circ);
+}
+
+button.close {
+	appearance: none;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+}
+
+.undo {
+	position: fixed;
+	bottom: var(--lead);
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.undo-toast {
+	display: flex;
+	align-items: center;
+	padding: var(--pad-25) var(--pad-50) var(--pad-25) var(--pad1);
+	color: var(--ink);
+	background: var(--ground);
+	border-radius: var(--bevel);
+	box-shadow: var(--inglow);
+	pointer-events: auto;
+
+	.btn {
+		margin: 0 0 0 var(--pad-50);
+	}
 }
 </style>

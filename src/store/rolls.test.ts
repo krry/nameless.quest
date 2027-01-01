@@ -1,5 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { addRoll, hasRolls, getRolls, updateRoll, deleteRoll, activeRolls } from './rolls';
+import {
+	addRoll,
+	hasRolls,
+	getRolls,
+	updateRoll,
+	deleteRoll,
+	restoreRoll,
+	activeRolls,
+} from './rolls';
 import { setUserName, resetUserProfile } from './userProfile';
 import { Roll } from '../schema';
 
@@ -100,6 +108,19 @@ describe('Rolls Store - localStorage persistence', () => {
 		await deleteRoll(rollId);
 
 		expect(activeRolls.value.length).toBe(0);
+	});
+
+	it('should restore a deleted roll just as it was', async () => {
+		await addRoll({ query: 'Oops?', toss: '678987', moment: new Date().toISOString() });
+		await updateRoll({ ...activeRolls.value[0], notes: 'Keep these' });
+		const roll = { ...activeRolls.value[0] };
+
+		await deleteRoll(roll.id);
+		await restoreRoll(roll);
+		await restoreRoll(roll); // a second undo changes nothing
+		await getRolls();
+
+		expect(activeRolls.value).toEqual([roll]);
 	});
 
 	it('should prevent duplicate rolls', async () => {
