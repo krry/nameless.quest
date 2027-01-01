@@ -1,5 +1,5 @@
 <template lang="pug">
-Page.cards
+Page.cards(:theme="deck.id")
 	GridSwitch
 	h1.head.xxl Cards
 	section.suit(v-for="suit in suits" :key="suit.name")

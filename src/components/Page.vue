@@ -9,8 +9,8 @@ main.desk.flex.string(
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watchEffect, onMounted } from 'vue';
-import { activeTheme } from '../store/theme';
+import { defineComponent, ref, watchEffect, onMounted, onBeforeUnmount } from 'vue';
+import { activeTheme, deckTheme } from '../store/theme';
 import { cfg } from '../store';
 import { getRandTo } from '../utils';
 import { sizeBg } from '../utils/bkgds';
@@ -18,12 +18,27 @@ import * as drawer from '../utils/drawer';
 
 export default defineComponent({
 	name: 'PageLayout',
-	setup() {
+	props: {
+		// the deck whose cards are on the page, if any
+		theme: {
+			type: String,
+			default: '',
+		},
+	},
+	setup(props) {
 		const backdrop = ref('');
 
 		watchEffect(() => {
+			if (props.theme) {
+				backdrop.value = ''; // the deck's theme has its own
+				return;
+			}
 			backdrop.value = 'url(/bg/' + sizeBg() + '/' + activeTheme.value + getRandTo(5) + '.jpg)';
 		});
+
+		watchEffect(() => (deckTheme.value = props.theme));
+		// before the next page is made, which may bring its own
+		onBeforeUnmount(() => (deckTheme.value = ''));
 
 		onMounted(() => drawer.close());
 

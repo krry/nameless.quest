@@ -1,5 +1,5 @@
 <template lang="pug">
-Page.font.center#card
+Page.font.center#card(:theme="card.deck.id")
 	nav.flex.btw.whole(aria-label="Other cards")
 		router-link.btn.naked.skinny(:to="linkToCard(prev)" :aria-label="'Previous: ' + prev.title") ⇜
 		router-link.btn.naked.skinny(:to="{ name: 'cards' }") All cards

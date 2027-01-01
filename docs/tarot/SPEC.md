@@ -101,6 +101,12 @@ Nothing on the page moves while cards are turned and read: the table keeps one h
 - **On a wide screen**, all the cards are on the left and the words for one of them are on the right, in a box that scrolls.
 - **On a phone** there are two views. One has every card in its place, face up or face down. The other has one card at a time, as large as will fit, on whichever side it was left: its back, its face or its words. Tap to turn a card over, tap it again to see it up close, and tap that for its words. Swipe or use the arrows to go between cards. Pinch in, or press _All the cards_, for the whole spread.
 
+### Each deck's colours
+
+Each deck has a theme of its own, drawn from its back: cobalt dots on white for the Marseille, blue roses and lilies on cream for Smith-Waite, and teal waves with gold seams for Soimoi. `Page` takes the deck's id as `theme` and wears it wherever that deck's cards are out. The room's own theme comes back on every other page, and isn't changed.
+
+A new deck needs a file in `src/assets/styles/themes`, named for its id, and a backdrop in `public/bg/decks`. The Marseille and Soimoi backdrops were drawn for Nameless, after the backs. Smith-Waite's is cut from the back itself, which is in the public domain.
+
 ### Adding a spread
 
 Add it to the list in `src/composables/spreads.ts`, with a hint, and a name, meaning, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Keep to four columns, since names get cramped beyond that on a 320px phone. The larger spreads, and where their places come from, are in `SPREADS.md`.

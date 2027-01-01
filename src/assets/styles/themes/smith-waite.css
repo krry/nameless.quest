@@ -1,0 +1,29 @@
+/*
+SMITH-WAITE palette
+a print of 1909: aged cream, the blue of its roses and lilies, and brick
+*/
+[data-theme='smith-waite'] {
+	--theme-icons: '🌹🌻';
+	--pip: '🌹';
+	--paper: #efe3c8;
+	--silk: rgb(244 234 210 / 97%);
+	--ground: #e6d6ae;
+	--ink: #33231d;
+	--link: #2a5364;
+	--flair: #8f3320;
+	--pencil: rgb(51 35 29 / 35%);
+	--dust: rgb(51 35 29 / 60%);
+	--good: #4c5a1f;
+	--bad: #8f3320;
+	--glow: rgb(51 35 29 / 60%);
+	--shade: rgb(56 120 168 / 35%);
+	--focus-glow: 0 0 0 2px #33231d, 0 0 0 12px #3878a8, 0 0 0 14px #33231d;
+	--inglow: inset 0 0 0 1px #33231d, inset 0 0 0 5px #3878a8, inset 0 0 0 6px #33231d;
+	--border-style: solid;
+
+	main.desk {
+		background-image: url('/bg/decks/smith-waite.webp');
+		background-size: 22rem auto;
+		background-repeat: repeat;
+	}
+}
