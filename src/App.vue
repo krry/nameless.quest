@@ -14,8 +14,6 @@ import AppDrawer from './components/AppDrawer.vue';
 import { useTimeAgo } from '@vueuse/core';
 import { activeTheme, setTheme } from './store/theme';
 import ReloadPrompt from './components/ReloadPrompt.vue';
-import { useHead } from '@vueuse/head';
-import { appHeadTags } from './utils/head';
 import { useRegisterSW } from 'virtual:pwa-register/vue';
 
 const date = '__DATE__';
@@ -41,7 +39,6 @@ export default defineComponent({
 		ReloadPrompt,
 	},
 	setup() {
-		useHead(appHeadTags);
 		onMounted(() => {
 			setTheme(activeTheme.value);
 			window.addEventListener('touchstart', () => set('navvy', true), {

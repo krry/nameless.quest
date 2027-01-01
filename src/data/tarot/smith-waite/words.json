@@ -2,7 +2,7 @@
 	"id": "waite",
 	"name": "A. E. Waite",
 	"sides": ["Upright", "Reversed"],
-	"credit": "Words by A. E. Waite, from \"The Pictorial Key to the Tarot\" (London, Rider, 1911), in the public domain.",
+	"credit": "A. E. Waite, who commissioned those cards and explained them in The Pictorial Key to the Tarot.",
 	"cards": {
 		"fool": {
 			"keywords": [],

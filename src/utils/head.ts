@@ -10,13 +10,18 @@ const {
 	backgroundColor,
 	shortName,
 	longName,
-	categories,
+	shareTitle,
+	url,
 	image,
+	imageAlt,
 	base,
 	author,
 	statusBarStyle,
 } = website;
 
+const shared = `${title} ✵ ${shareTitle}`;
+
+// written into index.html as it is built, since most link previews don't run scripts
 export const appHeadTags = {
 	title: `${title} ✵ ${subtitle}`,
 	base: {
@@ -37,22 +42,25 @@ export const appHeadTags = {
 		{ itemprop: 'name', content: title },
 		{ itemprop: 'description', content: description },
 		// twitter
-		{ name: 'twitter:title', content: title },
-		{ name: 'twitter:description', content: description.substr(0, 200) },
+		{ name: 'twitter:card', content: 'summary_large_image' },
+		{ name: 'twitter:title', content: shared },
+		{ name: 'twitter:description', content: description },
 		{ name: 'twitter:image', content: image },
-		{ name: 'twitter:url', content: base },
-		{ name: 'twitter:site', content: longName },
+		{ name: 'twitter:image:alt', content: imageAlt },
 		{ name: 'twitter:creator', content: author.twitter },
 		// facebook
-		{ property: 'og:title', content: title },
-		{ property: 'og:type', content: categories },
+		{ property: 'og:title', content: shared },
+		{ property: 'og:type', content: 'website' },
 		{ property: 'og:description', content: description },
-		{ property: 'og:url', content: base },
+		{ property: 'og:url', content: url },
 		{ property: 'og:image', content: image },
+		{ property: 'og:image:width', content: '1200' },
+		{ property: 'og:image:height', content: '630' },
+		{ property: 'og:image:alt', content: imageAlt },
 		{ property: 'og:site_name', content: shortName },
 	],
 	link: [
-		{ rel: 'author', href: 'https://kerry.ink', undo: false },
+		{ rel: 'author', href: 'https://kerry.ink' },
 		{ rel: 'icon', href: `/${iconSvgPath}`, type: 'image/svg+xml' },
 		{ rel: 'shortcut icon', href: `/${faviconPath}`, sizes: 'any' },
 		{ rel: 'icon', type: 'image/png', sizes: '16x16', href: `/${icon16Path}` },

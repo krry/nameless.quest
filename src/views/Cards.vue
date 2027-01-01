@@ -9,20 +9,18 @@ Page.cards
 				router-link(:to="{ name: 'card', params: { id: card.id } }")
 					CardImage(:card="card" lazy sizes="(min-width: 48rem) 7rem, 28vw")
 					span.caption.font(v-if="captioned") {{ card.title }}
-	CardCredit(:deck="deck")
 </template>
 
 <script lang="ts">
 import { computed, defineComponent } from 'vue';
 import { cards, deck, suits } from '../composables/cards';
-import CardCredit from '../components/CardCredit.vue';
 import CardImage from '../components/CardImage.vue';
 import GridSwitch from '../components/GridSwitch.vue';
 import Page from '../components/Page.vue';
 
 export default defineComponent({
 	name: 'CardsPage',
-	components: { CardCredit, CardImage, GridSwitch, Page },
+	components: { CardImage, GridSwitch, Page },
 	setup() {
 		// some decks print the names on the cards, the rest need them written below
 		const captioned = computed(() => !cards.value.some(card => card.printed));

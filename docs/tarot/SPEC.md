@@ -38,7 +38,7 @@ interface Deck {
 	id: string;
 	name: string;
 	words: string; // id of the words that go with it
-	credit: string; // plain text; any https:// address in it becomes a link
+	credit: string; // shown in Gratitude; [links](https://like.this) work in it
 	back: string; // like a card's image
 	sizes: [width: number, height: number][]; // smallest first
 	cards: {
@@ -217,7 +217,7 @@ Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1
 Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
-2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits show on both pages.
+2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits are all in Gratitude, which the menu links to.
 3. The draw: choice of oracle, spreads, shuffle and reading.
 4. Smith-Waite, the Horseshoe and the Celtic Cross. Wirth's cross may follow (see `SPREADS.md`).
 5. A word about tarot in About. Kerry wants to think about this one. Gratitude already has its credits.

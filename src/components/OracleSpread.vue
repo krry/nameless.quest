@@ -41,7 +41,6 @@
 	.whole.flex.string(v-if="done")
 		button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
 		router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
-	CardCredit(:deck="places[0].card.deck")
 </template>
 
 <script lang="ts">
@@ -53,13 +52,12 @@ import { getSpread } from '../composables/spreads';
 import { cache, cached } from '../store/cache';
 import { parseDraw } from '../store/reading';
 import { addRoll } from '../store/rolls';
-import CardCredit from './CardCredit.vue';
 import CardImage from './CardImage.vue';
 import CardReading from './CardReading.vue';
 
 export default defineComponent({
 	name: 'OracleSpread',
-	components: { CardCredit, CardImage, CardReading },
+	components: { CardImage, CardReading },
 	emits: ['clear'],
 	setup() {
 		const draw = parseDraw(cached.draw);
@@ -202,10 +200,10 @@ li {
 	}
 }
 
-/* laid across the card beneath, with its labels left to screen readers and the words below */
+/* laid across the card beneath, dead centre, its labels left to screen readers and the words below */
 .crossing {
 	z-index: 1;
-	align-self: center;
+	align-self: start;
 	pointer-events: none; /* so the card beneath can still be tapped */
 
 	.turner {
@@ -213,7 +211,11 @@ li {
 		transform: rotate(90deg) scale(0.9);
 	}
 
-	.position,
+	/* kept in place, so that both cards begin at the same height */
+	.position {
+		opacity: 0;
+	}
+
 	.name {
 		position: absolute;
 		width: 1px;

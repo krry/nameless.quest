@@ -7,7 +7,7 @@
 		[300, 514],
 		[720, 1234]
 	],
-	"credit": "Cards drawn by Pamela Colman Smith for A. E. Waite (London, Rider, 1909), in the public domain. Scans from Wikimedia Commons (https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_%28Geldard%29), by way of Mike Koz. Resized for Nameless.",
+	"credit": "Pamela Colman Smith, who drew the cards of 1909, and whoever scanned them for [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_%28Geldard%29). Mike Koz gathered them up.",
 	"cards": {
 		"fool": {
 			"number": "0",

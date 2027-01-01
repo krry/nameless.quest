@@ -11,18 +11,20 @@ export const assets = {
 export default {
 	root: '/',
 	base: '/',
+	url: 'https://nameless.quest/',
 	lang: 'en',
 	ogLanguage: 'en_US',
 	siteLanguage: 'en-US',
 	shortName: 'Nameless',
-	longName: 'Nameless Oracle',
-	title: 'Nameless Quest ✵ Yìjīng Oracle',
-	subtitle: 'A Paean to 易經, I Ching, the Classic of Changes',
+	longName: 'Nameless ✵ A Deck of Oracles',
+	title: 'Nameless',
+	subtitle: 'A Deck of Oracles',
+	shareTitle: 'Divination for Doomscrollers',
+	// name only the oracles that are here to be asked
 	description:
-		'A digital oracle, based on the Classic Book of Change, the I Ching (or Yìjīng), who receives burning questions and offers perspective on the true nature of the given moment and how it might unfold. Built for any modern browser, and available as a progressive web app to be downloaded and used offline.',
-	categories: 'metaphysical oracle and divination tool',
-	image:
-		'https://og.easeness.biz/Nameless%20%E2%80%A2%20I%20Ching.png?theme=dark&md=1&fontSize=125px&images=https%3A%2F%2Fatmanaut.sirv.com%2Flogos%2Fbagua-white-mono.svg&widths=450&heights=450',
+		'Bring a burning question. Cast the I Ching or draw tarot cards, see what they make of the moment, and keep a journal of what they said. Free, and it installs as an app.',
+	image: 'https://nameless.quest/share.jpg',
+	imageAlt: 'Nameless: Divination for Doomscrollers. Three tarot cards beside a hexagram.',
 	backgroundColor: '#E4EDF1',
 	themeColor: '#E21D9D',
 	statusBarStyle: 'black-translucent',

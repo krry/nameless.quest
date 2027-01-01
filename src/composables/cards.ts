@@ -29,11 +29,8 @@ export const deck = computed<Deck>(() => decks.find(({ id }) => id === chosen.va
 export const wordsFor = (deck: Deck): CardWords =>
 	words.find(({ id }) => id === deck.words) as CardWords;
 
-/** who to thank for a deck's pictures and its words */
-export const creditsFor = (deck: Deck): string[] => [deck.credit, wordsFor(deck).credit];
-
-/** who to thank for every deck, whichever is in use */
-export const allCredits = [...decks, ...words].map(({ credit }) => credit);
+/** who to thank for each deck's pictures and words, whichever is in use */
+export const credits = decks.flatMap(deck => [deck.credit, wordsFor(deck).credit]);
 
 const suitOf = (id: string): Suit | undefined =>
 	id.match(/-of-(wands|cups|swords|coins)$/)?.[1] as Suit | undefined;

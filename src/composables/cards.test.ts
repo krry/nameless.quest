@@ -2,10 +2,9 @@ import { existsSync } from 'fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Card } from '../schema';
 import {
-	allCredits,
 	cards,
 	chooseDeck,
-	creditsFor,
+	credits,
 	deck,
 	getCard,
 	getNeighbours,
@@ -95,7 +94,7 @@ describe('the Soimoi deck', () => {
 		expect(files.filter(file => !existsSync(file))).toEqual([]);
 	});
 
-	it('brings its own numbers, titles, words and credits', () => {
+	it('brings its own numbers, titles and words', () => {
 		const drawn = { card: 'hierophant', reversed: true };
 		expect(titleCard(drawn)).toBe('The Pope, reversed');
 		chooseDeck('soimoi');
@@ -103,7 +102,6 @@ describe('the Soimoi deck', () => {
 		expect(getCard('strength')?.number).toBe('VIII');
 		expect(getCard('justice')?.number).toBe('XI');
 		expect(suits.value.map(({ name }) => name)).toContain('Pentacles');
-		expect(creditsFor(deck.value).join()).toMatch(/Mike Koz.*McElroy/);
 	});
 
 	it('keeps a reading in the deck it was drawn from, whichever is in use', () => {
@@ -118,7 +116,10 @@ describe('the Soimoi deck', () => {
 	});
 
 	it('thanks the makers of every deck, whichever is in use', () => {
-		expect(allCredits).toHaveLength(6);
+		expect(credits).toHaveLength(6);
+		// both licences ask for a name, a link and the licence itself
+		expect(credits.join()).toMatch(/Ben-Dov.*cbdtarot\.com.*by-nc-sa\/3\.0/);
+		expect(credits.join()).toMatch(/Mike Koz.*koz\.tv.*by\/4\.0/);
 	});
 });
 

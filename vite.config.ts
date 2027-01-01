@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { replaceCodePlugin as replace } from 'vite-plugin-replace';
 import manifestConfig from './manifest.config';
 import { assets } from './src/config/website';
+import { appHeadTags } from './src/utils/head';
 
 // prettier-ignore
 export default defineConfig({
@@ -25,6 +26,17 @@ export default defineConfig({
 			},
 		}),
 		vue(),
+		{
+			name: 'head-tags',
+			// at the end of the head, since the charset has to come in its first kilobyte
+			transformIndexHtml: () => [
+				{ tag: 'title', children: appHeadTags.title, injectTo: 'head' },
+				{ tag: 'base', attrs: appHeadTags.base, injectTo: 'head' },
+				...appHeadTags.meta.map(attrs => ({ tag: 'meta', attrs, injectTo: 'head' as const })),
+				...appHeadTags.link.map(attrs => ({ tag: 'link', attrs, injectTo: 'head' as const })),
+				...appHeadTags.script.map(attrs => ({ tag: 'script', attrs, injectTo: 'head' as const })),
+			],
+		},
 		replace({
 			replacements: [
 				{

@@ -108,11 +108,6 @@ page-layout.font.center#change(
 					component(:is="lineIconByNumber(getChangingLine(line.position)?.is)")
 			h5.text.md.em(v-if="line.ruler") The {{ titlize(line.ruler) }} Ruler
 			pre.text.md.line {{line.meaning}}
-	p.credit.font.sm(v-if="cfg.manpo")
-		| From&nbsp;
-		app-link._blank(to="https://askyi.app") The Ask Yi I Ching
-		| , translated by manpo,&nbsp;
-		app-link._blank(to="https://creativecommons.org/licenses/by/4.0/") CC BY 4.0
 	hr.dinkus.fleuroff.x3l
 	h3
 		| All Changes
