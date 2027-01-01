@@ -91,18 +91,30 @@ Places in today's code that assume a toss and have to change:
 
 ## Words
 
-The Marseille should have words written for the older pattern of cards. Kerry and Claude are both looking. Until one is found, McElroy's stand in, so the build needn't wait. Keep the words apart from the deck, so that they can be swapped.
+Recommended for the Marseille: **Mathers, _The Tarot_ (1888)**. Kerry hasn't chosen yet, and McElroy's words stand in until then. Keep the words apart from the deck, so that they can be swapped.
 
-### Leads for a Marseille text
+### Mathers, the best candidate
 
-None of these has been read yet. All need checking for coverage of the 78 cards, reversed meanings, and rights.
+The essay and all the meanings were read on 2027-01-01 (not his spreads or rules of play) in [an archive.org text](https://archive.org/stream/andrew.chumbleyazoetia/S.%20L.%20MacGregor%20Mathers%20-%20The%20Tarot_djvu.txt), from an upload that doesn't say where its copy came from.
 
-| Lead                                                                  | Why                                                                                                                                       | Check                                                        |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| S. L. MacGregor Mathers, _The Tarot_ (1888)                           | **Best lead.** In English, and older than the Rider-Waite-Smith deck. Believed to give short upright and reversed meanings for every card | sacred-texts.com and globalgreyebooks.com host it            |
-| Papus, _The Tarot of the Bohemians_ (English editions from the 1890s) | The Library of Congress lists its 1896 edition as free to use                                                                             | Heavy on Kabbalah; may not suit a short reading              |
-| Papus, _Le Tarot divinatoire_ (1909)                                  | Written for divination                                                                                                                    | In French; recent English versions are probably in copyright |
-| Eudes Picard, _Manuel synthétique et pratique du Tarot_ (1909)        | Gives the minor cards a system of their own                                                                                               | In French; the 2022 English version is probably in copyright |
+- **Coverage.** All 78 cards, no gaps or repeats, and every one has an upright and a reversed meaning. They are short: a handful of words each way.
+- **Trumps match the Marseille pattern.** Justice is 8, Strength is 11, and his table gives French titles beside the English (Le Bateleur, La Papesse, La Force, Le Maison-Dieu). The Fool is 0 and sits between 20 and 21. His table names 13 as Death, "La Mort". Compare these with the titles on our own pictures.
+- **Suits map one to one.** Sceptres are batons, pentacles are deniers (coins); cups and swords are the same.
+- **It wasn't written for a French pack.** He calls the Italian packs "decidedly the best for divination and practical occult purposes, and I shall, therefore, use them as the basis of the present treatise." He finds French packs since Etteilla "not so well adapted for occult study". So this is a text for the older pattern, not for Conver's deck.
+- **Etteilla is in it.** Mathers says his _additional remarks_ on some cards are "chiefly taken from Etteilla". He doesn't say where the main list comes from. Papus wrote that the book "contains nothing very original".
+- **Reversed is not shadow.** Some reversals are kinder than the upright: Death reversed is "Death just escaped, Partial change, Alteration for the better", and the Four of Sceptres reversed is "Prosperity, Success, Happiness, Advantage". With Mathers, show upright and reversed as he wrote them, not as light and shadow. That changes the `Card` shape and the decision below.
+- **Edit with care.** Court cards sort people by complexion ("A dark Man", "A fair Woman"), and some lines are harsh ("A Bad Woman, ill-tempered and bigoted"). Say in the credits if anything is changed.
+- **Rights.** Published in 1888, and Mathers died in 1918, so the text should be in the public domain. That is reasoning from dates, not a notice we found.
+- **Half checked against print.** S. C. Gould's _Notes and Queries_ reprinted the essay in [July and August 1893](https://archive.org/details/miscellaneousno02unkngoog). We compared its trump numbering (Justice 8, Strength 11) and its description of each trump by eye, and they agree apart from small wording changes. We found no reprint of the list of 78 meanings in that volume, so **the meanings themselves rest on one unsourced copy**.
+- **Proofread before shipping.** That copy has scanning errors ("Queen of Pentodes", "Voilence"). We found no scan of the 1888 printing. sacred-texts.com blocked automated reading, and the globalgreyebooks.com PDF link we had returned 404. Compare it with [the sacred-texts page](https://sacred-texts.com/tarot/mathers/mtar03.htm) in a browser.
+
+### The other leads
+
+| Lead                                                                                                             | Finding                                                                                                                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Papus, _The Tarot of the Bohemians_ ([1896 English edition](https://archive.org/details/tarotofbohemians00papu)) | Read its fortune-telling lessons. They cover all 78 cards, but most number cards follow a formula ("Opposition to this commencement"), trumps get a word or two, and no reversed meanings are given. Justice is 8 and Strength 11. Second choice. |
+| Papus, _Le Tarot divinatoire_ (1909)                                                                             | Not read. Not found by title search on archive.org.                                                                                                                                                                                               |
+| Eudes Picard, _Manuel synthétique et pratique du Tarot_ (1909)                                                   | Not read. Not found by title search on archive.org.                                                                                                                                                                                               |
 
 Jodorowsky and Costa's _The Way of Tarot_ is in copyright and can't be used.
 
@@ -110,7 +122,7 @@ Jodorowsky and Costa's _The Way of Tarot_ is in copyright and can't be used.
 
 The source is Mark McElroy's _A Guide to Tarot Card Meanings_, in `mcelroy-source.json` beside this file, from `dariusk/corpora`. It has all 78 cards, with no gaps or repeats. Each has keywords, a light side, a shadow side and fortune-telling lines.
 
-- **Rights.** A search result quotes McElroy's [own listing](https://markmcelroy.gumroad.com/l/xYra) saying he has released the text-only version into the public domain. Open the page to confirm. Credit him in Gratitude anyway.
+- **Rights.** Confirmed on 2027-01-01. McElroy's [own listing](https://markmcelroy.gumroad.com/l/xYra) says: "While author Mark McElroy has released the text-only version of this book into the public domain, purchasing this easy-to-read version supports his work". The release covers the text, not the illustrated edition. Credit him in Gratitude anyway.
 - **Light and shadow are not upright and reversed.** The source doesn't tie them to a card's orientation, so that link is ours to make. An upright card leads with its light and a reversed card with its shadow. Both sides can always be read.
 - **Fortune-telling lines wait behind their own tap.** They predict rather than reflect ("Pregnancy is in the cards", "General gloom and doom"), so nobody should meet them without asking.
 - **Edit the gendered wording.** It is in 23 of the 160 fortune-telling lines, 4 of the 484 light lines and none of the shadow lines. Review the few that mention diets or depression. Say in the credits that the text was edited.
@@ -120,7 +132,7 @@ Waite's _The Pictorial Key to the Tarot_ (1910) is a possible second voice later
 
 ## The assets
 
-They are in `~/house/floor/TarotCards-main` on Kerry's computer, and haven't been looked at yet. The name matches the public repository `mixvlad/TarotCards`, which describes itself as public-domain decks including Rider-Waite, Sola Busca and Marseille, and lists an MIT licence. That match is a guess.
+They are in `~/house/floor/TarotCards-main` on Kerry's computer, and **still haven't been looked at**. The 2027-01-01 session ran in the cloud and couldn't reach that computer. The name matches the public repository `mixvlad/TarotCards`, which describes itself as public-domain decks including Rider-Waite, Sola Busca and Marseille, and lists an MIT licence. That match is a guess. A search summary of that repository says its Marseille deck comes from Wikimedia Commons with historical trump numbering, and that a `SOURCES.md` records sources. We haven't read it, and it doesn't name Conver.
 
 To confirm before building:
 
@@ -153,5 +165,6 @@ Each step is its own pull request, and leaves the site working.
 
 ## To decide
 
-- **Which Marseille text?** See the leads above.
+- **Which Marseille text?** Recommended: Mathers, once proofread.
+- **If Mathers, what does a reversed card lead with?** Recommended: his own reversed meaning, with the upright still a tap away. This would replace "leads with its shadow" for this text only.
 - **Reversals** on by default? Suggested: yes.
