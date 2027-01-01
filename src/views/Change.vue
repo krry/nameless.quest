@@ -57,6 +57,9 @@ page-layout.font.center#change(
 				dt Decimal
 	.flex.mid.col.string
 		pre.judgment.text.md(v-html="adoptOrphans(hex.judgment)")
+		template(v-if="hex.brief")
+			h3 In Brief
+			pre.brief.text.md(v-html="adoptOrphans(hex.brief)")
 	.flex.mid.col.string.images
 		.flex.space
 			.flex.string.col.dyn
@@ -83,7 +86,7 @@ page-layout.font.center#change(
 			line-glyph.datum.middle.dyn.alcenter.font(
 				:glyph="hex.hexagram"
 				size="x6l")
-		pre.image.text.md(v-html="adoptOrphans(hex.images)")
+		pre.image.text.md(v-if="hex.images" v-html="adoptOrphans(hex.images)")
 	hr.dinkus.fleuron.x3l
 	.flex.mid.col.string
 		h2.btn.naked.xl.clickable(@click="tog('liney')") {{ cfg.liney ? 'All Lines' : 'Changing Lines'}}
@@ -95,7 +98,7 @@ page-layout.font.center#change(
 			turnable(ortho)
 				icon-base(size="60" iconColor="var(--flair)")
 					component(:is="lineIconByNumber(getChangingLine(line.position)?.icon)")
-			h4.font.lg Line {{line.position + ': ' + getChangingLine(line.position)?.desc }}
+			h4.font.lg {{ line.position > 6 ? 'All Six Lines' : 'Line ' + line.position }}: {{ getChangingLine(line.position)?.desc }}
 			.flex.mid
 				.icon.font.x3l
 				icon-base(size="36")
@@ -105,6 +108,11 @@ page-layout.font.center#change(
 					component(:is="lineIconByNumber(getChangingLine(line.position)?.is)")
 			h5.text.md.em(v-if="line.ruler") The {{ titlize(line.ruler) }} Ruler
 			pre.text.md.line {{line.meaning}}
+	p.credit.font.sm(v-if="cfg.manpo")
+		| From&nbsp;
+		app-link._blank(to="https://askyi.app") The Ask Yi I Ching
+		| , translated by manpo,&nbsp;
+		app-link._blank(to="https://creativecommons.org/licenses/by/4.0/") CC BY 4.0
 	hr.dinkus.fleuroff.x3l
 	h3
 		| All Changes
@@ -207,8 +215,10 @@ export default defineComponent({
 		});
 
 		function lineIsChanging(lineNo: number) {
-			const lineCode = getTossedLine(cached.toss, lineNo);
 			const tossedThisLot = lots.value && lots.value[0] === rx.hex.binary;
+			// hexagrams 1 and 2 have a seventh text, for when every line changes
+			if (lineNo > 6 && tossedThisLot && /^[69]{6}$/.test(cached.toss)) return true;
+			const lineCode = getTossedLine(cached.toss, lineNo);
 			const activeLines = tossedThisLot && (lineCode === '6' || lineCode === '9');
 			return activeLines || !cached.toss || cfg.liney;
 		}
@@ -277,7 +287,9 @@ export default defineComponent({
 	methods: {
 		getChangingLine(pos: number) {
 			if (this.hex?.binary) {
-				return this.hex.binary.slice(2).split('').reverse()[pos - 1] === '0'
+				// the text for all six lines only goes with hexagrams whose lines are all alike
+				const index = Math.min(pos, 6) - 1;
+				return this.hex.binary.slice(2).split('').reverse()[index] === '0'
 					? { icon: '6', was: '8', is: '7', desc: 'Yin Firming' }
 					: { icon: '9', was: '7', is: '8', desc: 'Yang Opening' };
 			} else return;
@@ -361,6 +373,7 @@ h3 {
 }
 
 pre.judgment,
+pre.brief,
 pre.image,
 pre.line {
 	line-height: var(--pleading);

@@ -20,9 +20,9 @@
 						:octal="hex.octal"
 						)
 				template(#bottom)
-					h3.mrg.mrg1.y.font.head.xl The Image
+					h3.mrg.mrg1.y.font.head.xl {{ hex.brief ? 'In Brief' : 'The Image' }}
 					.images.left
-						pre.image.text.sm.fine {{ hex.images }}
+						pre.image.text.sm.fine {{ hex.brief ?? hex.images }}
 					.cross.horiz.flex
 						.flex.col.mid.less.mrg.r.l.mrg1
 							LineGlyph( :glyph="hex.hexagram" size="x6l" )

@@ -1,8 +1,20 @@
-import { reactive } from 'vue';
 import { cfg } from '../store';
 import { Hexagram } from '../schema';
 import hexagrams from '../data/hexagrams.json';
 import hermagrams from '../data/hermagrams.json';
+import manpo from '../data/manpo.json';
+
+// The Ask Yi I Ching, translated by manpo (CC BY 4.0), https://askyi.app
+// It has no Image, but sums up each hexagram in brief
+const manpograms: Hexagram[] = hermagrams.map(h => {
+	const { english, ...text } = manpo[h.kingwen - 1];
+	return { ...h, ...text, images: '', names: { ...h.names, english } };
+});
+
+function chosenHexagrams(): Hexagram[] {
+	if (cfg.manpo) return manpograms;
+	return cfg.gendy ? hexagrams : hermagrams;
+}
 
 export const useHexagrams = (): {
 	getHexagrams: (wenny: boolean) => Map<symbol, Hexagram>;
@@ -12,15 +24,11 @@ export const useHexagrams = (): {
 	getEnglishNameByBin: (bin: string) => string;
 	getWenByBin: (bin: string | undefined) => string;
 } => {
-	const rx = reactive({
-		hexagrams: cfg.gendy ? hexagrams : hermagrams,
-	});
-
 	function getHexagrams(wenny: boolean) {
 		// console.log('getHexagrams', wenny)
 		const order = wenny ? 'kingwen' : 'octal';
 		return new Map(
-			rx.hexagrams
+			chosenHexagrams()
 				.slice(0)
 				.sort((a: Hexagram, b: Hexagram) => {
 					return Number(a[order]) - Number(b[order]);
@@ -32,14 +40,14 @@ export const useHexagrams = (): {
 	function getHexagramByBin(bin: string) {
 		// console.log('getHexagramByBin', bin)
 		// console.log('getting hexagram with bin', bin)
-		return rx.hexagrams.filter(h => {
+		return chosenHexagrams().filter(h => {
 			return h.binary.toString() === bin;
 		})[0];
 	}
 
 	function getHexagramByWen(wen: string) {
 		// console.log('getHexagramByWen', wen)
-		return rx.hexagrams.filter(h => {
+		return chosenHexagrams().filter(h => {
 			return h.kingwen.toString() === wen;
 		})[0];
 	}
@@ -47,7 +55,7 @@ export const useHexagrams = (): {
 	function getHexagramByOctal(octal: string) {
 		// console.log('getHexagramByOctal', octal)
 		const octalWithZeroes = octal.length === 1 ? '00' + octal : '0' + octal;
-		return rx.hexagrams.filter(h => {
+		return chosenHexagrams().filter(h => {
 			return h.octal === octalWithZeroes;
 		})[0];
 	}

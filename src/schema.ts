@@ -36,7 +36,8 @@ export interface Hexagram {
 	octal: string;
 	trigramPair: TrigramPair;
 	judgment: string;
-	images: string;
+	images: string; // Wilhelm only
+	brief?: string; // manpo only
 	lines: Gram[];
 }
 

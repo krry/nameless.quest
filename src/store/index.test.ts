@@ -126,6 +126,7 @@ describe('Store Config', () => {
 				'pinny',
 				'liney',
 				'gendy',
+				'manpo',
 				'turny',
 				'navvy',
 				'beeny',
