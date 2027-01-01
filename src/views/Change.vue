@@ -131,7 +131,7 @@ import { defineComponent, ref, toRefs, reactive, watchEffect, onMounted, compute
 import { cfg, set, tog } from '../store';
 import { cached } from '../store/cache';
 import VueScrollTo from 'vue-scrollto';
-import { parseTossToBinary } from '../utils/tosses';
+import { getTossedLine, parseTossToBinary } from '../utils/tosses';
 import { useHexagrams } from '../composables/hexagrams';
 import { useTrigrams } from '../composables/trigrams';
 import PageLayout from '../components/Page.vue';
@@ -207,7 +207,7 @@ export default defineComponent({
 		});
 
 		function lineIsChanging(lineNo: number) {
-			const lineCode = cached.toss.split('')[lineNo - 1];
+			const lineCode = getTossedLine(cached.toss, lineNo);
 			const tossedThisLot = lots.value && lots.value[0] === rx.hex.binary;
 			const activeLines = tossedThisLot && (lineCode === '6' || lineCode === '9');
 			return activeLines || !cached.toss || cfg.liney;
