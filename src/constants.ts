@@ -1,8 +1,20 @@
 import website from './config/website';
 export const SITE_TITLE = website.shortName;
-export const THEMES = [
+
+export interface Theme {
+	title: string; // as in its stylesheet, src/assets/styles/themes/<title>.css
+	name: string;
+	emoji: string;
+	pip: string;
+	/** photographs to hang behind the page. A theme without any brings its own backdrop */
+	bgs?: { filename: string; cred: string }[];
+}
+
+/** for the Changes, and the rest of the house */
+export const THEMES: Theme[] = [
 	{
 		title: 'sea',
+		name: 'Sea',
 		emoji: '🧜‍♀️🌊',
 		pip: '🐋',
 		bgs: [
@@ -22,6 +34,7 @@ export const THEMES = [
 	},
 	{
 		title: 'land',
+		name: 'Land',
 		emoji: '🦌🏕',
 		pip: '🌲',
 		bgs: [
@@ -41,6 +54,7 @@ export const THEMES = [
 	},
 	{
 		title: 'day',
+		name: 'Day',
 		emoji: '🌈🐻',
 		pip: '🍦',
 		bgs: [
@@ -60,6 +74,7 @@ export const THEMES = [
 	},
 	{
 		title: 'night',
+		name: 'Night',
 		emoji: '🦉🌚',
 		pip: '🛸',
 		bgs: [
@@ -71,4 +86,15 @@ export const THEMES = [
 			{ filename: 'night3.jpg', cred: 'luca-baggio-eKU3JGNCCMg-unsplash' },
 		],
 	},
+	{ title: 'xuan', name: 'Xuan', emoji: '📜🖌️', pip: '📜' },
 ];
+
+/** for wherever the cards are out, and nowhere else. Named for the decks they were drawn from */
+export const CARD_THEMES: Theme[] = [
+	{ title: 'marseille', name: 'Marseille', emoji: '⚜️🃏', pip: '⚜️' },
+	{ title: 'smith-waite', name: 'Smith-Waite', emoji: '🌹🌻', pip: '🌹' },
+	{ title: 'soimoi', name: 'Soimoi', emoji: '🏮🍁', pip: '🏮' },
+];
+
+export const getTheme = (title: string): Theme | undefined =>
+	[...THEMES, ...CARD_THEMES].find(t => t.title === title);

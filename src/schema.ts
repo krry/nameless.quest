@@ -78,6 +78,7 @@ export interface Deck {
 	id: string;
 	name: string;
 	words: string; // id of the words that go with it
+	source: string; // where it came from, linked to from the footer
 	credit: string;
 	back: string; // like a card's image
 	sizes: [width: number, height: number][]; // smallest first
@@ -97,6 +98,7 @@ export interface CardWords {
 	id: string;
 	name: string;
 	sides?: string[]; // what they call the two sides, if not Light and Shadow
+	source: string; // where it came from, linked to from the footer
 	credit: string;
 	cards: Record<string, CardMeaning>;
 }

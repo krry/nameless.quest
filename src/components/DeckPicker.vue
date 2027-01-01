@@ -7,7 +7,7 @@ fieldset.decks
 			name="deck"
 			:value="choice.id"
 			:checked="choice.id === deck.id"
-			@change="chooseDeck(choice.id)"
+			@change="choose(choice.id)"
 			)
 		CardImage(:card="choice.card" sizes="6rem")
 		span.name.font.thicc {{ choice.name }}
@@ -18,6 +18,7 @@ fieldset.decks
 import { defineComponent } from 'vue';
 import { Card } from '../schema';
 import { chooseDeck, deck, decks, getCard, wordsFor } from '../composables/cards';
+import { matchDeck } from '../store/theme';
 import CardImage from './CardImage.vue';
 
 export default defineComponent({
@@ -30,7 +31,14 @@ export default defineComponent({
 			author: wordsFor(deck).name,
 			card: getCard('strength', deck.id) as Card,
 		}));
-		return { chooseDeck, choices, deck };
+
+		/** a deck comes with its theme, which can be changed after */
+		function choose(id: string) {
+			chooseDeck(id);
+			matchDeck();
+		}
+
+		return { choose, choices, deck };
 	},
 });
 </script>

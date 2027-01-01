@@ -7,8 +7,6 @@ page-layout.font.center#change(
 	@keydown.right.prevent.exact="navTo(next)"
 	)
 	router-link.page-nav.btn.naked.prev.clickable.abs.t.l(:to="prev") ⇜ {{ prev }}
-	transition.under(name="slide-fade" appear)
-		.hint.vapor.abs.t.r.l.alcenter.font.sm(v-if="!cfg.navvy") ⬅️ Try the arrow keys ➡️
 	router-link.page-nav.btn.naked.next.clickable.abs.t.r(:to="next") {{ next }} ⇝
 	.mark(v-if="lots[0]")
 		.btn.naked.md.ib.skinny.static(v-if="lots[0] === hex.binary") Being
@@ -131,7 +129,7 @@ page-layout.font.center#change(
 
 <script lang="ts">
 import { defineComponent, ref, toRefs, reactive, watchEffect, onMounted, computed } from 'vue';
-import { cfg, set, tog } from '../store';
+import { cfg, tog } from '../store';
 import { cached } from '../store/cache';
 import VueScrollTo from 'vue-scrollto';
 import { getTossedLine, parseTossToBinary } from '../utils/tosses';
@@ -242,7 +240,6 @@ export default defineComponent({
 				// see if anyone's in touch
 				document.removeEventListener('touchmove', onTouchMove, false);
 				rx.touchPresent = true;
-				set('navvy', true);
 			});
 
 			// const gestureZone = rx.desk
@@ -291,19 +288,16 @@ export default defineComponent({
 		},
 		navTo(route: string) {
 			if (cfg.justCast) return;
-			set('navvy', true);
 			this.$router.push(route);
 		},
 		handleArrowNav(e: KeyboardEvent) {
 			if (e.key === 'ArrowLeft') {
 				e.preventDefault();
 				this.$router.push(this.prev);
-				set('navvy', true);
 			}
 			if (e.key === 'ArrowRight') {
 				e.preventDefault();
 				this.$router.push(this.next);
-				set('navvy', true);
 			}
 		},
 		adoptOrphans(text: string): string {
@@ -398,10 +392,6 @@ dl + dl:before {
 			right: 8rem;
 		}
 	}
-}
-
-.hint {
-	padding: 1em;
 }
 
 .numbers .datum {

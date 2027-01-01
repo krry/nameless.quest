@@ -39,6 +39,7 @@ from the back, deep teal with gold in its cracks. From the faces, lantern light
 	--focus-glow: 0 0 0 8px #0b2a2b, 0 0 0 11px #c9952f, 0 0 0 20px #0b2a2b;
 	--inglow: inset 0 0 0 4px #0b2a2b, inset 0 0 0 6px #c9952f;
 	--border-style: solid;
+	--brand: var(--link);
 
 	main.desk {
 		background-image: url('/bg/decks/soimoi.svg');

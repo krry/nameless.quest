@@ -3,18 +3,18 @@ main.desk.flex.string(
   :style="{backgroundImage: backdrop}"
   )
   .page.rel.flex.mid.col(
-		:class="{inactive: cfg.drawer, carded: theme}"
+		ref="sheet"
+		:class="{carded: theme}"
 	)
     slot
 </template>
 
 <script lang="ts">
+import { useResizeObserver } from '@vueuse/core';
 import { defineComponent, ref, watchEffect, onMounted, onBeforeUnmount } from 'vue';
-import { activeTheme, deckTheme } from '../store/theme';
-import { cfg } from '../store';
-import { getRandTo } from '../utils';
-import { sizeBg } from '../utils/bkgds';
-import * as drawer from '../utils/drawer';
+import { activeTheme, cardTheme, deckOut, deckTheme } from '../store/theme';
+import { hangPhoto } from '../utils/bkgds';
+import * as curtain from '../utils/curtain';
 
 export default defineComponent({
 	name: 'PageLayout',
@@ -29,21 +29,27 @@ export default defineComponent({
 		const backdrop = ref('');
 
 		watchEffect(() => {
-			if (props.theme) {
-				backdrop.value = ''; // the deck's theme has its own
-				return;
-			}
-			backdrop.value = 'url(/bg/' + sizeBg() + '/' + activeTheme.value + getRandTo(5) + '.jpg)';
+			backdrop.value = props.theme ? '' : hangPhoto(activeTheme.value);
 		});
 
-		watchEffect(() => (deckTheme.value = props.theme));
+		watchEffect(() => {
+			deckOut.value = props.theme;
+			deckTheme.value = props.theme && cardTheme(props.theme);
+		});
 		// before the next page is made, which may bring its own
-		onBeforeUnmount(() => (deckTheme.value = ''));
+		onBeforeUnmount(() => (deckOut.value = deckTheme.value = ''));
 
-		onMounted(() => drawer.close());
+		onMounted(() => curtain.close());
+
+		// body as well, since a wider window can move the page without resizing it
+		const sheet = ref<HTMLElement>();
+		const follow = () => (curtain.edge.value = sheet.value?.getBoundingClientRect().left);
+		useResizeObserver(sheet, follow);
+		useResizeObserver(ref(document.body), follow);
+		onBeforeUnmount(() => (curtain.edge.value = undefined));
 
 		return {
-			cfg,
+			sheet,
 			backdrop,
 		};
 	},
@@ -62,11 +68,7 @@ main {
 	font-size: var(--font-clamp);
 	pointer-events: auto;
 	box-shadow: 0 0 0.5rem var(--glow);
-	min-height: calc(100vh + 1px);
-
-	@media (min-width: 36rem) and (min-height: 36rem) {
-		min-height: 100vh;
-	}
+	flex: 1 0 auto;
 }
 
 .desk {
@@ -103,13 +105,7 @@ main {
 	width: calc(100vw - 4em);
 	max-width: 48rem;
 	box-shadow: var(--inglow);
-	transition: box-shadow var(--beat-1);
-	transition-timing-function: var(--ease-out-quart);
 	border-radius: var(--bevels);
-
-	&.inactive {
-		box-shadow: var(--sha-glow);
-	}
 
 	@media (min-height: 36rem) {
 		padding-top: 2rem;

@@ -21,8 +21,7 @@ import ChangeNode from './ChangeNode.vue';
 import { useHexagrams } from '../composables/hexagrams';
 import { activeTheme } from '../store/theme';
 import { cfg } from '../store';
-import { getRandTo } from '../utils';
-import { sizeBg } from '../utils/bkgds';
+import { hangPhoto } from '../utils/bkgds';
 import { clearLots } from '../store/lots';
 
 export default defineComponent({
@@ -37,10 +36,7 @@ export default defineComponent({
 
 		const rx = reactive({
 			hexagrams: computed(() => getHexagrams(cfg.wenny)),
-			backdrop: computed(
-				() =>
-					(refreshBg && 'url(/bg/' + sizeBg() + '/' + theme.value + getRandTo(5) + '.jpg)') || ''
-			),
+			backdrop: computed(() => (refreshBg && hangPhoto(theme.value)) || ''),
 		});
 
 		return {

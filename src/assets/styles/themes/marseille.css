@@ -34,6 +34,7 @@ from the back, cobalt dots on a paler blue. From the faces, black ink and red
 	--focus-glow: 0 0 0 2px #1c1a17, 0 0 0 10px #edf2fb, 0 0 0 12px #5b72b5;
 	--inglow: inset 0 0 0 1px #1c1a17, inset 0 0 0 4px #edf2fb, inset 0 0 0 6px #5b72b5;
 	--border-style: solid;
+	--brand: var(--link);
 
 	main.desk {
 		background-image: url('/bg/decks/marseille.svg');

@@ -10,6 +10,9 @@ Page.config.col
 	section#the-changes
 		h2.font.xl The Changes
 		.setting
+			h4.font.md.thicc Theme
+			ThemePicker(label="Theme for the Changes" :themes="THEMES" :chosen="activeTheme" @choose="setTheme")
+		.setting
 			ToggleSwitch(
 				label="Translation"
 				dis="Wilhelm"
@@ -116,11 +119,11 @@ Page.config.col
 		h2.font.xl The Cards
 		.setting
 			DeckPicker
-	section#the-room
-		h2.font.xl The Room
 		.setting
 			h4.font.md.thicc Theme
-			ThemeSwitch(size="lg")
+			ThemePicker(label="Theme for the cards" :themes="CARD_THEMES" :chosen="cardTheme(deck.id)" @choose="setCardTheme")
+	section#the-room
+		h2.font.xl The Room
 		.setting
 			ToggleSwitch(
 				label="Spin Dimensions"
@@ -132,24 +135,14 @@ Page.config.col
 			Spinnable
 				IconBase(viewBox="-1163 1657.697 56.693 56.693" size="64" iconColor="var(--ink)")
 					IconOctocat
-		.setting
-			ToggleSwitch(
-				label="Show hotkey hints"
-				v-model:checked="navvy"
-				tabindex="0"
-				dis="No, thanks"
-				dat="Yes, please"
-			)
-			transition.over(name="slide-fade")
-				h5.example.pad.pads.y(v-if="navvy")
-					| You can&nbsp;
-					kbd tab
-					|  among the switches.
 	//- AppLink.btn(to="https://ko-fi.com/kerryourself") Gift our baby some diapers 🐻
 </template>
 <script lang="ts">
 import { defineComponent, reactive, toRefs, watchEffect } from 'vue';
+import { CARD_THEMES, THEMES } from '../constants';
+import { deck } from '../composables/cards';
 import { cfg, set } from '../store';
+import { activeTheme, cardTheme, setCardTheme, setTheme } from '../store/theme';
 import Page from '../components/Page.vue';
 import AppLink from '../components/AppLink.vue';
 import ComingSoon from '../components/ComingSoon.vue';
@@ -159,7 +152,7 @@ import IconOctocat from '../icons/IconOctocat.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
 import ToggleSwitch from '../components/ToggleSwitch.vue';
 import DeckPicker from '../components/DeckPicker.vue';
-import ThemeSwitch from '../components/ThemeSwitch.vue';
+import ThemePicker from '../components/ThemePicker.vue';
 import ChangeNode from '../components/ChangeNode.vue';
 import HanziChar from '../components/HanziChar.vue';
 import LineGlyph from '../components/LineGlyph.vue';
@@ -177,7 +170,7 @@ export default defineComponent({
 		IconOctocat,
 		IconCauldron,
 		DeckPicker,
-		ThemeSwitch,
+		ThemePicker,
 		ChangeNode,
 		HanziChar,
 		LineGlyph,
@@ -188,7 +181,6 @@ export default defineComponent({
 			pinny: cfg.pinny,
 			texty: cfg.texty,
 			turny: cfg.turny,
-			navvy: cfg.navvy,
 			wenny: cfg.wenny,
 			gendy: cfg.gendy,
 			manpo: cfg.manpo,
@@ -200,7 +192,6 @@ export default defineComponent({
 			set('pinny', rx.pinny);
 			set('texty', rx.texty);
 			set('turny', rx.turny);
-			set('navvy', rx.navvy);
 			set('wenny', rx.wenny);
 			set('gendy', rx.gendy);
 			set('manpo', rx.manpo);
@@ -210,6 +201,13 @@ export default defineComponent({
 
 		return {
 			...toRefs(rx),
+			CARD_THEMES,
+			THEMES,
+			activeTheme,
+			cardTheme,
+			deck,
+			setCardTheme,
+			setTheme,
 			groups: [
 				{ id: 'the-changes', name: 'Changes' },
 				{ id: 'the-cards', name: 'Cards' },
@@ -269,7 +267,8 @@ export default defineComponent({
 }
 
 .setting > :deep(:nth-child(n + 3)),
-.setting > .decks {
+.setting > .decks,
+.setting > .theme-picker {
 	grid-column: 1 / -1;
 	margin-top: 0.25rem;
 	margin-bottom: 0;

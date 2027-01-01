@@ -2,6 +2,7 @@
 //- loading comes before src, since some browsers start fetching as soon as they see src
 img.card-image(
 	:loading="lazy ? 'lazy' : 'eager'"
+	:decoding="lazy ? 'async' : 'sync'"
 	:class="{reversed}"
 	:sizes="sizes || `min(100vw, ${widest}px)`"
 	:srcset="picture.srcset"

@@ -31,9 +31,15 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .over-grid {
 	position: absolute;
-	top: 1rem;
+	top: 0.75rem;
 	left: 0;
 	right: 0;
 	z-index: 20;
+	width: fit-content;
+	margin: 0 auto;
+	padding: 0.25rem 0.75rem;
+	/* so it can be read over any backdrop */
+	background: var(--silk);
+	border-radius: var(--bevel);
 }
 </style>

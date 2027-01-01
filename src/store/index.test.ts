@@ -46,15 +46,15 @@ describe('Store Config', () => {
 
 		it('should handle multiple config flags independently', () => {
 			set('turny', true);
-			set('navvy', false);
+			set('texty', false);
 			set('beeny', true);
 
 			expect(cfg.turny).toBe(true);
-			expect(cfg.navvy).toBe(false);
+			expect(cfg.texty).toBe(false);
 			expect(cfg.beeny).toBe(true);
 
 			expect(localStorage.getItem('turny')).toBe('true');
-			expect(localStorage.getItem('navvy')).toBe('false');
+			expect(localStorage.getItem('texty')).toBe('false');
 			expect(localStorage.getItem('beeny')).toBe('true');
 		});
 	});
@@ -67,9 +67,9 @@ describe('Store Config', () => {
 		});
 
 		it('should toggle a false value to true', () => {
-			cfg.drawer = false;
-			tog('drawer');
-			expect(cfg.drawer).toBe(true);
+			cfg.curtain = false;
+			tog('curtain');
+			expect(cfg.curtain).toBe(true);
 		});
 
 		it('should persist toggled value to localStorage', () => {
@@ -128,10 +128,9 @@ describe('Store Config', () => {
 				'gendy',
 				'manpo',
 				'turny',
-				'navvy',
 				'beeny',
 				'baguy',
-				'drawer',
+				'curtain',
 				'threedy',
 				'loading',
 				'perused',

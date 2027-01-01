@@ -167,11 +167,6 @@ hr.dinkus::after {
 	pointer-events: auto;
 }
 
-.vapor {
-	pointer-events: none;
-	background: none;
-}
-
 .no-underline {
 	text-decoration: none;
 }

@@ -17,6 +17,7 @@ export const cached: { [key: string]: string } = reactive({
 	deck: lsd('deck'),
 	email: lsd('email'),
 	theme: lsd('theme'),
+	card_theme: lsd('card_theme'), // unless the deck's own will do
 	query: lsd('query'),
 	token: lsd('token'),
 	moment: lsd('moment'),

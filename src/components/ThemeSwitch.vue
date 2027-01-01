@@ -3,13 +3,13 @@ button.btn.outline.theme-switch(
   :class="'font ' + size"
   @click.stop="nextTheme"
 	tabindex="0"
-  ) {{ titlize(activeTheme) + ' '}}
+  ) {{ name + ' ' }}
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { computed, defineComponent } from 'vue';
 import { activeTheme, nextTheme } from '../store/theme';
-import { titlize } from '../utils';
+import { getTheme } from '../constants';
 
 export default defineComponent({
 	name: 'ThemeSwitch',
@@ -21,9 +21,8 @@ export default defineComponent({
 	},
 	setup() {
 		return {
-			activeTheme,
+			name: computed(() => getTheme(activeTheme.value)?.name),
 			nextTheme,
-			titlize,
 		};
 	},
 });

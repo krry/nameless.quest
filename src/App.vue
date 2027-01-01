@@ -1,16 +1,18 @@
 <template lang="pug">
 FeedbackFish(projectId="b186633d70b54b") 
-AppDrawer
+AppCurtain
 #app.app.rel
 	router-view
+	AppFooter
 ReloadPrompt
 </template>
 
 <script lang="ts">
 import { defineComponent, onMounted, watchEffect } from 'vue';
-import { cfg, set } from './store';
+import { cfg } from './store';
 import { FeedbackFish } from '@feedback-fish/vue';
-import AppDrawer from './components/AppDrawer.vue';
+import AppFooter from './components/AppFooter.vue';
+import AppCurtain from './components/AppCurtain.vue';
 import { useTimeAgo } from '@vueuse/core';
 import { activeTheme, setTheme } from './store/theme';
 import ReloadPrompt from './components/ReloadPrompt.vue';
@@ -34,17 +36,14 @@ const { /*offlineReady, needRefresh, */ updateServiceWorker } = useRegisterSW({
 export default defineComponent({
 	name: 'App',
 	components: {
-		AppDrawer,
+		AppCurtain,
+		AppFooter,
 		FeedbackFish,
 		ReloadPrompt,
 	},
 	setup() {
 		onMounted(() => {
 			setTheme(activeTheme.value);
-			window.addEventListener('touchstart', () => set('navvy', true), {
-				capture: true,
-				passive: true,
-			});
 			console.log('Built', timeAgo.value);
 			updateServiceWorker();
 		});
@@ -61,6 +60,12 @@ export default defineComponent({
 	z-index: 1;
 	pointer-events: none;
 	display: flex;
-	flex-direction: row;
+	flex-direction: column;
+	width: 100%;
+	min-height: calc(100vh + 1px);
+
+	@media (min-width: 36rem) and (min-height: 36rem) {
+		min-height: 100vh;
+	}
 }
 </style>

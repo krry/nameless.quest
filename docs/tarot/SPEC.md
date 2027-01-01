@@ -38,6 +38,7 @@ interface Deck {
 	id: string;
 	name: string;
 	words: string; // id of the words that go with it
+	source: string; // its own page, linked to from the footer
 	credit: string; // shown in Gratitude; [links](https://like.this) work in it
 	back: string; // like a card's image
 	sizes: [width: number, height: number][]; // smallest first
@@ -54,6 +55,7 @@ interface Deck {
 interface CardWords {
 	id: string;
 	name: string;
+	source: string; // its own page, linked to from the footer
 	credit: string;
 	cards: {
 		[cardId: string]: {
@@ -104,6 +106,10 @@ Nothing on the page moves while cards are turned and read: the table keeps one h
 ### Each deck's colours
 
 Each deck has a theme of its own, drawn from its back: cobalt dots on pale blue for the Marseille, blue roses and lilies on cream for Smith-Waite, and teal waves with gold seams for Soimoi. `Page` takes the deck's id as `theme` and wears it wherever that deck's cards are out. The room's own theme comes back on every other page, and isn't changed.
+
+There are two lists of themes, and nothing is in both (`src/constants.ts`). `THEMES` are for the Changes and the rest of the house. `CARD_THEMES` are for the cards. Each has its own row in Config. The cards' theme follows the deck until another is chosen (`card_theme` in localStorage), and choosing a deck makes it follow again.
+
+An entry's title in the Journal opens its reading again on the Oracle. A reading that wasn't finished is set aside meanwhile, and comes back once the old one is cleared.
 
 The cards lie on velvet: cobalt, oxblood and deep teal. Words go on a panel of paper on top of it, which has colours of its own (`.telling, .card-reading section` in each theme). The velvet is one set of three grey sheets (`velvet-*.webp`), tinted by each theme's `--cloth`. They are laid over each other at sizes with no common measure, so the repeat can't be seen.
 
@@ -236,7 +242,7 @@ Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1
 Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
-2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits are all in Gratitude, which the menu links to.
+2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits are in Gratitude, which the menu links to. The footer names the deck, the words and the theme in use, and links to where they came from.
 3. The draw: choice of oracle, spreads, shuffle and reading.
 4. Smith-Waite, the Horseshoe and the Celtic Cross. Wirth's cross may follow (see `SPREADS.md`).
 5. A word about tarot in About. Kerry wants to think about this one. Gratitude already has its credits.

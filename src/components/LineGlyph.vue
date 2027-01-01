@@ -42,6 +42,11 @@ export default defineComponent({
 
 .glyph.font {
 	margin: 0;
+	font-family: var(--brush, inherit);
+}
+
+.glyph.flair {
+	color: var(--brushed, var(--flair));
 }
 
 .trigram {

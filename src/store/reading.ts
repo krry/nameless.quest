@@ -49,6 +49,37 @@ export function clearReading(): void {
 	READING_KEYS.forEach(uncache);
 }
 
+const ASIDE = 'reading_aside';
+
+/** look back at a finished reading, setting aside one that isn't finished yet */
+export function reviewReading(reading: Reading): void {
+	if (cached.step !== 'response' && cached.query) {
+		const unfinished = READING_KEYS.map(key => [key, cached[key]]).filter(([, value]) => value);
+		localStorage.setItem(ASIDE, JSON.stringify(unfinished));
+	}
+	openReading(reading);
+}
+
+/** go back to what was set aside, if anything was and nothing else has begun */
+export function resumeReading(): void {
+	const aside = localStorage.getItem(ASIDE);
+	if (!aside || cached.step) return;
+	localStorage.removeItem(ASIDE);
+	try {
+		JSON.parse(aside).forEach(([key, value]: [string, string]) => cache(key, value));
+	} catch {
+		clearReading();
+	}
+}
+
+export const forgetAside = (): void => localStorage.removeItem(ASIDE);
+
+/** whether all that it takes to show a reading again was saved */
+export function canReview({ oracle, toss, draw }: Reading): boolean {
+	if (oracle !== 'tarot') return /^[6-9]{6}$/.test(toss);
+	return !!draw?.length && draw.every(({ card }) => getCard(card));
+}
+
 /** a draw left garbled in storage can't be read, so it's drawn again */
 export function mendDraw(): void {
 	if (cached.oracle !== 'tarot' || !['turn', 'response'].includes(cached.step)) return;
