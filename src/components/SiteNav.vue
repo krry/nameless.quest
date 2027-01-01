@@ -81,7 +81,7 @@ nav.flex.col
 				span(v-if="!cfg.fedback") Send Feedback
 				span(v-if="cfg.fedback") Feedback?
 		//- the Marseille is licensed for non-commercial use, so we don't ask for tips beside them
-		li(v-if="!$route.path.startsWith('/cards')")
+		li(v-if="!showingCards")
 			AppLink.btn.naked(to="https://ko-fi.com/kerryourself")
 				IconBase(size="36" viewBox="0 0 512 640")
 					IconCoin
@@ -129,6 +129,10 @@ export default defineComponent({
 		};
 	},
 	computed: {
+		showingCards(): boolean {
+			const drawing = this.$route.name === 'oracle' && cached.oracle === 'tarot';
+			return drawing || this.$route.path.startsWith('/cards');
+		},
 		isProd(): boolean {
 			return process.env.NODE_ENV === 'production';
 		},

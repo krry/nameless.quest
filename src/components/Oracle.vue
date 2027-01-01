@@ -6,7 +6,12 @@ Page.query
 		IconBase(size="96" viewBox="0 0 100 100" iconColor="var(--ink)")
 			IconMiracle
 	transition(name="slide-fade" appear mode="out-in")
-		OracleCast(v-if="cached.step === 'cast'")
+		OracleDraw(v-if="cached.oracle === 'tarot' && cached.step === 'cast'")
+		OracleSpread(
+			v-else-if="cached.oracle === 'tarot' && ['turn', 'response'].includes(cached.step)"
+			@clear="startOver"
+			)
+		OracleCast(v-else-if="cached.step === 'cast'")
 		OracleResponse(v-else-if="cached.step === 'response'" :justCast="justCast" @clear="startOver")
 		OracleQuery(v-else)
 	Spinnable.mrg.mrg4.t
@@ -18,15 +23,17 @@ Page.query
 <script lang="ts">
 import { defineComponent, ref, watch } from 'vue';
 import { cached } from '../store/cache';
-import { clearReading } from '../store/reading';
+import { clearReading, mendDraw } from '../store/reading';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import Waiter from './Waiter.vue';
 import Spinnable from './Spinnable.vue';
 import OracleInfo from './OracleInfo.vue';
 import OracleCast from './OracleCast.vue';
+import OracleDraw from './OracleDraw.vue';
 import OracleQuery from './OracleQuery.vue';
 import OracleResponse from './OracleResponse.vue';
+import OracleSpread from './OracleSpread.vue';
 import IconBase from '../icons/IconBase.vue';
 import IconMiracle from '../icons/IconMiracle.vue';
 import IconThreeLegs from '../icons/IconThreeLegs.vue';
@@ -39,8 +46,10 @@ export default defineComponent({
 		Spinnable,
 		OracleInfo,
 		OracleCast,
+		OracleDraw,
 		OracleQuery,
 		OracleResponse,
+		OracleSpread,
 		IconBase,
 		IconMiracle,
 		IconThreeLegs,
@@ -59,6 +68,7 @@ export default defineComponent({
 		);
 
 		if (props.fresh) clearReading();
+		mendDraw();
 
 		return {
 			cfg,

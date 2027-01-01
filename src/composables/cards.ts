@@ -1,4 +1,5 @@
 import { computed } from 'vue';
+import { RouteLocationRaw } from 'vue-router';
 import { Card, CardWords, Deck, DrawnCard, Suit } from '../schema';
 import marseille from '../data/tarot/marseille/deck.json';
 import benDov from '../data/tarot/marseille/words.json';
@@ -13,13 +14,13 @@ const words: CardWords[] = [benDov, mcElroy];
 /** the deck in use: the only place that chooses one */
 export const deck = computed<Deck>(() => decks[cfg.soimoi ? 1 : 0]);
 
-/** the words that go with the deck in use */
-export const deckWords = computed(
-	() => words.find(({ id }) => id === deck.value.words) as CardWords
-);
+const wordsFor = (deck: Deck): CardWords => words.find(({ id }) => id === deck.words) as CardWords;
 
-/** who to thank for the pictures and the words */
-export const credits = computed(() => [deck.value.credit, deckWords.value.credit]);
+/** the words that go with the deck in use */
+export const deckWords = computed(() => wordsFor(deck.value));
+
+/** who to thank for a deck's pictures and its words */
+export const creditsFor = (deck: Deck): string[] => [deck.credit, wordsFor(deck).credit];
 
 /** who to thank for every deck, whichever is in use */
 export const allCredits = [...decks, ...words].map(({ credit }) => credit);
@@ -27,15 +28,26 @@ export const allCredits = [...decks, ...words].map(({ credit }) => credit);
 const suitOf = (id: string): Suit | undefined =>
 	id.match(/-of-(wands|cups|swords|coins)$/)?.[1] as Suit | undefined;
 
-/** every card in the deck's own order */
-export const cards = computed<Card[]>(() =>
-	Object.entries(deck.value.cards).map(([id, card]) => ({
-		id,
-		suit: suitOf(id),
-		...card,
-		...deckWords.value.cards[id],
-	}))
+// every deck's cards, in its own order
+const cardsByDeck = new Map<string, Card[]>(
+	decks.map(deck => [
+		deck.id,
+		Object.entries(deck.cards).map(([id, card]) => ({
+			id,
+			deck,
+			suit: suitOf(id),
+			...card,
+			...wordsFor(deck).cards[id],
+		})),
+	])
 );
+
+/** the cards of a deck, or of the one in use. A reading keeps the deck it was drawn from */
+const cardsOf = (deckId = ''): Card[] =>
+	cardsByDeck.get(deckId) ?? (cardsByDeck.get(deck.value.id) as Card[]);
+
+/** every card of the deck in use */
+export const cards = computed(() => cardsOf());
 
 /** the trumps, then each suit by the deck's own name for it */
 export const suits = computed(() => [
@@ -47,11 +59,12 @@ export const suits = computed(() => [
 	})),
 ]);
 
-export const getCard = (id: string): Card | undefined => cards.value.find(card => card.id === id);
+export const getCard = (id: string, deckId?: string): Card | undefined =>
+	cardsOf(deckId).find(card => card.id === id);
 
-/** the cards before and after this one, going round at the ends */
-export function getNeighbours(id: string): { prev: Card; next: Card } {
-	const all = cards.value;
+/** the cards before and after this one in its deck, going round at the ends */
+export function getNeighbours({ id, deck }: Card): { prev: Card; next: Card } {
+	const all = cardsOf(deck.id);
 	const index = all.findIndex(card => card.id === id);
 	return {
 		prev: all[(index - 1 + all.length) % all.length],
@@ -59,8 +72,15 @@ export function getNeighbours(id: string): { prev: Card; next: Card } {
 	};
 }
 
-export function titleCard({ card, reversed }: DrawnCard): string {
-	const title = getCard(card)?.title ?? card;
+/** the card's page, naming its deck only if that isn't the one in use */
+export const linkToCard = ({ id, deck: { id: deckId } }: Card): RouteLocationRaw => ({
+	name: 'card',
+	params: { id },
+	query: deckId === deck.value.id ? {} : { deck: deckId },
+});
+
+export function titleCard({ card, reversed }: DrawnCard, deckId?: string): string {
+	const title = getCard(card, deckId)?.title ?? card;
 	return reversed ? `${title}, reversed` : title;
 }
 

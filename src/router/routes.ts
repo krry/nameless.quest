@@ -67,7 +67,10 @@ const routes = [
 		path: '/cards/:id',
 		name: 'card',
 		component: Card,
-		props: true,
+		props: ({ params, query }: RouteLocationNormalized): Record<string, unknown> => ({
+			id: params.id,
+			deck: query.deck,
+		}),
 		beforeEnter: cardGuard,
 	},
 	{

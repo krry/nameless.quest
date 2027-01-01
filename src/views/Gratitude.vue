@@ -143,7 +143,7 @@ Page.gratitude
 	section.pad.pads.y
 		h3.head.xxl Thanks
 		h4.font.lg to those who drew the tarot, and those who found words for it…
-		CardCredit(all)
+		CardCredit
 	section.flex.col.string
 		h3.head.xxl Thanks
 		h4.font.lg to the vector artists who made these rad icons…
