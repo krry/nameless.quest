@@ -1,0 +1,767 @@
+{
+	"id": "ben-dov",
+	"name": "Yoav Ben-Dov",
+	"credit": "Words by Dr. Yoav Ben-Dov (https://cbdtarot.com), lightly edited for Nameless, licensed under CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/).",
+	"cards": {
+		"magician": {
+			"keywords": [],
+			"light": [
+				"Start of something. Beginner’s luck. Having various tools and means at our disposal. Use of supernatural forces. Creating reality with mind power. Training and acquisition of practical skills. Improvisation. Display or show for other people."
+			],
+			"shadow": [
+				"Tricks, sleight of hand, cheating. Showing off, pretending. Lack of self-awareness about body, sexuality or basic motives. Near miss due to inexperience or inaccuracy."
+			],
+			"fortune": [],
+			"message": "Create a new reality."
+		},
+		"high-priestess": {
+			"keywords": [],
+			"light": [
+				"Wisdom combining intellect and intuition. A spiritual mother. A woman hiding her strengths in a world of men. Modesty. Secrets, something hidden, mystery. Getting a hint of something which remains largely unknown. Impossible to give a definite answer now."
+			],
+			"shadow": [
+				"Need to hide our true nature behind the conventions of normal society. Conservative approach to sex and the body. Emotional blockage."
+			],
+			"fortune": [],
+			"message": "Know how to set boundaries."
+		},
+		"empress": {
+			"keywords": [],
+			"light": [
+				"Abundance, growth and productivity in practical matters. Something natural within an artificial framework. Emotional intelligence. A powerful mother figure. Protection and care. Strong feminine identity."
+			],
+			"shadow": [
+				"Impulsive behavior, someone difficult to reason with. Over protectiveness, excessive involvement in the life of others. Problems with a strong mother figure."
+			],
+			"fortune": [],
+			"message": "Act from the guts."
+		},
+		"emperor": {
+			"keywords": [],
+			"light": [
+				"Practical and material achievements. Matters relating to the workplace or source of income. Authority and control, a commanding position. A protective father figure, patron or sponsor. Assertiveness. Military affairs."
+			],
+			"shadow": [
+				"Belligerence, violence, trying to solve things by brute force. Dictatorship. Possibility of sexual abuse. Difficulty in coping with a dominant father figure. Denial and hiding of internal weaknesses."
+			],
+			"fortune": [],
+			"message": "Show leadership and responsibility."
+		},
+		"hierophant": {
+			"keywords": [],
+			"light": [
+				"Teacher, instructor or counselor. Education and knowledge, Academic expertise. Organized religion, conventional medicine or psychology. Spiritual father. Consultation or treatment by a specialist. Marriage."
+			],
+			"shadow": [
+				"Excessive adhesion to conventions and outdated norms. Bureaucracy, an oppressive establishment. Hypocrisy, discrimination. Divorce."
+			],
+			"fortune": [],
+			"message": "Respect knowledge and education."
+		},
+		"lovers": {
+			"keywords": [],
+			"light": [
+				"Love, amorous relationship. Emotional entanglement. Need to make a choice, or to disengage oneself from past influences. Inclinations of the heart correspond to the will of heaven. Small steps actually taken are the visible signs of inner desire."
+			],
+			"shadow": [
+				"Complex relationship between several people, e.g. a romantic triangle or a tension between mother and wife. Hesitation, quandary. Confusion as to one’s own feeling and will."
+			],
+			"fortune": [],
+			"message": "Follow the path of the heart."
+		},
+		"chariot": {
+			"keywords": [],
+			"light": [
+				"Victory or an achievement putting the querent in a strong and protected position. Ambition, energy, motivation to move forward. Public honor. Power and high status."
+			],
+			"shadow": [
+				"Inner weakness hidden behind external show-off. Arrogance, vanity. Over-protectiveness, emotional closure. Confusion about one’s goals. Losing the simple touch with people and reality."
+			],
+			"fortune": [],
+			"message": "Dare and win."
+		},
+		"justice": {
+			"keywords": [],
+			"light": [
+				"Law and order, legal and court issues. A fair and balanced judgment. A developed conscience. Rationality, reasoning by clear rules and common norms. Touch of grace and humanity beyond the objective considerations."
+			],
+			"shadow": [
+				"Petty accountability, a critical and judgmental attitude, guilt feelings. Repressive control of self and of others. Negative ideas blocking change and advance."
+			],
+			"fortune": [],
+			"message": "Act with reason and by the accepted norms."
+		},
+		"hermit": {
+			"keywords": [],
+			"light": [
+				"A quest for truth or for spiritual understanding. Concentrating on a clear purpose. Caution, careful examination. Self-privation for the sake of a meaningful cause. Loyalty to principles, strong faith."
+			],
+			"shadow": [
+				"A closed and reclusive attitude. Isolation, loneliness. Fixed ideas. Excessive caution and suspicion, a critical approach looking for defects. Hidden and denied desires."
+			],
+			"fortune": [],
+			"message": "Look for the essence of things."
+		},
+		"wheel-of-fortune": {
+			"keywords": [],
+			"light": [
+				"Change in circumstances and position. A rise after a fall. Gambling, putting faith in capricious luck. Life cycles, closure of circles. Adapting to the routine of everyday life. A hint to previous incarnations."
+			],
+			"shadow": [
+				"A decline after a period of rising. Danger lurks for those at the summit. Repeating patterns, moving in a closed circle. Capricious mood changes. Being carried along by external circumstances, feeling powerless to affect one’s situation."
+			],
+			"fortune": [],
+			"message": "Accept life’s ups and downs."
+		},
+		"strength": {
+			"keywords": [],
+			"light": [
+				"Power and courage to face challenges. Controlled expression of creative urges, drives and desires. Mobilization of inner resources towards a common goal. Taking a risk."
+			],
+			"shadow": [
+				"Need to keep things under control leads to constant tensions. A risk of losing one’s grip. Internal conflicts and unrealistic assessment of one’s own forces may lead to failure."
+			],
+			"fortune": [],
+			"message": "Take control of yourself."
+		},
+		"hanged-man": {
+			"keywords": [],
+			"light": [
+				"Seeing things from a unique point of view. Enduring difficulties for a worthy cause. A period of deep self examination. Passivity, acceptance of reality even if it is the inverse of what is expected."
+			],
+			"shadow": [
+				"Isolation. Emotional stance of a victim. Inability to act. Denying one’s own unique qualities, striving to be “normal” at all costs. Living in one’s private and imaginary reality."
+			],
+			"fortune": [],
+			"message": "Look at things from the opposite perspective."
+		},
+		"death": {
+			"keywords": [],
+			"light": [
+				"The end of something whose time has come. Cutting off past influences or attachment to dominant figures. Giving up the superfluous and keeping only the essential. Disintegration of the old gives space for the new."
+			],
+			"shadow": [
+				"Difficulty in coping with loss or change. A challenging period, lack of resources, disintegration. Realization of a painful truth. Does not predict future death, but may reflect anxiety about dying or the mourning of a death which has already occurred."
+			],
+			"fortune": [],
+			"message": "Give up what is over."
+		},
+		"temperance": {
+			"keywords": [],
+			"light": [
+				"Reconciliation, compromise, relaxation of tensions. Integration of opposites. Ability to do the seemingly impossible. A slow process of distillation and improvement. Patience, perseverance. Self-improvement."
+			],
+			"shadow": [
+				"Going back and forth without making real progress. Losing patience with a process which takes a long time. Narcissism, emotional preoccupation with your own self."
+			],
+			"fortune": [],
+			"message": "Find the golden mean."
+		},
+		"devil": {
+			"keywords": [],
+			"light": [
+				"A burst of creativity. Paradoxes and contradictions revealed and accepted. Irony and mocking of common conventions. Acting from desires, passions and impulses. Moving on from a past family trauma."
+			],
+			"shadow": [
+				"Temptation, attraction to the dark and forbidden. Exploitation, egotism, domination. Compulsive physical or sexual self-gratification. Senseless behavior has its price. Difficulty in detaching oneself from a perverse relationship."
+			],
+			"fortune": [],
+			"message": "Express passion and desire."
+		},
+		"tower": {
+			"keywords": [],
+			"light": [
+				"Breaking up of solid structures. Getting free from confinement. Sudden breakthrough after long preparations. Sparkling sexual encounter. Success lies in simplicity and modesty."
+			],
+			"shadow": [
+				"Shock, collapse of projects or trusted structures. A fall from an apparently solid and secure position. Chaos, confusion, difficulty in understanding what is going on. Vanity and pride lead to failure."
+			],
+			"fortune": [],
+			"message": "Return to the solid ground of reality."
+		},
+		"star": {
+			"keywords": [],
+			"light": [
+				"Openness, simplicity, return to nature. Purity, honesty. Showing yourself “as you are”, accepting one’s body and desires. Generosity. Luck from heaven. Doing the right thing from natural gut feelings. Intuitive feeling of guidance or energy coming from a higher plane."
+			],
+			"shadow": [
+				"Naive optimism and wishful thinking leading to disappointment. Exposing oneself to danger or abuse. Difficulty in setting proper boundaries. Squandering, wastefulness."
+			],
+			"fortune": [],
+			"message": "Flow from a pure source."
+		},
+		"moon": {
+			"keywords": [],
+			"light": [
+				"Deep emotions, perhaps related to a mother or feminine figure. A different experience of reality. Longing for the unreachable. Finding one’s own hidden strengths. Occupation with the remote past and its influences. A hidden treasure."
+			],
+			"shadow": [
+				"Vague and disturbing feelings. Coping with emotional difficulties, a period of depression. Danger lurking under the surface. Retreat, the road ahead is blocked. Difficulty in finding a way."
+			],
+			"fortune": [],
+			"message": "Don’t be afraid to go deep down."
+		},
+		"sun": {
+			"keywords": [],
+			"light": [
+				"Light and warmth, abundance, blessings. Pleasant feeling, emotional or physical healing. Partnership, trust, sharing, brotherhood. Human touch. An ideal father figure. Matters relating to children. Setting limits in a moderate and non-oppressive way."
+			],
+			"shadow": [
+				"Living in a limited space, difficulty to face reality “in the open”. Inability to act in a mature way. Dependence on others. Someone or something too intensive and energetic to feel comfortable with. An absent father."
+			],
+			"fortune": [],
+			"message": "Find suitable partners."
+		},
+		"judgement": {
+			"keywords": [],
+			"light": [
+				"Revelation, enlightenment, a new understanding. A turning point in an emotional therapy process. Healing of a family relationship. Disclosure, secrets being revealed, publicity. Birth of a baby or of a new thing."
+			],
+			"shadow": [
+				"Revelation of something that should have been kept hidden. Lack of privacy. Encountering an unpleasant truth. Problems related to child-parents relations. Too much noise and drama."
+			],
+			"fortune": [],
+			"message": "Awaken to spiritual reality."
+		},
+		"world": {
+			"keywords": [],
+			"light": [
+				"Completion of a process. Balanced activity and achievements in various domains. Contact with far places. Harmony and correspondence between different planes. Pregnancy, something new is about to be born. The Dance of Life."
+			],
+			"shadow": [
+				"Life in a bubble, difficulty to share your world with others. Disconnection of inner feelings from external life. Preoccupation with oneself, exaggerated self-image, inability to move forward."
+			],
+			"fortune": [],
+			"message": "Everything is perfect as it is."
+		},
+		"fool": {
+			"keywords": [],
+			"light": [
+				"Freedom from conventions and norms. Something or someone unique and exceptional. Options kept open. Giving up control, spontaneity. Uncertainty, attention to the here and now. Going on a trip."
+			],
+			"shadow": [
+				"Difficulty in choosing and committing oneself to something stable. Restlessness. Lack of purpose. Getting lost. Foolish behavior. Eccentricity, lack of acceptance by the social environment. Difficulty in planning ahead."
+			],
+			"fortune": [],
+			"message": "Be on the move."
+		},
+		"ace-of-wands": {
+			"keywords": [],
+			"light": [
+				"Creative momentum. Active sexuality. Strong impulses, energy and drive. Life force. Beginning of growth. Dispersing one’s efforts in different directions."
+			],
+			"shadow": ["Lack of energy, restriction, repressed sexuality, a creative block."],
+			"fortune": []
+		},
+		"two-of-wands": {
+			"keywords": ["Crossroads"],
+			"light": [
+				"Several options or ways to choose from. Every course offers benefits. A brief encounter with someone going his own way. Blocking an opponent’s line of advance."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"three-of-wands": {
+			"keywords": ["Direction"],
+			"light": [
+				"Moving forward after a moment of hesitation. Finding a middle way between two courses of action. Gaining an advantage by keeping neutrality between two conflicting sides."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"four-of-wands": {
+			"keywords": ["Stalemate"],
+			"light": [
+				"A temporary stop in order to prepare for future advancement. Tensions at present, but good prospects in the long run. Making a move now is in nobody’s interest."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"five-of-wands": {
+			"keywords": ["Overcoming"],
+			"light": [
+				"Getting over a weak opposition. Breakdown of an equilibrium. Focusing on the main objective. An Initiative to make a winning move."
+			],
+			"shadow": [
+				"With the covering part of the central wand below – walking into a complex situation, losing one’s edge."
+			],
+			"fortune": []
+		},
+		"six-of-wands": {
+			"keywords": ["Collaboration"],
+			"light": [
+				"A strong alliance between two parties with different goals but common present interests. A taste for luxury made possible by favorable conditions."
+			],
+			"shadow": [
+				"With the decorated flower at the bottom – excessive pursuit of luxury. Need to break up an alliance of opponents."
+			],
+			"fortune": []
+		},
+		"seven-of-wands": {
+			"keywords": ["Struggle"],
+			"light": [
+				"Someone putting up a fight against many opponents. Obstinacy, endurance, keeping one’s position in a conflict situation. A difficult combat with an uncertain outcome."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"eight-of-wands": {
+			"keywords": ["Regulation"],
+			"light": [
+				"It is possible to advance only by following the rules. Occupation with short-term goals while losing the long-term perspective. A roadblock."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"nine-of-wands": {
+			"keywords": ["Interruption"],
+			"light": [
+				"Difficulties and oppositions too hard to overcome. Giving up one’s projects to avoid conflict. Starting anew after a challenging period."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"ten-of-wands": {
+			"keywords": ["Loyalty"],
+			"light": [
+				"A partnership or an alliance endures hardships and succeeds in getting over them. Pure intentions and perseverance lead to success. Keeping one’s principles in spite of difficulties."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"page-of-wands": {
+			"keywords": [],
+			"light": [
+				"A creative potential which still needs processing. Keeping a safe distance from events and waiting for the right moment."
+			],
+			"shadow": [
+				"A task too heavy for the querent’s strength. Difficulty in controlling desires and urges. Immature approach to sexuality."
+			],
+			"fortune": []
+		},
+		"knight-of-wands": {
+			"keywords": [],
+			"light": [
+				"A change of direction, following one’s urges and passions. A temporary stop, but there is still energy and a desire to advance."
+			],
+			"shadow": [
+				"Preoccupation with the satisfaction of one’s own desires. Problem in defining long-term goals. Submitting to temptation."
+			],
+			"fortune": []
+		},
+		"queen-of-wands": {
+			"keywords": [],
+			"light": [
+				"A feminine figure with a strong personality. Things connected with food and eating. Speaking softly while holding a big stick. A secure and well-defended position."
+			],
+			"shadow": [
+				"Intimidation, menace. Using sexuality as a means of control. Problems with a strong mother figure. Fear of feminine power."
+			],
+			"fortune": []
+		},
+		"king-of-wands": {
+			"keywords": [],
+			"light": [
+				"A mature attitude to urges and desires. Controlled creativity. Prodding oneself to make a move forward. Investing present assets in future projects."
+			],
+			"shadow": [
+				"Plans to move forward are frustrated by self-defeating acts. Hesitation, conflicts, tendency to make things too heavy and complex."
+			],
+			"fortune": []
+		},
+		"ace-of-cups": {
+			"keywords": [],
+			"light": [
+				"The beginning of a love relationship. Expression of warm feelings. Romantic longing for something extraordinary. Emotional and spiritual growth."
+			],
+			"shadow": [
+				"Emotional dryness, feeling oneself empty. Avoidance of intimacy, negative feelings, heartbreak."
+			],
+			"fortune": []
+		},
+		"two-of-cups": {
+			"keywords": ["Partnership"],
+			"light": [
+				"A romantic relationship or a close personal alliance. Interpersonal dynamics based on social norms. Passion in a love relationship, which may turn against itself."
+			],
+			"shadow": [
+				"A crisis in a couple relationship, disappointment with someone who was close to you."
+			],
+			"fortune": []
+		},
+		"three-of-cups": {
+			"keywords": ["Birth"],
+			"light": [
+				"Something new brings joy and happiness. Caring for a child. Issues of child-parents relations. A common project motivated by feelings and not only by interests."
+			],
+			"shadow": [
+				"Problems in relations with one’s parents, or with one’s child. A strong alliance of two persons leaves a third one outside."
+			],
+			"fortune": []
+		},
+		"four-of-cups": {
+			"keywords": ["Family"],
+			"light": [
+				"A collective of people (family, community etc.) with a history and a sense of belonging. Commitment to a group, at the price of giving up personal interests."
+			],
+			"shadow": [
+				"Problems and discord in the family or in a long-lasting community. A fixed social structure which doesn’t allow for adaptation or flexibility."
+			],
+			"fortune": []
+		},
+		"five-of-cups": {
+			"keywords": ["Links"],
+			"light": [
+				"Popularity, relations with many people. Becoming the center of attention in a group. Relying on connections with other people to advance oneself or to overcome difficulties."
+			],
+			"shadow": [
+				"Excessive preoccupation with social activity. Losing oneself in multiple superficial connections. Cultivating virtual instead of real contacts."
+			],
+			"fortune": []
+		},
+		"six-of-cups": {
+			"keywords": ["Continuity"],
+			"light": [
+				"A long-term relationship. Repetition between different generations in the family. A stable personal alliance."
+			],
+			"shadow": [
+				"Monotony, tedious repetition. Falling time and again into the same emotional traps."
+			],
+			"fortune": []
+		},
+		"seven-of-cups": {
+			"keywords": ["Individuality"],
+			"light": [
+				"A single person finding his place in a group. Contact with people in high positions. Exceptional qualities are appreciated."
+			],
+			"shadow": [
+				"Problems of integration in a group or an organization. Being part of a collective, but feeling isolated and estranged."
+			],
+			"fortune": []
+		},
+		"eight-of-cups": {
+			"keywords": ["Involvement"],
+			"light": [
+				"A couple’s relationship accepted by the two families. A feast or a family event. Developing personal relationships in a group surrounding."
+			],
+			"shadow": [
+				"Interference of the environment in a couple’s relationships. Pressures from one’s family in romantic or personal matters."
+			],
+			"fortune": []
+		},
+		"nine-of-cups": {
+			"keywords": ["Collectivity"],
+			"light": [
+				"A group or organization working harmoniously with everyone finding his proper place. Accepting one’s role in a social environment. Happiness, wishes coming true."
+			],
+			"shadow": [
+				"A confusing social situation, difficulty in situating oneself within a complex environment."
+			],
+			"fortune": []
+		},
+		"ten-of-cups": {
+			"keywords": ["Leadership"],
+			"light": [
+				"A person with special qualities receives appreciation and a high status. Responsibility for other people. Maintaining one’s superior position over others."
+			],
+			"shadow": [
+				"A fallen leader, loss of popularity. Disappointment because of ingratitude by people that you helped."
+			],
+			"fortune": []
+		},
+		"page-of-cups": {
+			"keywords": [],
+			"light": [
+				"First and unsure steps in a romantic endeavor. Shyness. Sincere intentions. Trying to figure out one’s own feelings."
+			],
+			"shadow": [
+				"Over-absorption in one’s personal feelings, losing contact with others. Sloppiness in practical affairs."
+			],
+			"fortune": []
+		},
+		"knight-of-cups": {
+			"keywords": [],
+			"light": [
+				"A romantic gesture, offering one’s heart, courting. Openness, sincerity, a simple heart. A potential lover may appear."
+			],
+			"shadow": [
+				"Superficial and unstable feelings. An over-optimistic but unrealistic attitude. A presentation of fake emotions. Romantic declarations without deep substance."
+			],
+			"fortune": []
+		},
+		"queen-of-cups": {
+			"keywords": [],
+			"light": [
+				"A rich inner world which is kept hidden. Guarding one’s privacy or something valuable. Strong feelings held under control."
+			],
+			"shadow": [
+				"Closure, defensiveness. Distrust of others due to negative past experiences. Hiding one’s emotions under guise of rational criticism."
+			],
+			"fortune": []
+		},
+		"king-of-cups": {
+			"keywords": [],
+			"light": [
+				"Emotional maturity, optimism, ability to overcome past injuries and look ahead. Openness to new things, but with prudence and caution. Closing one’s ear to voices from the past."
+			],
+			"shadow": [
+				"Difficulty in overcoming an emotional blow. A pessimistic outlook caused by negative past experiences."
+			],
+			"fortune": []
+		},
+		"ace-of-swords": {
+			"keywords": [],
+			"light": [
+				"A planned initiative. Rational and logical thinking, sharpness of mind. A conclusive decision. Readiness to fight. Ambition, competitiveness. A victory with stable achievements."
+			],
+			"shadow": [
+				"Negative and unproductive thoughts. Misconceptions, delusions. Self-defeat. Injury."
+			],
+			"fortune": []
+		},
+		"two-of-swords": {
+			"keywords": ["Boundaries"],
+			"light": [
+				"Limits that protect and define something which is in development. Making full use of the present situation. Preparations for future advancement. A clear view encompassing the overall situation."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"three-of-swords": {
+			"keywords": ["Victory"],
+			"light": [
+				"Overcoming a weak opposition. Cutting through a quandary and going forward in a clear direction. A third party intervenes and wins over two weakened opponents."
+			],
+			"shadow": [
+				"A failure, defeat from a weaker opponent. An unsuccessful attempt to make a decisive move."
+			],
+			"fortune": []
+		},
+		"four-of-swords": {
+			"keywords": ["Restriction"],
+			"light": [
+				"A limited space for development and maneuver. Trying to push against constraints. Potentials to grow once the present limitations become less solid."
+			],
+			"shadow": [
+				"Confinement and blocking, lack of motivation or energy to break out of a limited situation."
+			],
+			"fortune": []
+		},
+		"five-of-swords": {
+			"keywords": ["Breakthrough"],
+			"light": [
+				"A forward thrust overcoming the existing limits. Keeping up spirits in a tight situation. Doing things in one’s own way."
+			],
+			"shadow": [
+				"A failed initiative to change the situation. Stubbornness leading nowhere. Oppressing factors cannot be removed now."
+			],
+			"fortune": []
+		},
+		"six-of-swords": {
+			"keywords": ["Adaptation"],
+			"light": [
+				"Accepting limitations and adapting oneself to them. Respecting the present order. Compromising in order to make the best of existing situation."
+			],
+			"shadow": [
+				"Resignation, surrender, giving up the ambition to change things for the better. Lack of fighting spirit."
+			],
+			"fortune": []
+		},
+		"seven-of-swords": {
+			"keywords": ["Sharpness"],
+			"light": [
+				"A focused and determined attitude. Concentrating on a clear goal and doing what it takes to reach it. Winning a fight when the odds are evenly balanced."
+			],
+			"shadow": [
+				"A narrow and over-concentrated vision. Investing one’s efforts and resources in a lost project."
+			],
+			"fortune": []
+		},
+		"eight-of-swords": {
+			"keywords": ["Defenses"],
+			"light": [
+				"Putting up shields and blocks. Psychological defense mechanisms. A need to be in total control. A well-guarded treasure. Entering another’s domain with permission."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"nine-of-swords": {
+			"keywords": ["Courage"],
+			"light": [
+				"Winning a fight against a superior force. Pure intentions. Putting imperfect means to good use."
+			],
+			"shadow": [
+				"Losing against a stronger opponent. Sloppiness, imperfect preparations for a challenge."
+			],
+			"fortune": []
+		},
+		"ten-of-swords": {
+			"keywords": ["Exhaustion"],
+			"light": [
+				"A complex situation with many conflicting interests. A long battle without a clear outcome. Need to find an ally who will attack the problem from a different direction."
+			],
+			"shadow": [
+				"Immobility. Impossible to move now. Feeling attacked from different sides. A painful and humiliating defeat."
+			],
+			"fortune": []
+		},
+		"page-of-swords": {
+			"keywords": [],
+			"light": [
+				"Preparation for a future challenge. Looking for a compromise between reason and strong desires. Hesitating to use one’s power."
+			],
+			"shadow": ["Confusion, negative and inhibiting thoughts, self-defeat."],
+			"fortune": []
+		},
+		"knight-of-swords": {
+			"keywords": [],
+			"light": [
+				"Energy and resources to advance, still looking for the right direction. Hovering above practical constraints. Determination and perseverance."
+			],
+			"shadow": ["Trying to force one’s misguided views, insisting on a wrong direction."],
+			"fortune": []
+		},
+		"queen-of-swords": {
+			"keywords": [],
+			"light": [
+				"A secure and protected position. Defending one’s territory. Preparation of something that shouldn’t be exposed yet."
+			],
+			"shadow": [
+				"Extreme defensiveness and rigidity. Suspicion and fixed ideas which don’t give place to advancement or new connections."
+			],
+			"fortune": []
+		},
+		"king-of-swords": {
+			"keywords": [],
+			"light": [
+				"A determination to break from the past, a strong will. Feeling equipped to deal with uncertainty. Wisdom and intellectual maturity."
+			],
+			"shadow": [
+				"A divided heart, need to cut off from something to which one is still attached. Over calculating in a vain attempt to overcome uncertainty."
+			],
+			"fortune": []
+		},
+		"ace-of-coins": {
+			"keywords": [],
+			"light": [
+				"A good start in material things. Financial and physical stability. A practical perspective. A significant sum of money. Utilitarian approach. Greed. Something basic and unsophisticated."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"two-of-coins": {
+			"keywords": ["Duality"],
+			"light": [
+				"Two options or two elements. Collaborating while keeping distance. A winding road, advancing in complex ways. Recognition and acknowledgement."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"three-of-coins": {
+			"keywords": ["Product"],
+			"light": [
+				"A partnership or an alliance bears fruit. First results of a project. Good prospects."
+			],
+			"shadow": ["Disappointment, a partnership or a project does not bear the expected fruits."],
+			"fortune": []
+		},
+		"four-of-coins": {
+			"keywords": ["Stability"],
+			"light": [
+				"Solid material assets. Tradition, reputation and honor. Time-tested reliability. Established social institutions."
+			],
+			"shadow": ["Conservatism, clinging to old and outdated patterns."],
+			"fortune": []
+		},
+		"five-of-coins": {
+			"keywords": ["Disruption"],
+			"light": [
+				"Something new appears and destabilizes existing structures. A new element gets attention, but also awakens resistance."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"six-of-coins": {
+			"keywords": ["Expansion"],
+			"light": [
+				"Abundance of resources and possible ways to advance. A positive outlook, success. A good balance between stability and movement."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"seven-of-coins": {
+			"keywords": ["Acceptance"],
+			"light": [
+				"Something new is well received in the context of an existing system. Help and protection from others. Integrating into a system without losing one’s individuality."
+			],
+			"shadow": [
+				"Lack of independence, too much reliance on support from others. Feeling pressures from a system of which one is part."
+			],
+			"fortune": []
+		},
+		"eight-of-coins": {
+			"keywords": ["Uniformity"],
+			"light": [
+				"A mechanical structure. Practical considerations prove efficient, but lack a human touch. Routine work. A slow and patient advance."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"nine-of-coins": {
+			"keywords": ["Motivation"],
+			"light": [
+				"Carving a niche for oneself in an existing system. Ambition. Going against the current and enduring difficulties will prove beneficial in the long term."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"ten-of-coins": {
+			"keywords": ["Abundance"],
+			"light": [
+				"Intensive activity in practical affairs. Material success and achievements. A good financial situation. Some may be getting less than others."
+			],
+			"shadow": [],
+			"fortune": []
+		},
+		"page-of-coins": {
+			"keywords": [],
+			"light": [
+				"A practical endeavor. Untapped potentials are within reach. Tangible success at the beginning. A solid material base for further achievements."
+			],
+			"shadow": [
+				"Hesitation, lack of clear purpose. Thinking in terms of past achievements misses present opportunities."
+			],
+			"fortune": []
+		},
+		"knight-of-coins": {
+			"keywords": [],
+			"light": [
+				"Advancement in a practical direction. A productive expression of creativity. A clear and reachable goal."
+			],
+			"shadow": [
+				"Constant pursuit of money, without reaching material stability. Passions and desires may interfere with practical plans."
+			],
+			"fortune": []
+		},
+		"queen-of-coins": {
+			"keywords": [],
+			"light": [
+				"Tangible assets, material and personal stability, a sober and realistic vision. Looking at things from a practical and pragmatic perspective."
+			],
+			"shadow": [
+				"Conservatism, resistance to change, aiming only to preserve the existing assets. A limited materialistic vision."
+			],
+			"fortune": []
+		},
+		"king-of-coins": {
+			"keywords": [],
+			"light": [
+				"Confidence and security, a cautious but optimistic outlook. Looking for new achievements while holding existing assets secure."
+			],
+			"shadow": [
+				"Dissatisfaction with what one already has. Disregard of the good things in the present situation. A too narrow outlook."
+			],
+			"fortune": []
+		}
+	}
+}

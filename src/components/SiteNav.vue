@@ -80,7 +80,8 @@ nav.flex.col
 					IconConversation
 				span(v-if="!cfg.fedback") Send Feedback
 				span(v-if="cfg.fedback") Feedback?
-		li
+		//- the Marseille is licensed for non-commercial use, so we don't ask for tips beside them
+		li(v-if="!$route.path.startsWith('/cards')")
 			AppLink.btn.naked(to="https://ko-fi.com/kerryourself")
 				IconBase(size="36" viewBox="0 0 512 640")
 					IconCoin

@@ -1,15 +1,18 @@
 <template lang="pug">
+GridSwitch.over-grid
 HexaGrid
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import GridSwitch from '../components/GridSwitch.vue';
 import HexaGrid from '../components/HexaGrid.vue';
 import { clearLots } from '../store/lots';
 
 export default defineComponent({
 	name: 'ChangesHome',
 	components: {
+		GridSwitch,
 		HexaGrid,
 	},
 	mounted() {
@@ -24,3 +27,13 @@ export default defineComponent({
 	},
 });
 </script>
+
+<style lang="postcss" scoped>
+.over-grid {
+	position: absolute;
+	top: 1rem;
+	left: 0;
+	right: 0;
+	z-index: 20;
+}
+</style>
