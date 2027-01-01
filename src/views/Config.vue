@@ -120,7 +120,7 @@ Page.config.col
 		h2.font.xl The Room
 		.setting
 			h4.font.md.thicc Theme
-			ThemeSwitch(size="lg")
+			ThemePicker
 		.setting
 			ToggleSwitch(
 				label="Spin Dimensions"
@@ -159,7 +159,7 @@ import IconOctocat from '../icons/IconOctocat.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
 import ToggleSwitch from '../components/ToggleSwitch.vue';
 import DeckPicker from '../components/DeckPicker.vue';
-import ThemeSwitch from '../components/ThemeSwitch.vue';
+import ThemePicker from '../components/ThemePicker.vue';
 import ChangeNode from '../components/ChangeNode.vue';
 import HanziChar from '../components/HanziChar.vue';
 import LineGlyph from '../components/LineGlyph.vue';
@@ -177,7 +177,7 @@ export default defineComponent({
 		IconOctocat,
 		IconCauldron,
 		DeckPicker,
-		ThemeSwitch,
+		ThemePicker,
 		ChangeNode,
 		HanziChar,
 		LineGlyph,
@@ -269,7 +269,8 @@ export default defineComponent({
 }
 
 .setting > :deep(:nth-child(n + 3)),
-.setting > .decks {
+.setting > .decks,
+.setting > .theme-picker {
 	grid-column: 1 / -1;
 	margin-top: 0.25rem;
 	margin-bottom: 0;
