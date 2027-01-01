@@ -58,7 +58,7 @@ transition(name="fade")
 				.close.abs.t.r(@click.stop="doubleCheckBeforeDeleteRoll(roll.id)") ⓧ
 		hr.dinkus.fleur.xxl
 		h3.head.lg Want to fuel development?
-		AppLink.outline.btn(to="https://ko-fi.com/kerrbear") 🍕 Feed the Devs 🐻
+		AppLink.outline.btn(to="https://ko-fi.com/kerryourself") 🍕 Feed the Devs 🐻
 </template>
 
 <script lang="ts">

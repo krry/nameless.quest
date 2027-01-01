@@ -81,7 +81,7 @@ nav.flex.col
 				span(v-if="!cfg.fedback") Send Feedback
 				span(v-if="cfg.fedback") Feedback?
 		li
-			AppLink.btn.naked(to="https://ko-fi.com/kerrbear")
+			AppLink.btn.naked(to="https://ko-fi.com/kerryourself")
 				IconBase(size="36" viewBox="0 0 512 640")
 					IconCoin
 				span I love this

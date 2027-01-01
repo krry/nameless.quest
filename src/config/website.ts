@@ -27,7 +27,7 @@ export default {
 	themeColor: '#E21D9D',
 	statusBarStyle: 'black-translucent',
 	author: {
-		name: 'Kerry Snyder',
+		name: 'Kerry Alan Snyder',
 		github: '@krry',
 		twitter: '@kerryourself',
 		email: 'kerry@easeness.biz',
