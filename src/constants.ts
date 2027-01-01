@@ -86,7 +86,7 @@ export const THEMES: Theme[] = [
 			{ filename: 'night3.jpg', cred: 'luca-baggio-eKU3JGNCCMg-unsplash' },
 		],
 	},
-	{ title: 'scroll', name: 'Scroll', emoji: '📜🖌️', pip: '📜' },
+	{ title: 'xuan', name: 'Xuan', emoji: '📜🖌️', pip: '📜' },
 ];
 
 /** for wherever the cards are out, and nowhere else. Named for the decks they were drawn from */

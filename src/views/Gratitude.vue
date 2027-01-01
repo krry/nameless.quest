@@ -152,7 +152,7 @@ Page.gratitude
 			li wmk69, for Modern Antiqua
 			li Hjort Nidudsson, for Caudex
 			li The Kaisei Project, for Kaisei Decol
-			li Kinuta Font Factory, for Yuji, the brush in the Scroll theme
+			li Kinuta Font Factory, for Yuji, the brush in the Xuan theme
 		p.text.md.alcenter
 			| All are under the&nbsp;
 			AppLink._blank(to="https://openfontlicense.org") SIL Open Font License
