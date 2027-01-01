@@ -59,4 +59,9 @@ section {
 	cursor: pointer;
 	text-align: center;
 }
+
+/* even where what's around it is centred */
+.fortune ul {
+	text-align: left;
+}
 </style>
