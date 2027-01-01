@@ -17,7 +17,7 @@ const changesNote = (): Footnote =>
 	cfg.manpo
 		? {
 				label: 'Changes',
-				value: 'The Ask Yi I Ching, translated by manpo',
+				value: 'manpo', // credited in full in Gratitude
 				source: 'https://askyi.app/i-ching-pdf/',
 		  }
 		: {

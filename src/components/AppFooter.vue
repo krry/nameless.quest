@@ -60,6 +60,28 @@ dl {
 	gap: 0.375rem;
 }
 
+/* too narrow for one line, so two tidy columns */
+@media (max-width: 35.99rem) {
+	.footer {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: auto auto;
+		gap: 0.125rem 0.75rem;
+	}
+
+	.note {
+		display: contents;
+	}
+
+	dt {
+		text-align: right;
+	}
+}
+
 dt {
 	opacity: 0.75;
 }
