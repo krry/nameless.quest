@@ -11,6 +11,9 @@ export interface UserProfile {
 	createdAt: string; // ISO timestamp
 }
 
+/** what we call someone who hasn't told us their name */
+export const DEFAULT_NAME = 'Who';
+
 function generateUID(): string {
 	return 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
 }
@@ -29,7 +32,7 @@ function initializeUserProfile(): UserProfile {
 	// Create new profile for first-time user
 	const newProfile: UserProfile = {
 		uid: generateUID(),
-		name: 'Who',
+		name: DEFAULT_NAME,
 		createdAt: new Date().toISOString(),
 	};
 	localStorage.setItem('userProfile', JSON.stringify(newProfile));
@@ -52,10 +55,15 @@ export function hasUserProfile(): boolean {
 	return !!userProfile.uid && !!userProfile.name;
 }
 
+/** newcomers get a working profile right away, but not yet a name of their own */
+export function hasChosenName(): boolean {
+	return !!userProfile.name && userProfile.name !== DEFAULT_NAME;
+}
+
 export function resetUserProfile(): void {
 	const newProfile: UserProfile = {
 		uid: generateUID(),
-		name: 'Who',
+		name: DEFAULT_NAME,
 		createdAt: new Date().toISOString(),
 	};
 	saveUserProfile(newProfile);
@@ -72,12 +80,12 @@ export async function loginWithSecret(name: string, secret: string): Promise<voi
 	const hashBuffer = await crypto.subtle.digest('SHA-256', data);
 	const hashArray = Array.from(new Uint8Array(hashBuffer));
 	const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-	
+
 	const deterministicProfile: UserProfile = {
 		uid: 'user_' + hashHex.substring(0, 16), // Use first 16 chars of hash
-		name: name.trim() || 'Who',
+		name: name.trim() || DEFAULT_NAME,
 		createdAt: userProfile.createdAt || new Date().toISOString(),
 	};
-	
+
 	saveUserProfile(deterministicProfile);
 }

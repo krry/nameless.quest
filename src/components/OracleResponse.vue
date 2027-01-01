@@ -1,5 +1,11 @@
 <template lang="pug">
 #oracle_response.response.flex.wrap.mid(v-if="hexs")
+	.whole.flex.string
+		button.btn.naked(
+			type="button"
+			title="New Cast"
+			@click="clearBoth"
+			) ♽ New Cast
 	blockquote.mrg.mrg1.b
 		h2 {{cached.query.trim()}}
 	.flex.around.mid.wrap.whole

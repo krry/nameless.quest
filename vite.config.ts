@@ -28,6 +28,13 @@ export default defineConfig({
 			],
 		}),
 	],
+	resolve: {
+		alias: [
+			// vue-contenteditable require()s vue, which would otherwise give the
+			// dev server a second copy of it and crash the journal
+			{ find: /^vue$/, replacement: 'vue/dist/vue.runtime.esm-bundler.js' },
+		],
+	},
 	optimizeDeps: {
 		include: ['@supabase/supabase-js'],
 		exclude: ['path'],

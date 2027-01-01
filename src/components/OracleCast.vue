@@ -4,11 +4,12 @@
 		button.btn.naked.back(@click="goBack") ←
 		span  Divining the Answer…
 	section.cast
-		.dyn.holding(v-if="cached.query")
+		.dyn.holding(v-if="cached.query" :class="{virtual}")
 			blockquote#query
 				h2 {{cached.query.trim()}}
 			transition(name="slide-fade" mode="out-in")
-				h3.center(v-if="cached.toss.length === 0")
+				LineStack(v-if="virtual" :toss="cached.toss")
+				h3.center(v-else-if="cached.toss.length === 0")
 					| Holding this question
 					br
 					| gently in mind
@@ -25,7 +26,7 @@
 						)
 						component( :is="lineIconByNumber(char)" )
 		.tossing
-			.field.toss
+			.field.toss(v-if="!virtual")
 				IconBase.abs.l(
 					size="48"
 					iconColor="var(--ink)"
@@ -52,19 +53,22 @@
 					viewBox="0 0 512 640")
 					IconCoin
 			transition(name="slide-fade" mode="out-in" appear)
-				button.btn.over.lg.go(
-					v-if="validToss"
-					@click="saveToss"
-					) Let's 卦 Gua
+				.gua-or-recast(v-if="validToss")
+					button.btn.over.lg.go(@click="saveToss") Let's 卦 Gua
+					button.btn.naked.skinny.recast(
+						type="button"
+						@click="fakeCoins"
+						) Cast again
 				.fake-coins(v-else)
 					button.btn.outline.over.flipper(
-						ref="flipper"
+						:class="{flipping}"
 						@click="fakeCoins"
 						) 🤸 Flip Coins Virtually 🪙
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, computed } from 'vue';
+import { defineComponent, ref, computed, nextTick, onBeforeUnmount } from 'vue';
+import LineStack from './LineStack.vue';
 import IconSix from '../icons/IconSix.vue';
 import IconSeven from '../icons/IconSeven.vue';
 import IconEight from '../icons/IconEight.vue';
@@ -73,13 +77,14 @@ import IconBase from '../icons/IconBase.vue';
 import IconCoin from '../icons/IconCoin.vue';
 import IconCoinFlip from '../icons/IconCoinFlip.vue';
 import { generateRandomToss } from '../utils/tosses';
-import { cached, cache } from '../store/cache';
+import { cached, cache, uncache } from '../store/cache';
 import VueScrollTo from 'vue-scrollto';
 import { symbolize, lineIconByNumber } from '../utils';
 
 export default defineComponent({
 	name: 'OracleCast',
 	components: {
+		LineStack,
 		IconSix,
 		IconSeven,
 		IconEight,
@@ -90,7 +95,10 @@ export default defineComponent({
 	},
 	setup() {
 		const noCoins = ref(false);
-		const flipper = ref<HTMLElement>();
+		const flipping = ref(false);
+		// virtual casts stack their lines instead of using the text input
+		const virtual = ref(false);
+		let typer: number | undefined;
 
 		const validToss = computed(() => {
 			// ensure that the toss is exactly six 6s, 7s, 8s, & 9s
@@ -103,27 +111,30 @@ export default defineComponent({
 			cache('step', 'response');
 		}
 
-		function flipFlipper(bit: boolean): void {
-			// console.log('flipper', flipper)
-			if (flipper.value) {
-				flipper.value.style.animationPlayState = bit ? 'running' : 'paused';
-				flipper.value.style.animationDelay = '618ms';
-			}
-		}
-
 		function fakeCoins() {
+			// one cast at a time, starting from a clean slate
+			if (flipping.value) return;
+			cached.toss = '';
+			virtual.value = true;
+			nextTick(() => VueScrollTo.scrollTo('.cast'));
 			const fakeFlips = generateRandomToss().toString().split('');
 			let i = 0;
-			flipFlipper(true);
-			const typer = setInterval(() => {
+			flipping.value = true;
+			typer = window.setInterval(() => {
 				cached.toss += fakeFlips[i];
 				i++;
 				if (i === fakeFlips.length) {
-					flipFlipper(false);
-					clearInterval(typer);
+					stopFlipping();
 				}
 			}, 1618);
 		}
+
+		function stopFlipping() {
+			flipping.value = false;
+			window.clearInterval(typer);
+		}
+
+		onBeforeUnmount(stopFlipping);
 
 		function getLineName(char: string): string {
 			switch (char) {
@@ -147,12 +158,13 @@ export default defineComponent({
 
 		function goBack() {
 			cache('step', 'query');
-			cache('toss', '');
+			uncache('toss');
 		}
 
 		return {
 			cached,
-			flipper,
+			flipping,
+			virtual,
 			noCoins,
 			saveToss,
 			symbolize,
@@ -198,6 +210,19 @@ h2 {
 	width: 8ch;
 }
 
+/* leave small screens room for the stacked lines and the buttons */
+@media (max-width: 27rem) {
+	.virtual h2 {
+		font-size: 1.25rem;
+		margin: 0;
+	}
+}
+
+.recast {
+	display: block;
+	text-decoration: underline;
+}
+
 .line {
 	height: 3em;
 	width: 1em;
@@ -240,6 +265,11 @@ h2 {
 	animation-duration: var(--2beat);
 	line-height: 1;
 	/* padding: 1em; */
+}
+
+.flipper.flipping {
+	animation-play-state: running;
+	animation-delay: 618ms;
 }
 
 @keyframes flipper {

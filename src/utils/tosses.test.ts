@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseTossToBinary, generateRandomToss } from './tosses';
+import { parseTossToBinary, generateRandomToss, getTossedLine } from './tosses';
 
 describe('Tosses Utility', () => {
 	describe('parseTossToBinary', () => {
@@ -83,6 +83,28 @@ describe('Tosses Utility', () => {
 			// Second: 100110 → 0b100110
 			expect(result[0]).toBe('0b101010');
 			expect(result[1]).toBe('0b100110');
+		});
+	});
+
+	describe('getTossedLine', () => {
+		it('should count positions from the bottom line up', () => {
+			// top line is an old yang, bottom line is an old yin
+			const toss = '978786';
+			expect([1, 2, 3, 4, 5, 6].map(pos => getTossedLine(toss, pos)).join('')).toBe('687879');
+		});
+
+		it('should agree with the hexagram binary about which line changed', () => {
+			// only line 1 changes: 24 Return (0b000001) becomes 2 (0b000000)
+			const toss = '888889';
+			expect(parseTossToBinary(toss)).toEqual(['0b000001', '0b000000']);
+			expect(getTossedLine(toss, 1)).toBe('9');
+			expect(getTossedLine(toss, 6)).toBe('8');
+		});
+
+		it('should return an empty string when there is no such line', () => {
+			expect(getTossedLine('', 1)).toBe('');
+			// hexagrams 1 and 2 have a seventh text for when all lines change
+			expect(getTossedLine('999999', 7)).toBe('');
 		});
 	});
 

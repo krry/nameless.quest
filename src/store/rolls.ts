@@ -7,13 +7,13 @@ export const cachedRoll = ref<Roll | null>();
 export const activeRolls = ref<Roll[]>([]);
 
 // Storage key for rolls
-const getRollsStorageKey = (): string => {
-	return `nameless_rolls_${userProfile.uid}`;
+const getRollsStorageKey = (uid = userProfile.uid): string => {
+	return `nameless_rolls_${uid}`;
 };
 
 // Helper to load rolls from localStorage
-function loadRollsFromStorage(): Roll[] {
-	const key = getRollsStorageKey();
+function loadRollsFromStorage(uid = userProfile.uid): Roll[] {
+	const key = getRollsStorageKey(uid);
 	const stored = localStorage.getItem(key);
 	if (stored) {
 		try {
@@ -130,6 +130,21 @@ export async function deleteRoll(docId: string): Promise<void> {
 	activeRolls.value = filtered;
 	console.log('deleted roll', docId);
 	cfg.loading = false;
+}
+
+// Bring along the rolls of a previous uid, e.g. those cast before giving a secret phrase
+export async function adoptRolls(fromUid: string): Promise<void> {
+	if (!fromUid || fromUid === userProfile.uid) return;
+
+	const rolls = loadRollsFromStorage();
+	const known = new Set(rolls.map(r => r.id));
+	const adopted = loadRollsFromStorage(fromUid)
+		.filter(r => !known.has(r.id))
+		.map(r => ({ ...r, user_id: userProfile.uid }));
+
+	if (adopted.length > 0) saveRollsToStorage([...rolls, ...adopted]);
+	localStorage.removeItem(getRollsStorageKey(fromUid));
+	await getRolls();
 }
 
 // Helper to generate a unique roll ID

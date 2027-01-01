@@ -6,7 +6,7 @@ transition(name="fade")
 		NamePromptModal(
 			:isVisible="showNamePrompt"
 			@name-submitted="handleNameSubmitted"
-			@modal-closed="showNamePrompt = false"
+			@modal-closed="handleModalClosed"
 		)
 		Spinnable.mrg.mrg2.t
 			IconBase(viewBox="0 0 1000 1250" size="128" iconColor="var(--ink)")
@@ -66,7 +66,7 @@ import { defineComponent, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
 import { cfg, set } from '../store';
 import { activeRolls, getRolls, deleteRoll, updateRoll } from '../store/rolls';
-import { userProfile, hasUserProfile, setUserName } from '../store/userProfile';
+import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
 import { useHexagrams } from '../composables/hexagrams';
 import Page from '../components/Page.vue';
@@ -94,6 +94,9 @@ const rollMomentToDate = (roll: Roll): string => {
 	const date = new Date(roll.moment);
 	return date.toDateString();
 };
+
+// once dismissed, don't ask again until the next page load
+let promptDismissed = false;
 
 export default defineComponent({
 	name: 'JournalPage',
@@ -125,7 +128,7 @@ export default defineComponent({
 			getEnglishNameByBin,
 		} = useHexagrams();
 		const rolls = ref<Roll[]>();
-		const showNamePrompt = ref(!hasUserProfile());
+		const showNamePrompt = ref(!hasChosenName() && !promptDismissed);
 
 		// Load rolls when journal page shows
 		watchEffect(() => {
@@ -142,7 +145,8 @@ export default defineComponent({
 		}
 
 		function handleModalClosed() {
-			// Modal closed, name is already saved via the store
+			promptDismissed = true;
+			showNamePrompt.value = false;
 		}
 
 		function saveName(name: string) {
@@ -192,9 +196,10 @@ export default defineComponent({
 	background-color: var(--silk);
 }
 
-h1.head, .username {
-    line-height: var(--leading);
-    margin-bottom: 1rem;
+h1.head,
+.username {
+	line-height: var(--leading);
+	margin-bottom: 1rem;
 }
 
 .username {

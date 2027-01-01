@@ -62,6 +62,14 @@ export const parseTossToBinary = (toss: string): string[] => {
 	return lots;
 };
 
+/**
+ * A saved toss reads from the top line down (654321), like a hexagram's binary,
+ * whereas lines are numbered from the bottom up. Position 1 is the last char.
+ */
+export const getTossedLine = (toss: string, position: number): string => {
+	return toss.charAt(toss.length - position);
+};
+
 const yarrowOdds = {
 	6: 0.0625,
 	7: 0.3125,

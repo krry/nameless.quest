@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { userProfile, setUserName, hasUserProfile, resetUserProfile } from './userProfile';
+import {
+	userProfile,
+	setUserName,
+	hasUserProfile,
+	hasChosenName,
+	resetUserProfile,
+} from './userProfile';
 
 describe('UserProfile Store', () => {
 	beforeEach(() => {
@@ -12,10 +18,10 @@ describe('UserProfile Store', () => {
 		localStorage.clear();
 	});
 
-	it('should initialize with empty name on first visit', () => {
+	it('should initialize with the default name on first visit', () => {
 		const profile = userProfile;
 		expect(profile.uid).toBeTruthy();
-		expect(profile.name).toBe('');
+		expect(profile.name).toBe('Who');
 	});
 
 	it('should save user name to localStorage', () => {
@@ -37,12 +43,21 @@ describe('UserProfile Store', () => {
 		expect(hasUserProfile()).toBe(true);
 	});
 
+	it('should know a chosen name from the default one', () => {
+		resetUserProfile();
+		expect(hasUserProfile()).toBe(true);
+		expect(hasChosenName()).toBe(false);
+
+		setUserName('Bob');
+		expect(hasChosenName()).toBe(true);
+	});
+
 	it('should reset user profile on resetUserProfile', () => {
 		setUserName('Charlie');
 		expect(userProfile.name).toBe('Charlie');
 
 		resetUserProfile();
-		expect(userProfile.name).toBe('');
+		expect(userProfile.name).toBe('Who');
 		expect(userProfile.uid).toBeTruthy();
 	});
 
