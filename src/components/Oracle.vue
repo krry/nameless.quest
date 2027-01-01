@@ -1,7 +1,7 @@
 <template lang="pug">
 transition(name="fade")
 	Waiter(v-if="cfg.loading")
-Page.query
+Page.query(:class="{wide: cached.oracle === 'tarot' && ['turn', 'response'].includes(cached.step)}")
 	Spinnable.mrg.mrg2.t
 		IconBase(size="96" viewBox="0 0 100 100" iconColor="var(--ink)")
 			IconMiracle

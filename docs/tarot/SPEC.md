@@ -94,9 +94,16 @@ A deck's cards are shown in the order of its file. The heading for each suit com
 - Each card has an even chance of landing upside down.
 - The shuffle happens once, when the guest stops the deck. The cards are dealt face down and cached with their deck and moment, so leaving and coming back finds the same cards, turned or not. They can be turned in any order.
 
+### Reading a spread
+
+Nothing on the page moves while cards are turned and read: the table keeps one height, and the cards are sized to fit in it (`src/composables/table.ts`).
+
+- **On a wide screen**, all the cards are on the left and the words for one of them are on the right, in a box that scrolls.
+- **On a phone** there are two views. One has every card in its place, face up or face down. The other has one card at a time, as large as will fit, on whichever side it was left: its back, its face or its words. Tap to turn a card over, tap it again to see it up close, and tap that for its words. Swipe or use the arrows to go between cards. Pinch in, or press _All the cards_, for the whole spread.
+
 ### Adding a spread
 
-Add it to the list in `src/composables/spreads.ts`, with a name, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Tried with a stand-in of ten cards, one crossing another, which fits a 320px phone in four columns. Keep to four there, since names get cramped beyond that. The larger spreads, and what each place means, are in `SPREADS.md`.
+Add it to the list in `src/composables/spreads.ts`, with a hint, and a name, meaning, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Keep to four columns, since names get cramped beyond that on a 320px phone. The larger spreads, and where their places come from, are in `SPREADS.md`.
 
 ## The journal
 

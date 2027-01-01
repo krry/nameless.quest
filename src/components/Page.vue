@@ -129,6 +129,13 @@ main {
 	}
 }
 
+/* for what needs to be seen side by side */
+.wide .page {
+	@media (min-width: 64rem) {
+		max-width: min(76rem, 92vw);
+	}
+}
+
 @media (min-width: 36rem) and (min-height: 36rem) {
 	.login .page {
 		border-radius: 100%;
