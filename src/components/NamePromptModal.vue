@@ -35,7 +35,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue';
+import { defineComponent, ref, onMounted, watch } from 'vue';
 import { adoptRolls } from '../store/rolls';
 import { userProfile, setUserName, loginWithSecret } from '../store/userProfile';
 
@@ -56,12 +56,15 @@ export default defineComponent({
 		const inputSecret = ref('');
 		const inputRef = ref<HTMLInputElement | null>(null);
 
-		onMounted(() => {
-			// Auto-focus input when modal becomes visible
-			if (props.isVisible && inputRef.value) {
-				inputRef.value.focus();
-			}
-		});
+		// focus the name whenever the modal becomes visible
+		watch(
+			() => props.isVisible,
+			visible => {
+				if (visible) inputRef.value?.focus();
+			},
+			{ flush: 'post' }
+		);
+		onMounted(() => inputRef.value?.focus());
 
 		const handleSubmit = async () => {
 			const name = inputName.value.trim();

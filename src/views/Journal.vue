@@ -22,6 +22,10 @@ transition(name="fade")
 		h2 Conversations with the Oracle
 		.section(v-if="rolls && rolls.length < 10")
 			router-link.btn.lg.outline(:to="{name: 'oracle', params: {reset: 'true'}}") Start a new entry
+		//- signing out leaves an empty journal, so keep a way back in
+		p(v-if="canReopen")
+			button.btn.naked.skinny.reopen(type="button" @click="showNamePrompt = true")
+				| Kept a journal here before? Reopen it
 		.flex.row.wrap.mid.string(v-if="rolls && rolls.length > 0")
 			section.roll.rel(
 				v-for="roll in rolls"
@@ -62,7 +66,7 @@ transition(name="fade")
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watchEffect } from 'vue';
+import { computed, defineComponent, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
 import { cfg, set } from '../store';
 import { activeRolls, getRolls, deleteRoll, updateRoll } from '../store/rolls';
@@ -128,7 +132,6 @@ export default defineComponent({
 			getEnglishNameByBin,
 		} = useHexagrams();
 		const rolls = ref<Roll[]>();
-		const showNamePrompt = ref(!hasChosenName() && !promptDismissed);
 
 		// Load rolls when journal page shows
 		watchEffect(() => {
@@ -138,6 +141,12 @@ export default defineComponent({
 		});
 
 		watchEffect(() => (rolls.value = [...new Set(activeRolls.value.sort(laterDatesFirst))]));
+
+		// let newcomers look around: only ask their name once they've cast a reading
+		const showNamePrompt = ref(
+			!hasChosenName() && !promptDismissed && activeRolls.value.length > 0
+		);
+		const canReopen = computed(() => !hasChosenName() && activeRolls.value.length === 0);
 
 		function handleNameSubmitted(name: string) {
 			console.log('Name submitted:', name);
@@ -175,6 +184,7 @@ export default defineComponent({
 			rolls,
 			userProfile,
 			showNamePrompt,
+			canReopen,
 			symbolize,
 			updateRoll,
 			doubleCheckBeforeDeleteRoll,
@@ -194,6 +204,10 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .page.journal {
 	background-color: var(--silk);
+}
+
+.reopen {
+	text-decoration: underline;
 }
 
 h1.head,
