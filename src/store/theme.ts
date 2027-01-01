@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { defTheme } from '../schema';
 import { THEMES } from '../constants';
 import { cached, cache } from './cache';
@@ -35,10 +35,17 @@ function applyTheme(theme: string) {
 	console.log('applying theme to doc');
 	removeGroupOfClassesFromEl(doc, 'theme');
 	doc.classList.add(`theme-${theme}`);
-	doc.setAttribute('data-theme', theme);
+	doc.setAttribute('data-theme', deckTheme.value || theme);
 	cache('theme', theme);
 	return theme;
 }
+
+/** a deck of cards brings its own theme, and puts back the room's when it leaves */
+export const deckTheme = ref('');
+
+watch(deckTheme, theme =>
+	document.documentElement.setAttribute('data-theme', theme || activeTheme.value)
+);
 
 export function setTheme(title: string): void {
 	console.log('setting theme to', title);

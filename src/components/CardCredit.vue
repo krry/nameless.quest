@@ -1,37 +1,28 @@
 <template lang="pug">
-.credits
-	p.credit.font.sm.alcenter(v-for="credit in deck ? creditsFor(deck) : allCredits" :key="credit")
-		template(v-for="(part, index) in split(credit)" :key="index")
-			app-link(v-if="part.startsWith('http')" :to="part") {{ part.replace(/^https?:\/\/|\/$/g, '') }}
-			template(v-else) {{ part }}
+ul.ls
+	li(v-for="credit in credits" :key="credit")
+		p.font.alleft
+			template(v-for="(part, index) in split(credit)" :key="index")
+				AppLink._blank(v-if="part.to" :to="part.to") {{ part.text }}
+				template(v-else) {{ part.text }}
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue';
-import { Deck } from '../schema';
-import { allCredits, creditsFor } from '../composables/cards';
+import { defineComponent } from 'vue';
+import { credits } from '../composables/cards';
 import AppLink from './AppLink.vue';
 
 export default defineComponent({
 	name: 'CardCredit',
 	components: { AppLink },
-	props: {
-		// whose makers to thank, or every deck's when left out
-		deck: {
-			type: Object as PropType<Deck>,
-			default: undefined,
-		},
-	},
 	setup() {
-		// credits are plain text, so their addresses are picked out to be links
-		const split = (credit: string): string[] => credit.split(/(https?:\/\/[^\s)]+)/);
-		return { allCredits, creditsFor, split };
+		// credits are plain text, but for [links](https://like.this)
+		const split = (credit: string): { text: string; to?: string }[] =>
+			credit.split(/(\[[^\]]+\]\([^)]+\))/).map(part => {
+				const [, text, to] = part.match(/^\[(.+)\]\((.+)\)$/) ?? [];
+				return to ? { text, to } : { text: part };
+			});
+		return { credits, split };
 	},
 });
 </script>
-
-<style lang="postcss" scoped>
-.credit {
-	overflow-wrap: anywhere;
-}
-</style>

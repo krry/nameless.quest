@@ -23,6 +23,6 @@ export default {
 	name: website.longName,
 	scope: './',
 	short_name: website.shortName,
-	start_url: 'https://nameless.quest/?source=pwa',
+	start_url: '/?source=pwa',
 	theme_color: website.themeColor,
 };

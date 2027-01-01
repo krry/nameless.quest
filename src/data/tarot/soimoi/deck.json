@@ -7,7 +7,7 @@
 		[300, 450],
 		[800, 1200]
 	],
-	"credit": "\"Soimoi Tarot\" by Mike Koz (https://koz.tv/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Made with a generative image model. Resized for Nameless.",
+	"credit": "[Mike Koz](https://koz.tv/), for the Soimoi Tarot, made with a generative image model and shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized here.",
 	"cards": {
 		"fool": {
 			"number": "0",

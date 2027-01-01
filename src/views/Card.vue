@@ -1,5 +1,5 @@
 <template lang="pug">
-Page.font.center#card
+Page.font.center#card(:theme="card.deck.id")
 	nav.flex.btw.whole(aria-label="Other cards")
 		router-link.btn.naked.skinny(:to="linkToCard(prev)" :aria-label="'Previous: ' + prev.title") ⇜
 		router-link.btn.naked.skinny(:to="{ name: 'cards' }") All cards
@@ -8,7 +8,6 @@ Page.font.center#card
 	h1.font.xxl.name {{ card.title }}
 	p.printed.font.md.alcenter(v-if="printed") {{ printed }}
 	CardReading(:card="card")
-	CardCredit(:deck="card.deck")
 </template>
 
 <script lang="ts">
@@ -16,14 +15,13 @@ import { computed, defineComponent, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { Card } from '../schema';
 import { getCard, getNeighbours, linkToCard } from '../composables/cards';
-import CardCredit from '../components/CardCredit.vue';
 import CardImage from '../components/CardImage.vue';
 import CardReading from '../components/CardReading.vue';
 import Page from '../components/Page.vue';
 
 export default defineComponent({
 	name: 'CardPage',
-	components: { CardCredit, CardImage, CardReading, Page },
+	components: { CardImage, CardReading, Page },
 	props: {
 		id: {
 			type: String,

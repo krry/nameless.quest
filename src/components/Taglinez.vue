@@ -5,7 +5,7 @@ h2.tagline {{ tagline }}
 import { defineComponent, computed } from 'vue';
 import { getRandNode } from '../utils';
 
-const TAGLINES = ['A Paean to the I Ching', 'An Oracle for Millennials'];
+const TAGLINES = ['A Deck of Oracles', 'Divination for Doomscrollers', 'An Oracle for Millennials'];
 
 export default defineComponent({
 	name: 'TaglineGenerator',

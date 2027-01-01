@@ -3,7 +3,7 @@
 	p.message.text.lg.alcenter(v-if="card.message") {{ card.message }}
 	p.message.text.lg.alcenter(v-if="card.keywords.length") {{ card.keywords.join(', ') }}
 	section(v-for="side in sides" :key="side.name")
-		h2.font.lg {{ side.name }}
+		h2.font.lg(v-if="sides.length > 1") {{ side.name }}
 		p.text.md(v-if="side.lines.length === 1") {{ side.lines[0] }}
 		ul.text.md(v-else)
 			li(v-for="line in side.lines" :key="line") {{ line }}
@@ -12,7 +12,6 @@
 		summary.font.lg Fortune says…
 		ul.text.md
 			li(v-for="line in card.fortune" :key="line") {{ line }}
-	p.text.md.alcenter(v-if="!card.shadow.length") Upside down, it says much the same.
 </template>
 
 <script lang="ts">
@@ -29,11 +28,11 @@ export default defineComponent({
 		reversed: Boolean,
 	},
 	setup(props) {
-		// both sides are always there to read, a reversed card just leads with its shadow
+		// both sides are always there to read, a reversed card just leads with its second
 		const sides = computed(() => {
 			const both = [
-				{ name: 'Light', lines: props.card.light },
-				{ name: 'Shadow', lines: props.card.shadow },
+				{ name: props.card.sides[0], lines: props.card.light },
+				{ name: props.card.sides[1], lines: props.card.shadow },
 			].filter(side => side.lines.length);
 			return props.reversed ? both.reverse() : both;
 		});

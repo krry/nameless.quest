@@ -1,14 +1,14 @@
 <template lang="pug">
 transition(name="fade")
 	Waiter(v-if="cfg.loading")
-Page.query
+Page.query(:class="{wide: isDealt}" :theme="theme")
 	Spinnable.mrg.mrg2.t
 		IconBase(size="96" viewBox="0 0 100 100" iconColor="var(--ink)")
 			IconMiracle
 	transition(name="slide-fade" appear mode="out-in")
 		OracleDraw(v-if="cached.oracle === 'tarot' && cached.step === 'cast'")
 		OracleSpread(
-			v-else-if="cached.oracle === 'tarot' && ['turn', 'response'].includes(cached.step)"
+			v-else-if="isDealt"
 			@clear="startOver"
 			)
 		OracleCast(v-else-if="cached.step === 'cast'")
@@ -21,7 +21,8 @@ Page.query
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch } from 'vue';
+import { computed, defineComponent, ref, watch } from 'vue';
+import { deck } from '../composables/cards';
 import { cached } from '../store/cache';
 import { clearReading, mendDraw } from '../store/reading';
 import { cfg } from '../store';
@@ -61,6 +62,15 @@ export default defineComponent({
 		const help = ref();
 		const justCast = ref(false);
 
+		const isDealt = computed(
+			() => cached.oracle === 'tarot' && ['turn', 'response'].includes(cached.step)
+		);
+		// the cards bring their colours once they come out
+		const theme = computed(() => {
+			if (isDealt.value) return cached.deck;
+			return cached.oracle === 'tarot' && cached.step === 'cast' ? deck.value.id : '';
+		});
+
 		// tells a new reading from one we're coming back to
 		watch(
 			() => cached.step,
@@ -74,7 +84,9 @@ export default defineComponent({
 			cfg,
 			help,
 			cached,
+			isDealt,
 			justCast,
+			theme,
 			startOver: clearReading,
 		};
 	},

@@ -1,0 +1,28 @@
+/*
+MARSEILLE palette
+from the back, white paper and cobalt dots. From the faces, black ink and red
+*/
+[data-theme='marseille'] {
+	--theme-icons: '⚜️🃏';
+	--pip: '⚜️';
+	--paper: #fdfdfb;
+	--silk: rgb(255 255 253 / 97%);
+	--ground: #e9edf8;
+	--ink: #1c1a17;
+	--link: #3a509c;
+	--flair: #a3222a;
+	--pencil: rgb(58 80 156 / 35%);
+	--dust: rgb(58 80 156 / 65%);
+	--good: #235b38;
+	--bad: #a3222a;
+	--glow: rgb(58 80 156 / 70%);
+	--shade: rgb(91 114 181 / 35%);
+	--focus-glow: 0 0 0 2px #1c1a17, 0 0 0 10px #fdfdfb, 0 0 0 12px #5b72b5;
+	--inglow: inset 0 0 0 1px #1c1a17, inset 0 0 0 4px #fdfdfb, inset 0 0 0 6px #5b72b5;
+	--border-style: solid;
+
+	main.desk {
+		background-image: url('/bg/decks/marseille.svg');
+		background-size: cover;
+	}
+}

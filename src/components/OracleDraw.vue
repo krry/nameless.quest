@@ -7,14 +7,17 @@
 		blockquote
 			h2 {{ cached.query.trim() }}
 		.choose(v-if="!spread")
-			h3.center How many cards?
+			h3.center Choose a spread
 			button.btn.outline(
 				v-for="choice in spreads"
 				:key="choice.id"
 				type="button"
 				@click="cache('spread', choice.id)"
-				) {{ choice.name }}
-				small(v-if="[2, 3].includes(choice.places.length)") {{ choice.places.map(place => place.name).join(', ') }}
+				)
+				span.count {{ choice.places.length }}
+				span.what
+					| {{ choice.name }}
+					small {{ choice.hint }}
 		.shuffle(v-else)
 			h3.center
 				| Holding this question
@@ -97,7 +100,20 @@ h2 {
 }
 
 .choose .btn {
-	margin: 0.5rem;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
+	max-width: 24rem;
+	margin: 0.5rem auto;
+	text-align: left;
+}
+
+.choose .count {
+	flex: none;
+	width: 2rem;
+	font-size: 1.5rem;
+	text-align: center;
 }
 
 .choose small {

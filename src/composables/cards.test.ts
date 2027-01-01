@@ -1,11 +1,10 @@
 import { existsSync } from 'fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Card } from '../schema';
-import { cfg } from '../store';
 import {
-	allCredits,
 	cards,
-	creditsFor,
+	chooseDeck,
+	credits,
 	deck,
 	getCard,
 	getNeighbours,
@@ -73,12 +72,11 @@ describe('the cards', () => {
 });
 
 describe('the Soimoi deck', () => {
-	const choose = (soimoi: boolean) => (cfg.soimoi = soimoi);
-	afterEach(() => choose(false));
+	afterEach(() => chooseDeck('marseille'));
 
 	it('has the same cards as the Marseille, with every side of their meanings', () => {
 		const marseille = cards.value.map(card => card.id).sort();
-		choose(true);
+		chooseDeck('soimoi');
 		expect(cards.value.map(card => card.id).sort()).toEqual(marseille);
 		const bare = cards.value.filter(card =>
 			[card.title, card.keywords, card.light, card.shadow, card.fortune].some(it => !it?.length)
@@ -87,7 +85,7 @@ describe('the Soimoi deck', () => {
 	});
 
 	it('has every size of every picture, and of the back', () => {
-		choose(true);
+		chooseDeck('soimoi');
 		const images = [deck.value.back, ...cards.value.map(card => card.image)];
 		const files = images.flatMap(image =>
 			deck.value.sizes.map(([width]) => `public${image}-${width}.webp`)
@@ -96,21 +94,20 @@ describe('the Soimoi deck', () => {
 		expect(files.filter(file => !existsSync(file))).toEqual([]);
 	});
 
-	it('brings its own numbers, titles, words and credits', () => {
+	it('brings its own numbers, titles and words', () => {
 		const drawn = { card: 'hierophant', reversed: true };
 		expect(titleCard(drawn)).toBe('The Pope, reversed');
-		choose(true);
+		chooseDeck('soimoi');
 		expect(titleCard(drawn)).toBe('The Hierophant, reversed');
 		expect(getCard('strength')?.number).toBe('VIII');
 		expect(getCard('justice')?.number).toBe('XI');
 		expect(suits.value.map(({ name }) => name)).toContain('Pentacles');
-		expect(creditsFor(deck.value).join()).toMatch(/Mike Koz.*McElroy/);
 	});
 
 	it('keeps a reading in the deck it was drawn from, whichever is in use', () => {
 		const drawn = { card: 'ace-of-coins', reversed: false };
 		expect(titleCard(drawn, 'soimoi')).toBe('Ace of Pentacles');
-		choose(true);
+		chooseDeck('soimoi');
 		expect(titleCard(drawn, 'marseille')).toBe('Ace of Coins');
 		const card = getCard('king-of-coins', 'marseille') as Card;
 		expect(getNeighbours(card).next.title).toBe('The Magician');
@@ -118,7 +115,36 @@ describe('the Soimoi deck', () => {
 		expect(linkToCard(getCard('fool') as Card)).toMatchObject({ query: {} });
 	});
 
-	it('thanks the makers of both decks, whichever is in use', () => {
-		expect(allCredits).toHaveLength(4);
+	it('thanks the makers of every deck, whichever is in use', () => {
+		expect(credits).toHaveLength(6);
+		// both licences ask for a name, a link and the licence itself
+		expect(credits.join()).toMatch(/Ben-Dov.*cbdtarot\.com.*by-nc-sa\/3\.0/);
+		expect(credits.join()).toMatch(/Mike Koz.*koz\.tv.*by\/4\.0/);
+	});
+});
+
+describe('the Smith-Waite deck', () => {
+	beforeEach(() => chooseDeck('smith-waite'));
+	afterEach(() => chooseDeck('marseille'));
+
+	it('has the same cards as the Marseille, each with both of its sides', () => {
+		const ids = cards.value.map(card => card.id).sort();
+		expect(cards.value.filter(card => !card.light[0] || !card.shadow[0])).toEqual([]);
+		chooseDeck('marseille');
+		expect(ids).toEqual(cards.value.map(card => card.id).sort());
+	});
+
+	it('has every size of every picture, and of the back', () => {
+		const images = [deck.value.back, ...cards.value.map(card => card.image)];
+		const files = images.flatMap(image =>
+			deck.value.sizes.map(([width]) => `public${image}-${width}.webp`)
+		);
+		expect(files.filter(file => !existsSync(file))).toEqual([]);
+	});
+
+	it('speaks of upright and reversed, as Waite does', () => {
+		expect(getCard('empress')).toMatchObject({ sides: ['Upright', 'Reversed'], number: 'III' });
+		expect(getCard('empress')?.shadow[0]).toMatch(/^Light, truth/);
+		expect(getCard('fool', 'marseille')?.sides).toEqual(['Light', 'Shadow']);
 	});
 });

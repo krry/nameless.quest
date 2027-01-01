@@ -1,7 +1,7 @@
 {
 	"name": "nameless-yi-jing",
 	"version": "0.6.13",
-	"description": "An interactive, graphic resource for and paean to 易經 (Yìjīng, and often I Ching) the Classic Book of Changes, wherein one can see the glorious symmetries of the perfect Octals, decode the binary of the hexagrams, pronounce the Pinyin, and peruse scholarly interpretations.",
+	"description": "A deck of oracles for the browser: cast the I Ching, draw tarot cards, and keep a journal of what they say.",
 	"license": "MIT",
 	"main": "main.ts",
 	"repository": {
@@ -70,7 +70,6 @@
 		"@vuedx/typecheck": "^0.7.4",
 		"@vuedx/typescript-plugin-vue": "^0.7.4",
 		"@vueuse/core": "^6.8.0",
-		"@vueuse/head": "^0.6.0",
 		"browserslist": "^4.17.6",
 		"commitizen": "^4.2.4",
 		"cz-conventional-changelog": "^3.3.0",

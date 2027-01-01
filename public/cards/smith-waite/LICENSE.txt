@@ -1,0 +1,7 @@
+Tarot cards drawn by Pamela Colman Smith for A. E. Waite, published by Rider,
+London, 1909. In the public domain.
+
+Scans: https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)
+Back: scanned by Saskia Jansen, Wikimedia Commons
+By way of: https://github.com/mixvlad/TarotCards/tree/main/tarot/rider-waite
+Changes: resized to 300px and 720px wide, and converted to WebP.
