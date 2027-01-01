@@ -16,7 +16,7 @@ img.card-image(
 <script lang="ts">
 import { computed, defineComponent, PropType } from 'vue';
 import { Card } from '../schema';
-import { deck, getPicture, titleCard } from '../composables/cards';
+import { getPicture } from '../composables/cards';
 
 export default defineComponent({
 	name: 'CardImage',
@@ -25,6 +25,7 @@ export default defineComponent({
 			type: Object as PropType<Card>,
 			required: true,
 		},
+		facedown: Boolean,
 		reversed: Boolean,
 		lazy: Boolean,
 		// how wide it will be shown, for the browser to pick a file by
@@ -34,10 +35,15 @@ export default defineComponent({
 		},
 	},
 	setup(props) {
-		const picture = computed(() => getPicture(props.card.image, deck.value.sizes));
+		const picture = computed(() =>
+			getPicture(props.facedown ? props.card.deck.back : props.card.image, props.card.deck.sizes)
+		);
 		// never larger than the picture itself, nor than reads well on a page
 		const widest = computed(() => Math.min(picture.value.width, 384));
-		const alt = computed(() => titleCard({ card: props.card.id, reversed: props.reversed }));
+		const alt = computed(() => {
+			if (props.facedown) return 'A card, face down';
+			return props.reversed ? `${props.card.title}, reversed` : props.card.title;
+		});
 		return { alt, picture, widest };
 	},
 });

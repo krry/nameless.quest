@@ -37,16 +37,19 @@
                 placeholder='"How do I choose?"'
                 :rows="1"
                 pattern="\?$"
-                @keydown.meta.enter.exact="askTheOracle"
-                @keydown.ctrl.enter.exact="askTheOracle"
-                @keyup.enter.exact.prevent.stop.capture="askTheOracle"
+                @keydown.meta.enter.exact="askTheOracle()"
+                @keydown.ctrl.enter.exact="askTheOracle()"
+                @keyup.enter.exact.prevent.stop.capture="askTheOracle()"
                 :class="{invalid: invalidQuery}"
                 )
             transition(name="slide-fade" appear)
-                button.btn.action.right.text.thicc(type="button" @click="askTheOracle" :disabled="!cached.query.trim()")
+                button.btn.action.right.text.thicc(type="button" @click="askTheOracle()" :disabled="!cached.query.trim()")
                     IconBase(size="36" viewBox="0 0 1000 1125")
                         IconCrystalBall
                     |  Ask Yī
+            transition(name="slide-fade" appear)
+                button.btn.outline.action.right.text.thicc(type="button" @click="askTheOracle('tarot')" :disabled="!cached.query.trim()")
+                    | 🎴 Draw cards
             transition(name="slide-fade" appear)
                 label.validation.mrg.mrg1.t(
                     v-if="invalidQuery"
@@ -55,7 +58,7 @@
 
 <script lang="ts">
 import { defineComponent, reactive, toRefs } from 'vue';
-import { cached, cache } from '../store/cache';
+import { cached, cache, uncache } from '../store/cache';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import IconBase from '../icons/IconBase.vue';
@@ -76,9 +79,11 @@ export default defineComponent({
 			curious: false,
 		});
 
-		function askTheOracle() {
+		function askTheOracle(oracle?: 'tarot') {
 			if (cached.query.length > 0 && cached.query.substr(-2).includes('?')) {
 				cache('query', cached.query);
+				if (oracle) cache('oracle', oracle);
+				else uncache('oracle');
 				cache('step', 'cast');
 			} else {
 				rx.invalidQuery = true;

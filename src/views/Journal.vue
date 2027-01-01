@@ -33,8 +33,13 @@ transition(name="fade")
 				blockquote.query.mrg0
 					h2 {{ roll.query }}
 					ol.draw.font.lg(v-if="roll.oracle === 'tarot'")
-						li(v-for="drawn in roll.draw" :key="drawn.card")
-							router-link.btn.naked.skinny(:to="{ name: 'card', params: { id: drawn.card } }") {{ titleCard(drawn) }}
+						li(v-for="(drawn, index) in roll.draw" :key="drawn.card")
+							small.position(v-if="roll.draw.length > 1") {{ getSpread(roll.spread)?.places[index]?.name }}
+							router-link.btn.naked.skinny(
+								v-if="getCard(drawn.card, roll.deck)"
+								:to="linkToCard(getCard(drawn.card, roll.deck))"
+								) {{ titleCard(drawn, roll.deck) }}
+							span(v-else) {{ titleCard(drawn) }}
 					template(v-else)
 						h3.x2l.font {{ roll.toss }}
 						.lines.whole.font.alcenter.mrg.mrgs.y
@@ -83,7 +88,8 @@ import { isOpen, openReading, clearReading } from '../store/reading';
 import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
 import { userProfile, hasChosenName, setUserName } from '../store/userProfile';
 import { parseTossToBinary } from '../utils/tosses';
-import { titleCard } from '../composables/cards';
+import { getCard, linkToCard, titleCard } from '../composables/cards';
+import { getSpread } from '../composables/spreads';
 import { useHexagrams } from '../composables/hexagrams';
 import Page from '../components/Page.vue';
 import NamePromptModal from '../components/NamePromptModal.vue';
@@ -211,6 +217,9 @@ export default defineComponent({
 			userProfile,
 			showNamePrompt,
 			symbolize,
+			getCard,
+			getSpread,
+			linkToCard,
 			titleCard,
 			updateRoll,
 			deleted,
@@ -273,6 +282,14 @@ ol.draw {
 		padding: 0;
 		line-height: 1.2;
 		text-align: center;
+	}
+
+	.position {
+		display: block;
+	}
+
+	.btn {
+		margin: 0;
 	}
 }
 

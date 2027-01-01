@@ -1,15 +1,17 @@
 import { existsSync } from 'fs';
 import { afterEach, describe, expect, it } from 'vitest';
+import { Card } from '../schema';
 import { cfg } from '../store';
 import {
 	allCredits,
 	cards,
-	credits,
+	creditsFor,
 	deck,
 	getCard,
 	getNeighbours,
 	getPicture,
 	suits,
+	linkToCard,
 	titleCard,
 } from './cards';
 
@@ -47,8 +49,8 @@ describe('the cards', () => {
 	});
 
 	it('goes round at the ends', () => {
-		expect(getNeighbours('magician').prev.id).toBe('king-of-coins');
-		expect(getNeighbours('king-of-coins').next.id).toBe('magician');
+		expect(getNeighbours(getCard('magician') as Card).prev.id).toBe('king-of-coins');
+		expect(getNeighbours(getCard('king-of-coins') as Card).next.id).toBe('magician');
 	});
 
 	it('names a drawn card, and says when it is reversed', () => {
@@ -102,7 +104,18 @@ describe('the Soimoi deck', () => {
 		expect(getCard('strength')?.number).toBe('VIII');
 		expect(getCard('justice')?.number).toBe('XI');
 		expect(suits.value.map(({ name }) => name)).toContain('Pentacles');
-		expect(credits.value.join()).toMatch(/Mike Koz.*McElroy/);
+		expect(creditsFor(deck.value).join()).toMatch(/Mike Koz.*McElroy/);
+	});
+
+	it('keeps a reading in the deck it was drawn from, whichever is in use', () => {
+		const drawn = { card: 'ace-of-coins', reversed: false };
+		expect(titleCard(drawn, 'soimoi')).toBe('Ace of Pentacles');
+		choose(true);
+		expect(titleCard(drawn, 'marseille')).toBe('Ace of Coins');
+		const card = getCard('king-of-coins', 'marseille') as Card;
+		expect(getNeighbours(card).next.title).toBe('The Magician');
+		expect(linkToCard(card)).toMatchObject({ query: { deck: 'marseille' } });
+		expect(linkToCard(getCard('fool') as Card)).toMatchObject({ query: {} });
 	});
 
 	it('thanks the makers of both decks, whichever is in use', () => {

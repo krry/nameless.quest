@@ -1,6 +1,6 @@
 # Tarot in Nameless
 
-Status: draft for discussion. Nothing here is built yet.
+Status: steps 1 to 3 are built. See the order of work below.
 
 Nameless becomes a house with two oracles. Both answer the same question, in the same place, and write to the same journal. Yì stays as it is.
 
@@ -19,7 +19,7 @@ Coming back to the Oracle mid-draw resumes it, as it does mid-cast.
 | In                                                    | Later                                             |
 | ----------------------------------------------------- | ------------------------------------------------- |
 | Two decks of 78 cards, chosen in Config               | More decks                                        |
-| One-card and three-card spreads                       | Celtic Cross and others                           |
+| One-card and three-card spreads                       | Celtic Cross and others, up to ten cards or more  |
 | Drawing on screen                                     | Entering a draw from a deck in the hand           |
 | Reversed cards, with a Config switch to turn them off | A choice of translator or author for the meanings |
 | A page for each card, and a grid of them all          | Links between cards and hexagrams                 |
@@ -69,7 +69,14 @@ interface CardWords {
 interface Spread {
 	id: string;
 	name: string;
-	positions: string[]; // ['Past', 'Present', 'Future']
+	places: Place[]; // cards are dealt in this order
+}
+
+interface Place {
+	name: string; // 'Past'
+	column: number; // from 1
+	row: number; // from 1
+	crossing?: boolean; // lies sideways over the card already there
 }
 ```
 
@@ -85,16 +92,24 @@ A deck's cards are shown in the order of its file. The heading for each suit com
 
 - Shuffle all 78 with Fisher-Yates, using `crypto.getRandomValues`, and deal from the top. No card can appear twice in a reading.
 - When reversals are on, each card has an even chance of landing upside down.
+- The shuffle happens once, when the guest stops the deck. The cards are dealt face down and cached with their deck and moment, so leaving and coming back finds the same cards, turned or not. They can be turned in any order.
+
+### Adding a spread
+
+Add it to the list in `src/composables/spreads.ts`, with a name, column and row for each place. Nothing else has to change: choosing, dealing, turning, the journal and resuming all follow it. Tried with a stand-in of ten cards, one crossing another, which fits a 320px phone in four columns. Keep to four there, since names get cramped beyond that. The real Celtic Cross and the other larger spreads still need their research: which ones, and what each place means.
 
 ## The journal
 
-`Roll` is built around a six-digit toss. It gains three optional fields, so old entries stay valid untouched:
+`Roll` is built around a six-digit toss. It gains four optional fields, so old entries stay valid untouched:
 
 ```ts
 oracle?: 'yi' | 'tarot'; // missing means 'yi'
 spread?: string;
 draw?: { card: string; reversed: boolean }[];
+deck?: string;
 ```
+
+A reading keeps the deck it was drawn from. Changing decks in Config leaves old readings as they were, and their links open the card in its own deck.
 
 Places in today's code that assume a toss and have to change:
 
@@ -195,7 +210,7 @@ Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
 2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits show on both pages.
-3. The draw: choice of oracle, spreads, shuffle and reading.
+3. The draw: choice of oracle, spreads, shuffle and reading. Reversals are on until step 4 brings the switch.
 4. Config switch for reversals, credits in Gratitude, and a word about tarot in About.
 
 ## Done when

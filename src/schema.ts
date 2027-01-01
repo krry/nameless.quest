@@ -109,7 +109,22 @@ export interface CardMeaning {
 
 export interface Card extends DeckCard, CardMeaning {
 	id: string;
+	deck: Deck;
 	suit?: Suit; // trumps have none
+}
+
+export interface Spread {
+	id: string;
+	name: string;
+	places: Place[];
+}
+
+/** where a card sits in a spread, and what it speaks of */
+export interface Place {
+	name: string;
+	column: number; // from 1
+	row: number; // from 1
+	crossing?: boolean; // lies sideways over the card already there
 }
 
 export interface DrawnCard {
@@ -125,6 +140,7 @@ export interface Roll {
 	oracle?: 'yi' | 'tarot'; // missing means 'yi'
 	spread?: string;
 	draw?: DrawnCard[];
+	deck?: string; // the id of the deck it was drawn from
 	notes?: string;
 	moment: string; // ISO 8601 timestamp
 	created_at?: string; // ISO 8601 timestamp

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cache, cached } from './cache';
-import { clearReading, isOpen, openReading, sameReading } from './reading';
+import { clearReading, isOpen, mendDraw, openReading, sameReading } from './reading';
 
-vi.mock('.', () => ({ set: vi.fn() }));
+vi.mock('.', () => ({ set: vi.fn(), cfg: {} }));
 
 const cast = { query: 'Who?', toss: '678987', moment: '2027-01-01T00:00:00.000Z' };
 const drawn = {
@@ -12,7 +12,7 @@ const drawn = {
 	oracle: 'tarot' as const,
 	spread: 'three',
 	draw: [
-		{ card: 'the-fool', reversed: false },
+		{ card: 'fool', reversed: false },
 		{ card: 'ace-of-cups', reversed: true },
 	],
 };
@@ -62,5 +62,25 @@ describe('the reading in progress', () => {
 		openReading(drawn);
 		cache('draw', '{oops');
 		expect(isOpen(drawn)).toBe(false);
+	});
+
+	it('draws again when what was drawn is unreadable, and only then', () => {
+		openReading(drawn);
+		mendDraw();
+		expect(cached.step).toBe('response');
+		cache('draw', JSON.stringify([{ card: 'the-joker', reversed: false }]));
+		mendDraw();
+		expect(cached.step).toBe('cast');
+		openReading(cast);
+		mendDraw();
+		expect(cached.step).toBe('response');
+	});
+
+	it('forgets the deck and the turned cards when cleared', () => {
+		openReading({ ...drawn, deck: 'soimoi' });
+		cache('turned', '0,1');
+		expect(cached.deck).toBe('soimoi');
+		clearReading();
+		expect(cached.deck + cached.turned).toBe('');
 	});
 });

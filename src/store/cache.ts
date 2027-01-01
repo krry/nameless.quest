@@ -14,6 +14,7 @@ export const cached: { [key: string]: string } = reactive({
 	step: lsd('step'),
 	help: lsd('help'),
 	draw: lsd('draw'), // JSON
+	deck: lsd('deck'),
 	email: lsd('email'),
 	theme: lsd('theme'),
 	query: lsd('query'),
@@ -21,6 +22,7 @@ export const cached: { [key: string]: string } = reactive({
 	moment: lsd('moment'),
 	oracle: lsd('oracle'),
 	spread: lsd('spread'),
+	turned: lsd('turned'), // places in the spread turned over so far, like '0,2'
 	newRoll: lsd('newRoll'),
 });
 
