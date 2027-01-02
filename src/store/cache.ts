@@ -15,6 +15,7 @@ export const cached: { [key: string]: string } = reactive({
 	help: lsd('help'),
 	draw: lsd('draw'), // JSON
 	deck: lsd('deck'),
+	shown_deck: lsd('shown_deck'), // if a reading is being looked at in another deck
 	grid: lsd('grid'), // the last one looked at, 'changes' or 'cards'
 	email: lsd('email'),
 	theme: lsd('theme'),

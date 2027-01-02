@@ -75,7 +75,7 @@ import { getCard, fetchPicture, titleCard } from '../composables/cards';
 import { getSpread } from '../composables/spreads';
 import { fitCards, measure } from '../composables/table';
 import { cache, cached } from '../store/cache';
-import { parseDraw } from '../store/reading';
+import { parseDraw, readingDeck } from '../store/reading';
 import { addRoll } from '../store/rolls';
 import CardImage from './CardImage.vue';
 import CardTelling from './CardTelling.vue';
@@ -93,25 +93,30 @@ export default defineComponent({
 	setup() {
 		const draw = parseDraw(cached.draw);
 		const spread = getSpread(cached.spread);
-		const places = draw.map((drawn, index) => ({
-			...drawn,
-			card: getCard(drawn.card, cached.deck) as Card,
-			title: titleCard(drawn, cached.deck),
-			column: spread?.places[index]?.column ?? index + 1,
-			row: spread?.places[index]?.row ?? 1,
-			crossing: spread?.places[index]?.crossing,
-			meaning: spread?.places[index]?.meaning,
-			position: spread?.places[index]?.name ?? `Card ${index + 1}`,
-		}));
-		const columns = Math.max(...places.map(({ column }) => column));
-		const rows = Math.max(...places.map(({ row }) => row));
+		// stays as it was when the reading is cleared, so that the cards don't change as they fade out
+		const deckId = ref(readingDeck());
+		watch(readingDeck, id => (deckId.value = id || deckId.value));
+		const places = computed(() =>
+			draw.map((drawn, index) => ({
+				...drawn,
+				card: getCard(drawn.card, deckId.value) as Card,
+				title: titleCard(drawn, deckId.value),
+				column: spread?.places[index]?.column ?? index + 1,
+				row: spread?.places[index]?.row ?? 1,
+				crossing: spread?.places[index]?.crossing,
+				meaning: spread?.places[index]?.meaning,
+				position: spread?.places[index]?.name ?? `Card ${index + 1}`,
+			}))
+		);
+		const columns = Math.max(...places.value.map(({ column }) => column));
+		const rows = Math.max(...places.value.map(({ row }) => row));
 
 		// kept here as well, so that clearing the cache doesn't turn the cards back as they fade out
 		const { query } = cached;
 		const done = ref(cached.step === 'response');
 		const turned = cached.turned.split(',').filter(Boolean).map(Number);
 		const sides = ref<Side[]>(
-			places.map((_, index) => (done.value || turned.includes(index) ? Side.Face : Side.Back))
+			places.value.map((_, index) => (done.value || turned.includes(index) ? Side.Face : Side.Back))
 		);
 
 		// a wide screen has room for the words beside the cards. On a narrow one they are on the
@@ -119,7 +124,7 @@ export default defineComponent({
 		const isWide = useMediaQuery('(min-width: 64rem)');
 		const reading = ref<number | undefined>(done.value ? 0 : undefined);
 		const isSingle = ref(false);
-		const single = computed(() => !isWide.value && (isSingle.value || places.length === 1));
+		const single = computed(() => !isWide.value && (isSingle.value || places.value.length === 1));
 
 		const table = ref<HTMLElement>();
 		const singles = ref<HTMLElement>();
@@ -129,7 +134,7 @@ export default defineComponent({
 		const { height: room } = useElementSize(board);
 		const height = computed(() => (isWide.value ? room.value : tall.value));
 		const measures = computed(() => {
-			const [w, h] = places[0].card.deck.sizes[0];
+			const [w, h] = places.value[0].card.deck.sizes[0];
 			const layout = single.value
 				? { columns: 1, rows: 1, ratio: h / w }
 				: { columns, rows, ratio: h / w };
@@ -168,7 +173,7 @@ export default defineComponent({
 
 		function turn(index: number) {
 			sides.value[index] = Side.Face;
-			cache('turned', places.flatMap((_, i) => (sides.value[i] ? [i] : [])).join());
+			cache('turned', places.value.flatMap((_, i) => (sides.value[i] ? [i] : [])).join());
 			if (sides.value.includes(Side.Back)) return;
 			// saved as the last card turns, so starting over loses nothing
 			addRoll({
@@ -177,7 +182,7 @@ export default defineComponent({
 				toss: '',
 				oracle: 'tarot',
 				spread: cached.spread,
-				deck: cached.deck,
+				deck: cached.deck, // the one it was drawn from, whichever is showing
 				draw,
 			});
 			done.value = true;
@@ -219,7 +224,7 @@ export default defineComponent({
 		const pinched = ref(0); // how far apart the fingers began
 
 		function pinch(event: TouchEvent) {
-			if (event.touches.length !== 2 || isWide.value || places.length === 1) return;
+			if (event.touches.length !== 2 || isWide.value || places.value.length === 1) return;
 			if (event.cancelable) event.preventDefault();
 			const [a, b] = Array.from(event.touches);
 			const apart = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
@@ -263,26 +268,32 @@ export default defineComponent({
 
 		const fetchPictures = (size: string) =>
 			Promise.all(
-				places.map(({ card }) => {
+				places.value.map(({ card }) => {
 					const { image, ready } = fetchPicture(card, size);
 					pictures.push(image);
 					return ready;
 				})
 			);
 
-		// which files are wanted isn't known until the table has been measured
-		const stopWaiting = watch([width, height], async () => {
-			if (width.value <= 0 || height.value <= 0) return;
-			stopWaiting();
+		async function fetchAll() {
+			pictures.length = 0;
 			await fetchPictures(sizes.value); // what's on the table comes first
 			if (isWide.value) {
 				if (rows > 1) fetchPictures(closeup);
 			} else if (!single.value) {
-				const [w, h] = places[0].card.deck.sizes[0];
+				const [w, h] = places.value[0].card.deck.sizes[0];
 				const layout = { columns: 1, rows: 1, ratio: h / w };
 				fetchPictures(`${fitCards(width.value - 8, height.value - 8, layout)}px`);
 			}
+		}
+
+		// which files are wanted isn't known until the table has been measured
+		const stopWaiting = watch([width, height], () => {
+			if (width.value <= 0 || height.value <= 0) return;
+			stopWaiting();
+			fetchAll();
 		});
+		watch(deckId, fetchAll);
 
 		return {
 			board,

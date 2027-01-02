@@ -25,7 +25,7 @@ Page.query(:class="{wide: isDealt}" :theme="theme")
 import { computed, defineComponent, ref, watch } from 'vue';
 import { deck } from '../composables/cards';
 import { cached } from '../store/cache';
-import { clearReading, forgetAside, mendDraw, resumeReading } from '../store/reading';
+import { clearReading, forgetAside, mendDraw, readingDeck, resumeReading } from '../store/reading';
 import { cfg } from '../store';
 import Page from './Page.vue';
 import Waiter from './Waiter.vue';
@@ -68,7 +68,7 @@ export default defineComponent({
 		);
 		// the cards bring their colours once they come out
 		const theme = computed(() => {
-			if (isDealt.value) return cached.deck;
+			if (isDealt.value) return readingDeck();
 			return cached.oracle === 'tarot' && cached.step === 'cast' ? deck.value.id : '';
 		});
 
