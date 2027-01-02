@@ -72,3 +72,42 @@ only what a scribe had to hand: soot ink, cinnabar, malachite, ochre, and the sh
 		font-family: var(--font);
 	}
 }
+
+/* after dark it's the sheet that is soot, and the ink is pale */
+@media (prefers-color-scheme: dark) {
+	[data-theme='xuan'] {
+		--theme-icons: '📜🌙';
+		--brushed: #ecdfc2;
+		--paper: #211d19;
+		--silk: rgb(33 29 25 / 96%);
+		--ground: #15120f;
+		--ink: #e6d8b8;
+		--link: #ef8a70;
+		--flair: #f0785c;
+		--brand: #e2604a;
+		--pencil: rgb(230 205 160 / 25%);
+		--dust: rgb(230 205 160 / 70%);
+		--good: #93b583;
+		--bad: #f0785c;
+		--glow: rgb(214 184 132 / 50%);
+		--shade: rgb(0 0 0 / 50%);
+		--focus-glow: 0 0 0 0.5rem #3b2515, 0 0 0 0.625rem #120a05,
+			0 1rem 2.5rem 0.5rem rgb(0 0 0 / 70%);
+		--inglow: inset 0 0 0 0.25rem #3b2515, inset 0 0 0 0.3rem #120a05;
+
+		main.desk::before,
+		main.hexagrid::before {
+			background-image: url('/bg/xuan/mountains-wide-night.webp');
+
+			@media (orientation: portrait) {
+				background-image: url('/bg/xuan/mountains-tall-night.webp');
+			}
+		}
+
+		.page {
+			--roller: linear-gradient(#120a05, #4d321b 30%, #5f4126 42%, #3b2515 72%, #0e0804);
+
+			background-color: #26211c;
+		}
+	}
+}
