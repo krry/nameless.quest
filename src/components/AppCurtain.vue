@@ -2,7 +2,7 @@
 .curtain(:class="{drawn: cfg.curtain, away}" :style="{'--edge': edge === undefined ? undefined : edge + 'px'}")
 	.scrim(@click="curtain.close")
 	.hung
-		button.pull(
+		button.pull.glass(
 			ref="pull"
 			type="button"
 			aria-controls="curtain"
@@ -11,7 +11,7 @@
 			@click="curtain.toggle"
 			)
 			span.glyph
-		#curtain.cloth(@click="curtain.close")
+		#curtain.pane.glass(@click="curtain.close")
 			.lining
 				header#header
 					LogoBrand(direction="horiz" size="sm")
@@ -82,7 +82,7 @@ export default defineComponent({
 
 <style lang="postcss" scoped>
 .curtain {
-	--spare: 4rem; /* more cloth above the window, for when it drops too far and springs back */
+	--spare: 4rem; /* more glass above the window, for when it drops too far and springs back */
 
 	/* let go: a tug, then up it snaps */
 	--time: 0.42s;
@@ -150,45 +150,16 @@ export default defineComponent({
 	}
 }
 
-.cloth {
+.pane {
 	--screen: 100vh;
 
 	max-height: calc(var(--screen) + var(--spare) - var(--tab-dim));
-	padding: calc(var(--spare) + 0.5rem) 0 1.75rem;
+	padding: calc(var(--spare) + 0.5rem) 0 1.25rem;
 	overflow-x: hidden;
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	pointer-events: auto;
-	background-color: var(--ground);
-	/* hung a little way out from the window */
-	box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 35%), 0 0.75rem 1.5rem rgb(0 0 0 / 35%),
-		0 2rem 4rem rgb(0 0 0 / 30%);
-
-	/* stitches, the hem they hold, and folds that hang from the rail */
-	background-image: repeating-linear-gradient(
-			to right,
-			var(--dust) 0 0.375rem,
-			transparent 0 0.625rem
-		),
-		linear-gradient(to top, rgb(0 0 0 / 22%), rgb(0 0 0 / 8%) 0.75rem, transparent 0.8125rem),
-		linear-gradient(
-			to right,
-			rgb(0 0 0 / 13%),
-			transparent 28%,
-			rgb(255 255 255 / 5%) 48%,
-			transparent 66%,
-			rgb(0 0 0 / 13%)
-		),
-		linear-gradient(
-			to right,
-			rgb(0 0 0 / 7%),
-			transparent 40%,
-			rgb(255 255 255 / 3%) 60%,
-			rgb(0 0 0 / 7%)
-		);
-	background-position: 0 calc(100% - 0.75rem), 0 0, 0 0, 0 0;
-	background-repeat: no-repeat, no-repeat, repeat, repeat;
-	background-size: 100% 1px, 100% 100%, 5.5rem 100%, 13rem 100%;
+	border-radius: 0 0 1.75rem 1.75rem;
 
 	/* hidden, so closed links can't be tabbed to */
 	visibility: hidden;
@@ -201,6 +172,24 @@ export default defineComponent({
 	.drawn & {
 		visibility: visible;
 		transition-delay: 0s;
+	}
+}
+
+/* clear enough to see the page through, tinted enough to read on. Light catches the lower edge */
+.glass {
+	background-color: var(--ground);
+	box-shadow: inset 0 -1px 0 rgb(255 255 255 / 45%),
+		inset 0 -0.5rem 0.75rem -0.5rem rgb(255 255 255 / 35%), 0 0.5rem 2rem rgb(0 0 0 / 22%);
+
+	@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and
+		(color: color-mix(in srgb, red, blue)) {
+		background-color: color-mix(in srgb, var(--ground) 62%, transparent);
+		-webkit-backdrop-filter: blur(18px) saturate(170%);
+		backdrop-filter: blur(18px) saturate(170%);
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		background-color: var(--ground);
 	}
 }
 
@@ -229,7 +218,7 @@ export default defineComponent({
 	margin: 0 auto;
 }
 
-/* hangs from the hem, in line with the page */
+/* a drop hanging from the edge, in line with the page */
 .pull {
 	position: absolute;
 	top: 100%;
@@ -244,11 +233,8 @@ export default defineComponent({
 	appearance: none;
 	cursor: pointer;
 	pointer-events: auto;
-	background-color: var(--ground);
 	border: 0;
-	border-radius: 0 0 var(--bevel) var(--bevel);
-	box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 40%), 0 0.375rem 0.75rem rgb(0 0 0 / 35%),
-		inset 0 -1px 0 rgb(255 255 255 / 18%);
+	border-radius: 0 0 1rem 1rem;
 	transition: transform 0.3s var(--ease-out-cubic);
 
 	/* touch screens would leave the hover on after a tap */
@@ -288,7 +274,7 @@ export default defineComponent({
 	bottom: 0;
 	left: 0;
 	z-index: 1001;
-	background-color: rgb(0 0 0 / 50%);
+	background-color: rgb(0 0 0 / 28%);
 	opacity: 0;
 	visibility: hidden;
 	touch-action: none;
