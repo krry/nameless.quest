@@ -3,24 +3,11 @@ import { defTheme } from '../schema';
 import { CARD_THEMES, THEMES } from '../constants';
 import { cached, cache, uncache } from './cache';
 
-function checkThemePrefs() {
-	let mediaPref, dayOrNight;
-	const tiempo = new Date().getHours();
-	const savedTheme = cached.theme;
-	console.log('theme saved was', savedTheme);
-	if (window.matchMedia('(prefers-color-scheme)').media !== 'not all') {
-		mediaPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : defTheme;
-	}
-	if (tiempo) dayOrNight = tiempo < 7 ?? tiempo > 19 ? 'night' : '';
-	return (
-		(THEMES.some(t => t.title === savedTheme) && savedTheme) ||
-		mediaPref ||
-		dayOrNight ||
-		THEMES[1].title
-	);
-}
+/** the theme saved here, or else the one that everyone starts with */
+const savedTheme = (): string =>
+	THEMES.some(t => t.title === cached.theme) ? cached.theme : defTheme;
 
-export const activeTheme = ref<string>(checkThemePrefs());
+export const activeTheme = ref<string>(savedTheme());
 
 // removes all classes containing the string 'theme' from the element passed as a parameter
 function removeGroupOfClassesFromEl(el: HTMLElement | null, str: string) {

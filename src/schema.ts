@@ -1,6 +1,6 @@
 // types and defaults
 
-export const defTheme = '';
+export const defTheme = 'xuan';
 
 export interface Hexaname {
 	chinese: string;
