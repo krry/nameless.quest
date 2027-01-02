@@ -2,7 +2,7 @@
 footer.footer.font
 	.band.context
 		h2
-			router-link.link(:to="{ name: 'options' }") Config
+			router-link.link(:to="{ name: 'options' }") Options
 		dl
 			.note(v-for="note in notes" :key="note.label")
 				dt {{ note.label }}
