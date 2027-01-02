@@ -102,18 +102,18 @@ describe('Store Config', () => {
 		});
 
 		it('should toggle independent flags', () => {
-			cfg.metafied = false;
+			cfg.perused = false;
 			cfg.journaled = false;
 
-			tog('metafied');
+			tog('perused');
 			tog('journaled');
 
-			expect(cfg.metafied).toBe(true);
+			expect(cfg.perused).toBe(true);
 			expect(cfg.journaled).toBe(true);
 
-			tog('metafied');
+			tog('perused');
 
-			expect(cfg.metafied).toBe(false);
+			expect(cfg.perused).toBe(false);
 			expect(cfg.journaled).toBe(true);
 		});
 	});
@@ -134,12 +134,9 @@ describe('Store Config', () => {
 				'threedy',
 				'loading',
 				'perused',
-				'metafied',
 				'journaled',
 				'consulted',
 				'configured',
-				'thanked',
-				'fedback',
 				'emailVerified',
 			];
 

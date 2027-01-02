@@ -146,7 +146,7 @@ Places in today's code that assume a toss and have to change:
 ## Getting around
 
 - New pages: `/cards` for the grid and `/cards/:id` for one card, mirroring `/changes`.
-- The menu holds eight rows, sized to fit a 320×568 phone without scrolling. A ninth would overflow it. Instead, _Changes_ and _Cards_ share a switch at the top of the grid.
+- The menu holds the four ways in: Oracle, Changes, Journal and Config. About, Gratitude, Feedback and Donate are at the foot of every page. _Changes_ and _Cards_ share a switch at the top of the grid.
 
 ## Pictures
 
@@ -242,7 +242,7 @@ Pamela Colman Smith drew it, A. E. Waite directed it and Rider published it in 1
 Each step is its own pull request, and leaves the site working.
 
 1. Journal and cache learn about draws. Nothing visible changes.
-2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits are in Gratitude, which the menu links to. The footer names the deck, the words and the theme in use, and links to where they came from.
+2. Deck and meaning data, image pipeline, `/cards` and `/cards/:id`. Credits are in Gratitude, which the footer links to. The footer names the deck, the words and the theme in use, and links to where they came from.
 3. The draw: choice of oracle, spreads, shuffle and reading.
 4. Smith-Waite, the Horseshoe and the Celtic Cross. Wirth's cross may follow (see `SPREADS.md`).
 5. A word about tarot in About. Kerry wants to think about this one. Gratitude already has its credits.

@@ -14,12 +14,9 @@ export const cfg: { [key: string]: boolean } = reactive({
 	threedy: lsd('threedy'), // spinnables in 3d
 	loading: lsd('loading'), // loading something
 	perused: lsd('perused'), // visited changes
-	metafied: lsd('metafied'), // visited about
 	journaled: lsd('journaled'), // visited journal
 	consulted: lsd('consulted'), // visited oracle
 	configured: lsd('configured'), // visited config
-	thanked: lsd('thanked'), // visited gratitude
-	fedback: lsd('fedback'), // visited feedback
 	emailVerified: lsd('emailVerified'),
 });
 
