@@ -93,28 +93,28 @@ describe('Store Config', () => {
 		});
 
 		it('should correctly reflect toggled state in localStorage', () => {
-			cfg.perused = false;
-			tog('perused');
-			expect(JSON.parse(localStorage.getItem('perused') || 'false')).toBe(true);
+			cfg.threedy = false;
+			tog('threedy');
+			expect(JSON.parse(localStorage.getItem('threedy') || 'false')).toBe(true);
 
-			tog('perused');
-			expect(JSON.parse(localStorage.getItem('perused') || 'false')).toBe(false);
+			tog('threedy');
+			expect(JSON.parse(localStorage.getItem('threedy') || 'false')).toBe(false);
 		});
 
 		it('should toggle independent flags', () => {
-			cfg.perused = false;
-			cfg.journaled = false;
+			cfg.threedy = false;
+			cfg.pinny = false;
 
-			tog('perused');
-			tog('journaled');
+			tog('threedy');
+			tog('pinny');
 
-			expect(cfg.perused).toBe(true);
-			expect(cfg.journaled).toBe(true);
+			expect(cfg.threedy).toBe(true);
+			expect(cfg.pinny).toBe(true);
 
-			tog('perused');
+			tog('threedy');
 
-			expect(cfg.perused).toBe(false);
-			expect(cfg.journaled).toBe(true);
+			expect(cfg.threedy).toBe(false);
+			expect(cfg.pinny).toBe(true);
 		});
 	});
 
@@ -133,10 +133,6 @@ describe('Store Config', () => {
 				'curtain',
 				'threedy',
 				'loading',
-				'perused',
-				'journaled',
-				'consulted',
-				'configured',
 				'emailVerified',
 			];
 
@@ -152,10 +148,10 @@ describe('Store Config', () => {
 		});
 
 		it('should be reactive to set operations', () => {
-			const initialValue = cfg.consulted;
-			set('consulted', true);
-			expect(cfg.consulted).toBe(true);
-			expect(cfg.consulted).not.toBe(initialValue);
+			const initialValue = cfg.threedy;
+			set('threedy', true);
+			expect(cfg.threedy).toBe(true);
+			expect(cfg.threedy).not.toBe(initialValue);
 		});
 	});
 });

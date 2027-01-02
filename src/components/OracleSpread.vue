@@ -52,7 +52,7 @@
 					button.btn.naked.skinny(type="button" aria-label="Next card" :disabled="reading === places.length - 1" @click="go(reading + 1)") ⇝
 			.actions(v-if="done")
 				button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
-				router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
+				router-link.btn.naked(:to="{ name: 'history' }" title="Saved in your Journal") ✓ Journaled
 		//- the cards of a large spread are small, so the one being read is shown again at full size
 		.closeup(v-if="isWide && rows > 1 && reading !== undefined" aria-hidden="true")
 			CardImage(:key="reading" :card="places[reading].card" :reversed="places[reading].reversed" :sizes="closeup")

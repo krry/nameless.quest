@@ -138,7 +138,7 @@ Page.gratitude
 					| , who shares it under&nbsp;
 					AppLink._blank(to="https://creativecommons.org/licenses/by/4.0/") CC BY 4.0
 					| . Choose it over Wilhelm in&nbsp;
-					router-link(to="/config") Config
+					router-link(to="/options") Options
 					| .
 	section.pad.pads.y
 		h3.head.xxl Thanks

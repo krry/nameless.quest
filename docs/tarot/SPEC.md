@@ -146,7 +146,7 @@ Places in today's code that assume a toss and have to change:
 ## Getting around
 
 - New pages: `/cards` for the grid and `/cards/:id` for one card, mirroring `/changes`.
-- The menu holds the four ways in: Oracle, Changes, Journal and Config. About, Gratitude, Feedback and Donate are at the foot of every page. _Changes_ and _Cards_ share a switch at the top of the grid.
+- The menu holds the four ways in: Oracle, Decks, History and Options. About, Gratitude, Feedback and Donate are at the foot of every page. Decks leads to the grids, where _Changes_ and _Cards_ share a switch at the top.
 
 ## Pictures
 

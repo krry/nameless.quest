@@ -16,7 +16,7 @@ const routes = [
 	{
 		path: '/',
 		// newcomers meet the Oracle first, the rest return to their journal
-		redirect: (): { name: string } => ({ name: hasRolls() ? 'journal' : 'oracle' }),
+		redirect: (): { name: string } => ({ name: hasRolls() ? 'history' : 'oracle' }),
 	},
 	{
 		path: '/oracle',
@@ -37,13 +37,13 @@ const routes = [
 		component: About,
 	},
 	{
-		path: '/config',
-		name: 'config',
+		path: '/options',
+		name: 'options',
 		component: Config,
 	},
 	{
-		path: '/journal',
-		name: 'journal',
+		path: '/history',
+		name: 'history',
 		component: Journal,
 	},
 	{
@@ -73,6 +73,9 @@ const routes = [
 		}),
 		beforeEnter: cardGuard,
 	},
+	// what they used to be called, for old bookmarks
+	{ path: '/journal', redirect: '/history' },
+	{ path: '/config', redirect: '/options' },
 	{
 		path: '/:pathMatch(.*)*',
 		name: 'not-found',
