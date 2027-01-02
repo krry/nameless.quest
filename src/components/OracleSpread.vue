@@ -1,6 +1,10 @@
 <template lang="pug">
 #oracle_spread.response
 	h2.question {{ query.trim() }}
+	.actions
+		template(v-if="done")
+			button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
+			router-link.btn.naked(:to="{ name: 'history' }" title="Saved in your Journal") ✓ Journaled
 	p.hint.font.sm.alcenter(v-if="!isWide") {{ hint }}
 	.reading(:class="{alongside: isWide, large: rows > 1}" :style="measures")
 		.board(ref="board")
@@ -50,9 +54,6 @@
 					button.btn.naked.skinny(type="button" aria-label="Previous card" :disabled="!reading" @click="go(reading - 1)") ⇜
 					button.btn.naked.skinny(type="button" @click="showAll") All the cards
 					button.btn.naked.skinny(type="button" aria-label="Next card" :disabled="reading === places.length - 1" @click="go(reading + 1)") ⇝
-			.actions(v-if="done")
-				button.btn.naked(type="button" @click="$emit('clear')") ♽ New Draw
-				router-link.btn.naked(:to="{ name: 'history' }" title="Saved in your Journal") ✓ Journaled
 		//- the cards of a large spread are small, so the one being read is shown again at full size
 		.closeup(v-if="isWide && rows > 1 && reading !== undefined" aria-hidden="true")
 			CardImage(:key="reading" :card="places[reading].card" :reversed="places[reading].reversed" :sizes="closeup")
@@ -70,7 +71,7 @@ import { computed, defineComponent, nextTick, onMounted, ref, watch } from 'vue'
 import { useElementSize, useMediaQuery } from '@vueuse/core';
 import VueScrollTo from 'vue-scrollto';
 import { Card } from '../schema';
-import { getCard, getPicture, titleCard } from '../composables/cards';
+import { getCard, fetchPicture, titleCard } from '../composables/cards';
 import { getSpread } from '../composables/spreads';
 import { fitCards, measure } from '../composables/table';
 import { cache, cached } from '../store/cache';
@@ -126,8 +127,7 @@ export default defineComponent({
 		const board = ref<HTMLElement>();
 		const { width, height: tall } = useElementSize(table);
 		const { height: room } = useElementSize(board);
-		// beside the words, what to do next goes right under the cards, so leave room for it
-		const height = computed(() => (isWide.value ? room.value - 72 : tall.value));
+		const height = computed(() => (isWide.value ? room.value : tall.value));
 		const measures = computed(() => {
 			const [w, h] = places[0].card.deck.sizes[0];
 			const layout = single.value
@@ -258,18 +258,15 @@ export default defineComponent({
 			VueScrollTo.scrollTo('#oracle_spread', 500);
 		});
 
-		// so that no card turns over, opens or is swiped to as a blank. Kept here because a browser
-		// may drop a picture that nothing refers to
+		// so that no card turns over, opens or is swiped to as a blank
 		const pictures: HTMLImageElement[] = [];
 
 		const fetchPictures = (size: string) =>
 			Promise.all(
 				places.map(({ card }) => {
-					const image = new Image();
-					image.sizes = size;
-					image.srcset = getPicture(card.image, card.deck.sizes).srcset;
+					const { image, ready } = fetchPicture(card, size);
 					pictures.push(image);
-					return image.decode().catch(() => undefined); // it will be tried again when shown
+					return ready;
 				})
 			);
 
@@ -322,7 +319,8 @@ export default defineComponent({
 }
 
 h2.question {
-	margin: 0.5rem 1rem;
+	margin: 0.5rem auto;
+	padding: 0 1rem;
 	text-align: center;
 }
 
@@ -522,11 +520,13 @@ nav .btn:disabled {
 	opacity: 0.3;
 }
 
+/* there from the start, so that nothing moves when the last card turns */
 .actions {
 	display: flex;
 	gap: 0.5rem;
+	align-items: center;
 	justify-content: center;
-	padding-top: 1.25rem;
+	min-height: 3rem;
 
 	.btn {
 		flex: none;

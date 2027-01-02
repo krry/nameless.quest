@@ -65,8 +65,9 @@ transition(name="fade")
 								:to="'/changes/' + getWenByBin(bin)"
 								) {{ getWenByBin(bin) + '. ' + getEnglishNameByBin(bin) }}
 				.field
-					label.font.lg(for="notes") Context/Notes/Insight
-					textarea#notes(
+					label.font.lg(:for="`notes-${roll.id}`") Notes
+					textarea(
+						:id="`notes-${roll.id}`"
 						v-autoresize
 						v-model.lazy="roll.notes"
 						@blur="updateRoll(roll)"

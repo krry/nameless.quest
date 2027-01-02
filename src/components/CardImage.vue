@@ -4,7 +4,7 @@ img.card-image(
 	:loading="lazy ? 'lazy' : 'eager'"
 	:decoding="lazy ? 'async' : 'sync'"
 	:class="{reversed}"
-	:sizes="sizes || `min(100vw, ${widest}px)`"
+	:sizes="sizes || sizesFor(card.deck)"
 	:srcset="picture.srcset"
 	:src="picture.src"
 	:alt="alt"
@@ -17,7 +17,7 @@ img.card-image(
 <script lang="ts">
 import { computed, defineComponent, PropType } from 'vue';
 import { Card } from '../schema';
-import { getPicture } from '../composables/cards';
+import { getPicture, sizesFor, widestFor } from '../composables/cards';
 
 export default defineComponent({
 	name: 'CardImage',
@@ -39,13 +39,12 @@ export default defineComponent({
 		const picture = computed(() =>
 			getPicture(props.facedown ? props.card.deck.back : props.card.image, props.card.deck.sizes)
 		);
-		// never larger than the picture itself, nor than reads well on a page
-		const widest = computed(() => Math.min(picture.value.width, 384));
+		const widest = computed(() => widestFor(props.card.deck));
 		const alt = computed(() => {
 			if (props.facedown) return 'A card, face down';
 			return props.reversed ? `${props.card.title}, reversed` : props.card.title;
 		});
-		return { alt, picture, widest };
+		return { alt, picture, sizesFor, widest };
 	},
 });
 </script>

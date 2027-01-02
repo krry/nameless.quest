@@ -106,3 +106,23 @@ export function getPicture(
 		height,
 	};
 }
+
+/** never larger than the picture itself, nor than reads well on a page */
+export const widestFor = (deck: Deck): number =>
+	Math.min(deck.sizes[deck.sizes.length - 1][0], 384);
+
+/** how wide a card is shown on a page of its own, for the browser to pick a file by */
+export const sizesFor = (deck: Deck): string => `min(100vw, ${widestFor(deck)}px)`;
+
+/** has a card's picture ready before it's shown. Keep hold of the image for as long as it might
+ * be wanted, because a browser may drop a picture that nothing refers to */
+export function fetchPicture(
+	{ image: name, deck }: Card,
+	sizes = sizesFor(deck)
+): { image: HTMLImageElement; ready: Promise<void> } {
+	const image = new Image();
+	image.sizes = sizes; // before srcset, which starts the fetching
+	image.srcset = getPicture(name, deck.sizes).srcset;
+	// if it fails, it will be tried again when shown
+	return { image, ready: image.decode().catch(() => undefined) };
+}
