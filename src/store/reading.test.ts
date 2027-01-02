@@ -6,6 +6,7 @@ import {
 	isOpen,
 	mendDraw,
 	openReading,
+	readingDeck,
 	resumeReading,
 	reviewReading,
 	sameReading,
@@ -91,6 +92,18 @@ describe('the reading in progress', () => {
 		expect(cached.deck).toBe('soimoi');
 		clearReading();
 		expect(cached.deck + cached.turned).toBe('');
+	});
+
+	it('can be seen through another deck without changing its own', () => {
+		const reading = { ...drawn, deck: 'soimoi' };
+		openReading(reading);
+		expect(readingDeck()).toBe('soimoi');
+		cache('shown_deck', 'marseille');
+		expect(readingDeck()).toBe('marseille');
+		expect(cached.deck).toBe('soimoi');
+		expect(isOpen(reading)).toBe(true);
+		openReading(reading); // opened again, it's as it was drawn
+		expect(readingDeck()).toBe('soimoi');
 	});
 
 	it('sets an unfinished reading aside to look back at another', () => {

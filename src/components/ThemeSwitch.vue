@@ -10,15 +10,9 @@ button.btn.outline.theme-switch(
 import { computed, defineComponent } from 'vue';
 import { RouteLocationRaw, useRoute, useRouter } from 'vue-router';
 import { chooseDeck, decks } from '../composables/cards';
-import {
-	activeTheme,
-	deckOut,
-	deckTheme,
-	matchDeck,
-	nextTheme,
-	setCardTheme,
-} from '../store/theme';
-import { CARD_THEMES, getTheme } from '../constants';
+import { cache, cached } from '../store/cache';
+import { activeTheme, deckOut, deckTheme, matchDeck, nextTheme } from '../store/theme';
+import { getTheme } from '../constants';
 import { after } from '../utils';
 
 export default defineComponent({
@@ -35,13 +29,12 @@ export default defineComponent({
 
 		function change() {
 			if (!deckOut.value) return nextTheme();
-			// a reading keeps the deck it was drawn from, so only its colours change
-			if (route.name === 'oracle') {
-				return setCardTheme(after(CARD_THEMES, t => t.title === deckTheme.value).title);
-			}
-			// elsewhere the next deck comes out, in its own colours
-			chooseDeck(after(decks, ({ id }) => id === deckOut.value).id);
+			// the next deck comes out, in its own colours
+			const { id } = after(decks, ({ id }) => id === deckOut.value);
 			matchDeck();
+			// a reading is only seen through it, and is still the one that was drawn
+			if (route.name === 'oracle' && cached.step !== 'cast') return cache('shown_deck', id);
+			chooseDeck(id);
 			// a link from a reading may have asked for another
 			if (route.query.deck) router.replace({ ...route, query: {} } as RouteLocationRaw);
 		}

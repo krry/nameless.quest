@@ -134,7 +134,7 @@ draw?: { card: string; reversed: boolean }[];
 deck?: string;
 ```
 
-A reading keeps the deck it was drawn from. Changing decks in Config leaves old readings as they were, and their links open the card in its own deck.
+A reading keeps the deck it was drawn from. Changing decks in Options leaves old readings as they were, and their links open the card in its own deck. The deck button shows the reading on the Oracle through another deck: the same cards in the same places and the same way up, with that deck's pictures and words. The journal keeps the deck it was drawn from, and opens it in that one again.
 
 Places in today's code that assume a toss and have to change:
 

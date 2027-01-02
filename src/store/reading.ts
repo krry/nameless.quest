@@ -17,6 +17,7 @@ const READING_KEYS = [
 	'spread',
 	'draw',
 	'deck',
+	'shown_deck',
 	'turned',
 	'moment',
 ];
@@ -44,6 +45,9 @@ export function sameReading(a: Reading, b: Reading): boolean {
 	if (oracle === 'yi') return a.toss === b.toss;
 	return a.moment === b.moment && a.spread === b.spread && sameDraw(a.draw, b.draw);
 }
+
+/** the deck to show a reading in: its own, unless another was picked to see it through */
+export const readingDeck = (): string => cached.shown_deck || cached.deck;
 
 export function clearReading(): void {
 	READING_KEYS.forEach(uncache);
