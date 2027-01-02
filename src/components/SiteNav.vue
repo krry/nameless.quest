@@ -11,7 +11,7 @@ nav.flex.col
 				span Oracle
 		li
 			router-link.btn.naked(
-				:to="{ name: 'changes' }"
+				:to="{ name: grid }"
 				tabindex="0"
 				)
 				IconBase(size="40" viewBox="0 0 100 100")
@@ -36,7 +36,10 @@ nav.flex.col
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { computed, defineComponent, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { cache, cached } from '../store/cache';
+import { deckOut } from '../store/theme';
 import IconBase from '../icons/IconBase.vue';
 import IconMiracle from '../icons/IconMiracle.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
@@ -52,6 +55,20 @@ export default defineComponent({
 		IconCards,
 		IconSpellBook,
 	},
+	setup() {
+		const route = useRoute();
+		watch(
+			() => route.path,
+			path => {
+				const [, grid] = path.match(/^\/(changes|cards)\b/) ?? [];
+				if (grid) cache('grid', grid);
+			},
+			{ immediate: true }
+		);
+		// the cards while they're out, or else whichever was looked at last
+		const grid = computed(() => (deckOut.value ? 'cards' : cached.grid || 'changes'));
+		return { grid };
+	},
 });
 </script>
 
@@ -62,13 +79,12 @@ export default defineComponent({
 
 nav {
 	--row: 3rem;
-	text-align: left;
 }
 
 nav ul.site-nav {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.25rem;
+	gap: 0.75rem;
 
 	@media (min-width: 48rem) {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -85,7 +101,9 @@ nav li {
 }
 
 nav .btn {
-	display: block;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 100%;
 	height: var(--row);
 	line-height: calc(var(--row) - 4px);
