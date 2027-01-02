@@ -12,10 +12,13 @@ import waite from '../data/tarot/smith-waite/words.json';
 export const decks = [marseille, smithWaite, soimoi] as unknown as Deck[];
 const words: CardWords[] = [benDov, waite, mcElroy];
 
-// 'soimoi' was a switch of its own when there were only two decks
+// for anyone who hasn't chosen one
+const DEFAULT = 'soimoi';
+
+// 'soimoi' was a switch of its own when there were only two decks, so off meant the other one
 const KEY = 'tarot_deck';
 const chosen = ref(
-	localStorage.getItem(KEY) ?? (localStorage.getItem('soimoi') === 'true' ? 'soimoi' : '')
+	localStorage.getItem(KEY) ?? (localStorage.getItem('soimoi') === 'false' ? 'marseille' : DEFAULT)
 );
 
 export function chooseDeck(id: string): void {
@@ -24,7 +27,10 @@ export function chooseDeck(id: string): void {
 }
 
 /** the deck in use: the only place that chooses one */
-export const deck = computed<Deck>(() => decks.find(({ id }) => id === chosen.value) ?? decks[0]);
+export const deck = computed<Deck>(
+	() =>
+		decks.find(({ id }) => id === chosen.value) ?? (decks.find(({ id }) => id === DEFAULT) as Deck)
+);
 
 export const wordsFor = (deck: Deck): CardWords =>
 	words.find(({ id }) => id === deck.words) as CardWords;

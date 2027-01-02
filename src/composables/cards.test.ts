@@ -15,6 +15,8 @@ import {
 } from './cards';
 
 describe('the cards', () => {
+	beforeEach(() => chooseDeck('marseille'));
+
 	it('knows its own by name where they look the same upside down', () => {
 		const { symmetric = [], cards } = deck.value;
 		expect(new Set(symmetric).size).toBe(16);
