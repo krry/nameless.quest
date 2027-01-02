@@ -36,7 +36,7 @@ from the back, cobalt dots on a paler blue. From the faces, black ink and red
 	--border-style: solid;
 	--brand: var(--link);
 
-	main.desk {
+	main.desk::before {
 		background-image: url('/bg/decks/marseille.svg');
 		background-size: cover;
 	}

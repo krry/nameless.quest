@@ -41,7 +41,7 @@ from the back, deep teal with gold in its cracks. From the faces, lantern light
 	--border-style: solid;
 	--brand: var(--link);
 
-	main.desk {
+	main.desk::before {
 		background-image: url('/bg/decks/soimoi.svg');
 		background-size: cover;
 	}
