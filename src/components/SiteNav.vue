@@ -79,13 +79,12 @@ export default defineComponent({
 
 nav {
 	--row: 3rem;
-	text-align: left;
 }
 
 nav ul.site-nav {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.25rem;
+	gap: 0.75rem;
 
 	@media (min-width: 48rem) {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -102,7 +101,9 @@ nav li {
 }
 
 nav .btn {
-	display: block;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 100%;
 	height: var(--row);
 	line-height: calc(var(--row) - 4px);
