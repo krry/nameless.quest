@@ -18,7 +18,7 @@
 						template(#tagline)
 							Taglinez
 				SiteNav
-				ThemeSwitch.themes(v-if="!deckTheme" size="md")
+				ThemeSwitch.themes(size="md")
 </template>
 
 <script lang="ts">
@@ -28,7 +28,6 @@ import SiteNav from './SiteNav.vue';
 import LogoBrand from './LogoBrand.vue';
 import ThemeSwitch from './ThemeSwitch.vue';
 import Taglinez from './Taglinez.vue';
-import { deckTheme } from '../store/theme';
 import * as curtain from '../utils/curtain';
 
 export default defineComponent({
@@ -72,7 +71,6 @@ export default defineComponent({
 			away,
 			cfg,
 			curtain,
-			deckTheme,
 			edge: curtain.edge,
 			pull,
 		};
