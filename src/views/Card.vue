@@ -11,10 +11,10 @@ Page.font.center#card(:theme="card.deck.id")
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, onMounted, onUnmounted } from 'vue';
+import { computed, defineComponent, onMounted, onUnmounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Card } from '../schema';
-import { getCard, getNeighbours, linkToCard } from '../composables/cards';
+import { fetchPicture, getCard, getNeighbours, linkToCard } from '../composables/cards';
 import CardImage from '../components/CardImage.vue';
 import CardReading from '../components/CardReading.vue';
 import Page from '../components/Page.vue';
@@ -42,6 +42,24 @@ export default defineComponent({
 		// what the card itself says, in its own numerals and spelling
 		const printed = computed(() =>
 			[card.value.number, card.value.printed].filter(Boolean).join(' · ')
+		);
+
+		// so that neither neighbour starts out as a blank. The card itself comes first
+		const pictures: HTMLImageElement[] = [];
+		watch(
+			card,
+			async shown => {
+				const { image, ready } = fetchPicture(shown);
+				await ready;
+				if (card.value !== shown) return;
+				pictures.splice(
+					0,
+					pictures.length,
+					image,
+					...[next.value, prev.value].map(near => fetchPicture(near).image)
+				);
+			},
+			{ immediate: true }
 		);
 
 		function onArrow(e: KeyboardEvent) {

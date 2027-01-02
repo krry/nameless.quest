@@ -70,7 +70,7 @@ import { computed, defineComponent, nextTick, onMounted, ref, watch } from 'vue'
 import { useElementSize, useMediaQuery } from '@vueuse/core';
 import VueScrollTo from 'vue-scrollto';
 import { Card } from '../schema';
-import { getCard, getPicture, titleCard } from '../composables/cards';
+import { getCard, fetchPicture, titleCard } from '../composables/cards';
 import { getSpread } from '../composables/spreads';
 import { fitCards, measure } from '../composables/table';
 import { cache, cached } from '../store/cache';
@@ -258,18 +258,15 @@ export default defineComponent({
 			VueScrollTo.scrollTo('#oracle_spread', 500);
 		});
 
-		// so that no card turns over, opens or is swiped to as a blank. Kept here because a browser
-		// may drop a picture that nothing refers to
+		// so that no card turns over, opens or is swiped to as a blank
 		const pictures: HTMLImageElement[] = [];
 
 		const fetchPictures = (size: string) =>
 			Promise.all(
 				places.map(({ card }) => {
-					const image = new Image();
-					image.sizes = size;
-					image.srcset = getPicture(card.image, card.deck.sizes).srcset;
+					const { image, ready } = fetchPicture(card, size);
 					pictures.push(image);
-					return image.decode().catch(() => undefined); // it will be tried again when shown
+					return ready;
 				})
 			);
 
