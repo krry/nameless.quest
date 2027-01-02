@@ -13,10 +13,6 @@ export const cfg: { [key: string]: boolean } = reactive({
 	curtain: false, // site nav visible, always starts closed
 	threedy: lsd('threedy'), // spinnables in 3d
 	loading: lsd('loading'), // loading something
-	perused: lsd('perused'), // visited changes
-	journaled: lsd('journaled'), // visited journal
-	consulted: lsd('consulted'), // visited oracle
-	configured: lsd('configured'), // visited config
 	emailVerified: lsd('emailVerified'),
 });
 

@@ -1,6 +1,6 @@
 <template lang="pug">
 main.desk.flex.string(
-  :style="{backgroundImage: backdrop}"
+  :style="{'--photo': backdrop || null}"
   )
   .page.rel.flex.mid.col(
 		ref="sheet"
@@ -61,14 +61,26 @@ main {
 	position: relative;
 	z-index: 10;
 	background-color: var(--paper);
-	background-repeat: no-repeat;
-	background-position: right center;
-	background-attachment: fixed;
-	background-size: cover;
 	font-size: var(--font-clamp);
 	pointer-events: auto;
 	box-shadow: 0 0 0.5rem var(--glow);
 	flex: 1 0 auto;
+
+	/* the backdrop has a layer of its own, which stays put while the page moves over it. A fixed
+	   background would be painted again at every step, and resized as a phone's address bar
+	   comes and goes, so this is as tall as the window ever gets */
+	&::before {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100vh;
+		pointer-events: none;
+		background: var(--photo, none) right center / cover no-repeat;
+		will-change: transform;
+	}
 }
 
 .desk {

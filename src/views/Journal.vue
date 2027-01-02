@@ -89,7 +89,7 @@ transition(name="fade")
 <script lang="ts">
 import { defineComponent, onUnmounted, ref, watchEffect } from 'vue';
 import { Roll } from '../schema';
-import { cfg, set } from '../store';
+import { cfg } from '../store';
 import { cached } from '../store/cache';
 import { canReview, clearReading, isOpen, openReading, reviewReading } from '../store/reading';
 import { activeRolls, getRolls, deleteRoll, restoreRoll, updateRoll } from '../store/rolls';
@@ -165,7 +165,6 @@ export default defineComponent({
 		watchEffect(() => {
 			console.log('userProfile:', userProfile);
 			getRolls();
-			set('journaled', true);
 		});
 
 		watchEffect(() => (rolls.value = [...new Set(activeRolls.value.sort(laterDatesFirst))]));

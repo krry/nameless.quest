@@ -121,7 +121,7 @@ Page.config.col
 			DeckPicker
 		.setting
 			h4.font.md.thicc Theme
-			ThemePicker(label="Theme for the cards" :themes="CARD_THEMES" :chosen="cardTheme(deck.id)" @choose="setCardTheme")
+			ThemePicker(plain label="Theme for the cards" :themes="CARD_THEMES" :chosen="cardTheme(deck.id)" @choose="setCardTheme")
 	section#the-room
 		h2.font.xl The Room
 		.setting

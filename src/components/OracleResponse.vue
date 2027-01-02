@@ -53,7 +53,7 @@
 			title="Start Over"
 			@click="$emit('clear')"
 			) ♽ Start Over
-		router-link.btn.naked(:to="{ name: 'journal' }" title="Saved in your Journal") ✓ Journaled
+		router-link.btn.naked(:to="{ name: 'history' }" title="Saved in your Journal") ✓ Journaled
 </template>
 
 <script lang="ts">

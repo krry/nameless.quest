@@ -4,51 +4,43 @@ nav.flex.col
 		li
 			router-link.btn.outline(
 				:to="{ name: 'oracle' }"
-				@click="set('consulted', true)"
 				tabindex="0"
 				)
 				IconBase(size="40" viewBox="0 0 100 125")
 					IconMiracle
-				span(v-if="!cfg.consulted") Ask the{{' '}}
 				span Oracle
 		li
 			router-link.btn.naked(
 				:to="{ name: 'changes' }"
-				@click="set('perused', true)"
 				tabindex="0"
 				)
-				IconBase(size="40" viewBox="0 0 1000 1250")
-					IconOpenBook
-				span(v-if="!cfg.perused") See the{{' '}}
-				span Changes
+				IconBase(size="40" viewBox="0 0 100 100")
+					IconCards
+				span Decks
 		li
 			router-link.btn.naked(
-				:to="{ name: 'journal' }"
+				:to="{ name: 'history' }"
 				tabindex="0"
 				)
 				IconBase(size="40" viewBox="0 0 1000 1250")
 					IconSpellBook
-				span(v-if="!cfg.journaled") Start a{{' '}}
-				span Journal
+				span History
 		li
 			router-link.btn.naked(
-				:to="{ name: 'config' }"
-				@click="set('configured', true)"
+				:to="{ name: 'options' }"
 				tabindex="0"
 				)
 				IconBase(size="40" viewBox="0 0 1000 1250")
 					IconCauldron
-				| Config
-				span(v-if="!cfg.configured") ure
+				span Options
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { cfg, set } from '../store';
 import IconBase from '../icons/IconBase.vue';
 import IconMiracle from '../icons/IconMiracle.vue';
 import IconCauldron from '../icons/IconCauldron.vue';
-import IconOpenBook from '../icons/IconOpenBook.vue';
+import IconCards from '../icons/IconCards.vue';
 import IconSpellBook from '../icons/IconSpellBook.vue';
 
 export default defineComponent({
@@ -57,14 +49,8 @@ export default defineComponent({
 		IconBase,
 		IconMiracle,
 		IconCauldron,
-		IconOpenBook,
+		IconCards,
 		IconSpellBook,
-	},
-	setup() {
-		return {
-			cfg,
-			set,
-		};
 	},
 });
 </script>
@@ -123,6 +109,8 @@ nav .btn {
 }
 
 nav .btn svg {
+	--brand: var(--ground); /* fills the front card */
+
 	width: 1.75rem;
 	height: calc(var(--row) * 0.6);
 	margin-right: 0.375rem;

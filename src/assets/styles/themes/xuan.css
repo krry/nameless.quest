@@ -44,8 +44,8 @@ only what a scribe had to hand: soot ink, cinnabar, malachite, ochre, and the sh
 	--inglow: inset 0 0 0 0.25rem #5b3a20, inset 0 0 0 0.3rem #2c1a0e;
 	--border-style: solid;
 
-	main.desk,
-	main.hexagrid {
+	main.desk::before,
+	main.hexagrid::before {
 		background-image: url('/bg/xuan/mountains-wide.webp');
 
 		@media (orientation: portrait) {

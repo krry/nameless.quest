@@ -2,7 +2,7 @@
 transition-group(
   class="hexagrid"
   tag="main"
-  :style="{backgroundImage: backdrop}"
+  :style="{'--photo': backdrop || null}"
   @click.stop="clearLots"
   )
   ChangeNode(

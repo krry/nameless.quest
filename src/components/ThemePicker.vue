@@ -3,7 +3,7 @@
 	ref="row"
 	role="group"
 	:aria-label="label"
-	:class="{dragging}"
+	:class="{dragging, plain}"
 	@pointerdown="grab"
 	@pointermove="drag"
 	@pointerup="drop"
@@ -45,6 +45,7 @@ export default defineComponent({
 		label: { type: String, required: true },
 		themes: { type: Array as PropType<Theme[]>, required: true },
 		chosen: { type: String, required: true },
+		plain: Boolean, // no emoji, where the names are long enough without
 	},
 	emits: ['choose'],
 	setup(props, { emit }) {
@@ -212,6 +213,10 @@ export default defineComponent({
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 	}
+}
+
+.plain .theme::after {
+	content: none;
 }
 
 .dragging .theme {

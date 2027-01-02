@@ -47,3 +47,7 @@ export const lineIconByNumber = (char?: string): string | undefined => {
 			return;
 	}
 };
+
+/** the one after the one that fits, and round to the first again */
+export const after = <T>(list: T[], fits: (item: T) => boolean): T =>
+	list[(list.findIndex(fits) + 1) % list.length];
